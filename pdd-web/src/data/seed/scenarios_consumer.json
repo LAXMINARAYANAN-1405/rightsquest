@@ -1,0 +1,661 @@
+[
+  {
+    "scenario": {
+      "id": "consumer_warranty_denied",
+      "categoryId": "consumer-protection-act",
+      "titleEn": "Warranty Claim Denied",
+      "titleTa": "உத்தரவாதக் கோரிக்கை மறுப்பு"
+    },
+    "stages": [
+      {
+        "localStageId": "consumer_warranty_start",
+        "type": "CONTEXT",
+        "titleEn": "Situation",
+        "titleTa": "நிலைமை",
+        "textEn": "You bought a Samsung 43-inch LED TV for ₹35,000 from Electronics World in Chennai with a 2-year warranty.\n\nAfter 6 months of normal usage, the screen suddenly goes black after just 2 minutes of being switched on. A technician sent by the retailer inspects it and verbally claims: \"There is water damage. The warranty is void.\" He demands ₹12,000 for repair charges.\n\nYou feel cheated because the TV is wall-mounted, there has been no liquid exposure whatsoever, and the technician has shown you no concrete proof of moisture.",
+        "textTa": "சென்னையில் உள்ள \"எலக்ட்ரானிக்ஸ் வேர்ல்ட்\" கடையில் ₹35,000-க்கு சாம்சங் 43-இன்ச் எல்இடி டிவி வாங்கினீர்கள். இதற்கு 2 வருட உத்தரவாதம் உண்டு.\n\nவாங்கி 6 மாதங்களுக்குப் பிறகு, டிவி ஆன் செய்யப்பட்ட 2 நிமிடங்களில் திரை கருமையாக மாறுகிறது. கடையில் இருந்து வந்த தொழில்நுட்ப வல்லுநர் அதை ஆய்வு செய்து: \"திரையில் தண்ணீர் பட்டிருக்கிறது. எனவே உத்தரவாதம் செல்லாது. பழுதுபார்க்க ₹12,000 கட்டணம் செலுத்த வேண்டும்\" என்கிறார்.\n\nடிவி சுவரில் பொருத்தப்பட்டிருப்பதாலும், தண்ணீர் பட வழியே இல்லாததாலும், அவரிடம் அதற்கான எந்த ஆதாரமும் இல்லாததாலும் நீங்கள் ஏமாற்றப்பட்டதாக உணர்கிறீர்கள்.",
+        "outcomeType": null,
+        "choices": [
+          {
+            "localChoiceId": "c1",
+            "textEn": "Accept the diagnosis and pay ₹12,000 to get it fixed quickly",
+            "textTa": "அவர் கூறியதை ஏற்றுக்கொண்டு, விரைவாகச் சரிசெய்ய ₹12,000 செலுத்துங்கள்",
+            "nextStageId": "consumer_warranty_loss"
+          },
+          {
+            "localChoiceId": "c2",
+            "textEn": "File a complaint on the National Consumer Helpline (NCH 1915)",
+            "textTa": "தேசிய நுகர்வோர் ஹெல்ப்லைனில் (NCH 1915) முறையான புகாரைப் பதிவு செய்யுங்கள்",
+            "nextStageId": "consumer_warranty_success"
+          },
+          {
+            "localChoiceId": "c3",
+            "textEn": "Post online and shame the company on social media",
+            "textTa": "ஸ்கிரீன்ஷாட்டுகள் மற்றும் வீடியோக்களை சமூக வலைதளங்களில் வெளியிட்டு நிறுவனத்தை அம்பலப்படுத்துங்கள்",
+            "nextStageId": "consumer_warranty_warning"
+          }
+        ]
+      },
+      {
+        "localStageId": "consumer_warranty_loss",
+        "type": "OUTCOME",
+        "titleEn": "Unwarranted Repair Payment",
+        "titleTa": "நியாயமற்ற பழுதுபார்ப்பு கட்டணம்",
+        "textEn": "You paid the ₹12,000 out of frustration. Later, an electronics engineer checks the TV and confirms there was absolutely no water damage—the screen failure was due to a manufacturing defect. By blindly accepting the technician's verbal claim without written proof, you allowed the retailer to avoid their warranty obligation.\n\nLearning Note: Under the Consumer Protection Act, 2019, you have the right to challenge arbitrary warranty denials. Never pay for repairs under warranty without written proof of user-damage.",
+        "textTa": "நீங்கள் விரக்தியில் ₹12,000 செலுத்தினீர்கள். பின்னர் ஒரு சுயாதீன மின்னணு பொறியாளர் டிவியை ஆய்வு செய்து, தண்ணீர் சேதம் எதுவும் இல்லை என்றும், அது ஒரு உற்பத்தி குறைபாடு என்றும் உறுதிப்படுத்தினார். தொழில்நுட்ப வல்லுநரின் வாய்மொழி கூற்றை அப்படியே ஏற்றுக்கொண்டதால், நிறுவனம் தனது உத்தரவாதப் பொறுப்பில் இருந்து தப்பித்துக் கொண்டது.\n\nகற்றல் குறிப்பு: நுகர்வோர் பாதுகாப்பு சட்டம் 2019-ன் கீழ், தன்னிச்சையான உத்தரவாத மறுப்புகளை எதிர்க்க உங்களுக்கு உரிமை உண்டு. ஆதாரங்கள் இல்லாமல் பழுதுபார்ப்பு கட்டணத்தை செலுத்தாதீர்கள்.",
+        "outcomeType": "LOSS",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Summary",
+            "textTa": "சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "consumer_warranty_final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "consumer_warranty_success",
+        "type": "OUTCOME",
+        "titleEn": "National Consumer Helpline Victory",
+        "titleTa": "தேசிய நுகர்வோர் ஹெல்ப்லைன் வெற்றி",
+        "textEn": "You filed a complaint with the National Consumer Helpline (NCH 1915) by submitting your purchase bill, warranty card, and a second opinion from a certified independent technician. Fearing escalation and a negative compliance rating on the central portal, the company arranged a free screen replacement under warranty and waived the ₹12,000 charge!\n\nLearning Note: NCH is a highly effective alternate dispute resolution system. Under Section 2(47), companies are legally required to address NCH grievances promptly to avoid direct prosecution in consumer commissions.",
+        "textTa": "வாங்கிய பில், உத்தரவாத அட்டை மற்றும் சுயாதீன அறிக்கையுடன் NCH 1915-ல் புகாரளித்தீர்கள். NCH உங்கள் புகாரை நிறுவனத்திற்கு அனுப்பியது. சட்ட நடவடிக்கைக்கு அஞ்சிய நிறுவனம், உங்களிடம் மன்னிப்பு கேட்டதுடன், டிவியை இலவசமாக பழுதுபார்த்து வழங்கியது!\n\nகற்றல் குறிப்பு: NCH என்பது ஒரு மிகச்சிறந்த முதல் படியாகும். நுகர்வோர் புகார்களை உடனடியாக தீர்க்க நிறுவனங்கள் கடமைப்பட்டுள்ளன.",
+        "outcomeType": "SUCCESS",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Summary",
+            "textTa": "சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "consumer_warranty_final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "consumer_warranty_warning",
+        "type": "OUTCOME",
+        "titleEn": "Public Exposure & Counter-Threats",
+        "titleTa": "பொதுவெளியில் வெளியிடுதல் & அச்சுறுத்தல்கள்",
+        "textEn": "You posted details online, which gained traction. However, the company's legal department threatened to sue you for defamation and \"defaming corporate reputation.\" Moreover, they still refused to fix your TV, leaving you without a working television or a legal resolution.\n\nLearning Note: While social media raises awareness, it does not guarantee a legally binding solution and can expose you to defamation threats. It is safer and more effective to use institutional legal mechanisms like the NCH.",
+        "textTa": "நீங்கள் விவரங்களை ஆன்லைனில் வெளியிட்டீர்கள். ஆனால் நிறுவனத்தின் சட்டத் துறை உங்கள் மீது அவதூறு வழக்கு தொடரப்போவதாக அச்சுறுத்தியது. மேலும், அவர்கள் உங்கள் டிவியையும் சரிசெய்ய மறுத்துவிட்டனர்.\n\nகற்றல் குறிப்பு: சமூக ஊடகங்கள் விழிப்புணர்வை ஏற்படுத்தினாலும், அவை சட்டப்பூர்வ தீர்வை வழங்காது. NCH அல்லது நுகர்வோர் நீதிமன்றம் போன்ற சட்ட வழிமுறைகளைப் பயன்படுத்துவதே பாதுகாப்பானது.",
+        "outcomeType": "WARNING",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Summary",
+            "textTa": "சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "consumer_warranty_final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "consumer_warranty_final_summary",
+        "type": "SUMMARY",
+        "titleEn": "Final Learning Recap",
+        "titleTa": "இறுதி கற்றல் சுருக்கம்",
+        "textEn": "Review your consumer rights regarding warranty claims, product liability, and legal redressal.",
+        "textTa": "உத்தரவாதக் கோரிக்கைகள், தயாரிப்புப் பொறுப்பு மற்றும் சட்டத் தீர்வுகள் தொடர்பான உங்கள் நுகர்வோர் உரிமைகளை மதிப்பாய்வு செய்யவும்.",
+        "outcomeType": null,
+        "choices": []
+      }
+    ],
+    "summary": {
+      "scenarioId": "consumer_warranty_denied",
+      "situationEn": "Warranty Claim Denied & Unfair Trade Practice",
+      "situationTa": "உத்தரவாதக் கோரிக்கை மறுப்பு & நியாயமற்ற வர்த்தக முறை",
+      "meaningEn": "Under the Consumer Protection Act (CPA) 2019, an Express Warranty (Section 2(42)) is legally binding. False claims of user-damage to deny free repairs constitute a deficiency in service and an Unfair Trade Practice (Section 2(47)), making the brand liable under Product Liability (Section 84).",
+      "meaningTa": "நுகர்வோர் பாதுகாப்பு சட்டம் 2019-ன் கீழ், வெளிப்படையான உத்தரவாதம் (பிரிவு 2(42)) சட்டப்பூர்வமாகக் கட்டுப்படுத்தக்கூடியது. பொய்யான காரணங்களைக் கூறி பழுதுபார்க்க மறுப்பது சேவைக்குறைபாடு மற்றும் நியாயமற்ற வர்த்தக முறையாகும் (பிரிவு 2(47)), இதற்கு தயாரிப்புப் பொறுப்பின் (பிரிவு 84) கீழ் நிறுவனம் பொறுப்பேற்க வேண்டும்.",
+      "actionsEn": [
+        "Verify express warranty terms at the time of purchase and preserve the warranty card and bill.",
+        "If a claim is denied verbally, demand a written inspection report specifying the exact technical cause of damage.",
+        "Obtain a second opinion or independent inspection report from a certified technician if you dispute the company’s diagnosis.",
+        "Leverage the National Consumer Helpline (NCH 1915) or send a formal legal notice to resolve the issue without court intervention.",
+        "File a formal complaint in the District Consumer Disputes Redressal Commission via the E-Daakhil online portal if the brand remains unresponsive."
+      ],
+      "actionsTa": [
+        "பொருளை வாங்கும் போது உத்தரவாத நிபந்தனைகளைச் சரிபார்த்து, உத்தரவாத அட்டை மற்றும் பில்லைப் பாதுகாப்பாக வைக்கவும்.",
+        "உத்தரவாதம் வாய்மொழியாக மறுக்கப்பட்டால், சேதத்தின் துல்லியமான காரணத்தைக் காட்டும் எழுத்துப்பூர்வ ஆய்வறிக்கையைக் கோருங்கள்.",
+        "நிறுவனத்தின் கூற்றை நீங்கள் எதிர்த்தால், சான்றளிக்கப்பட்ட சுயாதீன தொழில்நுட்ப வல்லுநரிடமிருந்து இரண்டாவது கருத்தைப் பெறுங்கள்.",
+        "நீதிமன்றத்திற்குச் செல்லாமல் தீர்க்க, தேசிய நுகர்வோர் ஹெல்ப்லைன் (NCH 1915) அல்லது முறையான சட்டபூர்வ அறிவிப்பைப் பயன்படுத்தவும்.",
+        "நிறுவனம் பதிலளிக்கவில்லை எனில், ஆன்லைன் இ-தாகில் (E-Daakhil) போர்டல் மூலம் மாவட்ட நுகர்வோர் குறைதீர் ஆணையத்தில் புகாரளிக்கவும்."
+      ],
+      "documentsEn": [
+        "Original purchase invoice/bill with clear date and merchant TIN/GST details.",
+        "Manufacturer warranty card with official dealer stamp.",
+        "Certified independent technician's report confirming manufacturing defect.",
+        "NCH grievance dossier or copies of legal notices sent via Speed Post with tracking receipts.",
+        "Photographs/video proof of the defective product displaying the black screen."
+      ],
+      "documentsTa": [
+        "அசல் கொள்முதல் விலைப்பட்டியல் / பில் (தேதி மற்றும் ஜிஎஸ்டி விவரங்களுடன்).",
+        "விற்பனையாளர் முத்திரையுடன் கூடிய உற்பத்தியாளரின் உத்தரவாத அட்டை.",
+        "தயாரிப்புக் குறைபாட்டை உறுதிப்படுத்தும் சான்றளிக்கப்பட்ட சுயாதீன தொழில்நுட்ப வல்லுநரின் அறிக்கை.",
+        "NCH புகார் அறிக்கை அல்லது ஸ்பீட் போஸ்ட் மூலம் அனுப்பப்பட்ட சட்டபூர்வ அறிவிப்பு நகல்கள்.",
+        "பழுதடைந்த பொருளின் புகைப்படங்கள் / வீடியோ ஆதாரங்கள்."
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "consumer_defective_product",
+      "categoryId": "consumer-protection-act",
+      "titleEn": "Defective Product",
+      "titleTa": "பழுதடைந்த பொருள்"
+    },
+    "stages": [
+      {
+        "localStageId": "consumer_defective_start",
+        "type": "CONTEXT",
+        "titleEn": "Situation",
+        "titleTa": "நிலைமை",
+        "textEn": "You bought a mixer grinder online for ₹4,500. Within 5 days, the motor overheats and emits a burning smell. The company refuses a replacement, and the seller blames you for customer misuse.",
+        "textTa": "ஆன்லைனில் ₹4,500-க்கு மிக்ஸி கிரைண்டர் வாங்கிய 5 நாட்களுக்குள் மோட்டார் அதிக வெப்பமடைந்து எரியும் வாசனை வருகிறது. மாற்றுப் பொருள் வழங்க நிறுவனம் மறுக்கிறது, மேலும் விற்பனையாளர் நீங்களே தவறாகப் பயன்படுத்தியதாகப் பழிசுமத்துகிறார்.",
+        "outcomeType": null,
+        "choices": [
+          {
+            "localChoiceId": "c1",
+            "textEn": "Request replacement under policy and file formal customer support complaint",
+            "textTa": "கொள்கையின் கீழ் மாற்றுப் பொருளைக் கோரி வாடிக்கையாளர் ஆதரவுப் பிரிவில் முறையான புகாரைப் பதிவுசெய்யுங்கள்",
+            "nextStageId": "consumer_defective_success"
+          },
+          {
+            "localChoiceId": "c2",
+            "textEn": "Continue using the dangerous product despite overheating",
+            "textTa": "மோட்டார் சூடாகி எரியும் வாசனை வந்தாலும் ஆபத்தான அந்தப் பொருளைத் தொடர்ந்து பயன்படுத்துங்கள்",
+            "nextStageId": "consumer_defective_loss"
+          },
+          {
+            "localChoiceId": "c3",
+            "textEn": "Threaten seller aggressively on social media without formal complaint",
+            "textTa": "முறையான புகார் அளிக்காமல் சமூக வலைதளங்களில் விற்பனையாளரை ஆக்ரோஷமாக அச்சுறுத்துங்கள்",
+            "nextStageId": "consumer_defective_warning"
+          }
+        ]
+      },
+      {
+        "localStageId": "consumer_defective_loss",
+        "type": "OUTCOME",
+        "titleEn": "Hazardous Failure",
+        "titleTa": "ஆபத்தான தயாரிப்பு பழுது",
+        "textEn": "The overheated motor caught fire, damaging your kitchen counter and ruining the appliance completely. Ignoring a clear safety warning led to property damage and financial loss.\n\nLearning Note: Under the Consumer Protection Act, 2019, you have the right to safety. Never continue using a malfunctioning electrical appliance that exhibits safety hazards.",
+        "textTa": "அதிக வெப்பமடைந்த மோட்டார் தீப்பிடித்து எரியத் தொடங்கி, சமையலறை மேடையைச் சேதப்படுத்தியதுடன் மிக்ஸியும் முழுமையாகப் பாழானது. பாதுகாப்பு எச்சரிக்கையை அலட்சியப்படுத்தியதால் சொத்துச் சேதமும் நிதி இழப்பும் ஏற்பட்டது.\n\nகற்றல் குறிப்பு: நுகர்வோர் பாதுகாப்புச் சட்டத்தின் கீழ் உங்களுக்குப் பாதுகாப்பு உரிமை உள்ளது. பழுதடைந்த மின் சாதனங்களைத் தொடர்ந்து பயன்படுத்த வேண்டாம்.",
+        "outcomeType": "LOSS",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Summary",
+            "textTa": "சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "consumer_defective_final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "consumer_defective_success",
+        "type": "OUTCOME",
+        "titleEn": "Replacement Approved",
+        "titleTa": "மாற்றுப் பொருள் அங்கீகரிக்கப்பட்டது",
+        "textEn": "By submitting a formal customer support complaint with a video of the smoke and your purchase receipt, the company approved a free brand-new replacement under the Consumer Protection Act, 2019!\n\nLearning Note: Under Section 2(10), a manufacturer or seller is legally required to resolve product defects. Providing solid visual evidence speeds up resolution significantly.",
+        "textTa": "புகை வரும் வீடியோ மற்றும் வாங்கியதற்கான பற்றுச்சீட்டுடன் முறையான புகார் அளித்ததால், நுகர்வோர் பாதுகாப்பு சட்டம் 2019-ன் கீழ் நிறுவனம் புதிய மாற்றுப் பொருளை இலவசமாக வழங்க ஒப்புக்கொண்டது!\n\nகற்றல் குறிப்பு: பிரிவு 2(10)-ன் கீழ் தயாரிப்புக் குறைபாடுகளைத் தீர்க்க வேண்டிய சட்டப் பொறுப்பு விற்பனையாளருக்கு உள்ளது.",
+        "outcomeType": "SUCCESS",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Summary",
+            "textTa": "சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "consumer_defective_final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "consumer_defective_warning",
+        "type": "OUTCOME",
+        "titleEn": "Defamation Threat",
+        "titleTa": "அவதூறு நோட்டீஸ் அபாயம்",
+        "textEn": "The seller responded by threatening legal action against you for defaming corporate reputation online without providing them a formal opportunity to resolve the issue under their policy.\n\nLearning Note: Public accusations without first attempting institutional redress can weaken your case and expose you to defamation counter-threats. Always initiate formal support tickets first.",
+        "textTa": "கொள்கையின் கீழ் தீர்வு காண முறையான வாய்ப்பளிக்காமல் சமூக வலைதளங்களில் அவதூறு பரப்பியதாகக் கூறி நிறுவனம் உங்களுக்கு எதிராகச் சட்ட நடவடிக்கை எடுக்கப்போவதாக அச்சுறுத்தியது.\n\nகற்றல் குறிப்பு: முறையான நுகர்வோர் புகார்களை முதலில் அளிக்காமல் சமூக வலைதளங்களில் அவதூறு பரப்புவது தேவையற்ற சிக்கல்களை உருவாக்கும்.",
+        "outcomeType": "WARNING",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Summary",
+            "textTa": "சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "consumer_defective_final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "consumer_defective_final_summary",
+        "type": "SUMMARY",
+        "titleEn": "Final Learning Recap",
+        "titleTa": "இறுதி கற்றல் சுருக்கம்",
+        "textEn": "Review your defective goods rights and product liability under the Consumer Protection Act.",
+        "textTa": "பழுதடைந்த பொருட்கள் மற்றும் தயாரிப்புப் பொறுப்பு தொடர்பான நுகர்வோர் உரிமைகளை மதிப்பாய்வு செய்யவும்.",
+        "outcomeType": null,
+        "choices": []
+      }
+    ],
+    "summary": {
+      "scenarioId": "consumer_defective_product",
+      "situationEn": "Purchase of defective appliance and denial of replacement",
+      "situationTa": "பழுதடைந்த வீட்டு உபயோகப் பொருள் வாங்குதல் & மாற்று மறுப்பு",
+      "meaningEn": "Under the Consumer Protection Act (CPA) 2019, consumers have the \"Right to Safety\" (Section 2(9)) and protection against \"Defective Goods\" (Section 2(10)). Manufacturers are bound under \"Product Liability\" (Section 84) to compensate for any defect.",
+      "meaningTa": "நுகர்வோர் பாதுகாப்பு சட்டம் 2019-ன் கீழ், நுகர்வோருக்கு \"பாதுகாப்பு உரிமை\" (பிரிவு 2(9)) மற்றும் \"பழுதடைந்த பொருட்களுக்கு\" எதிரான பாதுகாப்பு (பிரிவு 2(10)) உண்டு. தயாரிப்பாளர்கள் \"தயாரிப்புப் பொறுப்பின்\" (பிரிவு 84) கீழ் இழப்பீடு வழங்க கடமைப்பட்டுள்ளனர்.",
+      "actionsEn": [
+        "Immediately stop using any defective product that displays safety hazards like burning smells.",
+        "Take video and photo evidence of the defect in action and preserve the purchase invoice.",
+        "File a formal written complaint with the platform customer support within the replacement window.",
+        "If the seller is unresponsive, file a complaint on the National Consumer Helpline (NCH 1915)."
+      ],
+      "actionsTa": [
+        "எரியும் வாசனை போன்ற பாதுகாப்பு அபாயங்களைக் காட்டும் பழுதடைந்த பொருளைப் பயன்படுத்துவதை உடனடியாக நிறுத்தவும்.",
+        "குறைபாட்டின் வீடியோ மற்றும் புகைப்பட ஆதாரங்களைச் சேகரித்து, கொள்முதல் பில்லைப் பாதுகாக்கவும்.",
+        "மாற்று/திரும்பப் பெறும் காலக்கெடுவிற்குள் தளம் அல்லது நிறுவன வாடிக்கையாளர் ஆதரவிடம் முறையான புகாரை அளிக்கவும்.",
+        "விற்பனையாளர் பதிலளிக்கவில்லை எனில், தேசிய நுகர்வோர் ஹெல்ப்லைன் (NCH 1915)-ல் புகாரளிக்கவும்."
+      ],
+      "documentsEn": [
+        "Original purchase invoice/tax bill showing seller details and GST.",
+        "Photos and video proof of the defect (smoke, overheating, malfunction).",
+        "Copy of email communications sent to customer support requesting replacement.",
+        "Manufacturer warranty card with dealer stamp."
+      ],
+      "documentsTa": [
+        "விற்பனையாளர் விவரங்கள் மற்றும் ஜிஎஸ்டி காட்டும் அசல் கொள்முதல் பில் / வரி விலைப்பட்டியல்.",
+        "குறைபாட்டின் புகைப்படங்கள் மற்றும் வீடியோ ஆதாரங்கள் (புகை, அதிக வெப்பம்).",
+        "வாடிக்கையாளர் ஆதரவிற்கு அனுப்பப்பட்ட மாற்றுப் பொருள் கோரும் மின்னஞ்சல் நகல்.",
+        "டீலர் முத்திரையுடன் கூடிய உற்பத்தியாளரின் உத்தரவாத அட்டை."
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "consumer_service_not_delivered",
+      "categoryId": "consumer-protection-act",
+      "titleEn": "Service Not Delivered",
+      "titleTa": "சேவை வழங்கப்படவில்லை"
+    },
+    "stages": [
+      {
+        "localStageId": "consumer_service_start",
+        "type": "CONTEXT",
+        "titleEn": "Situation",
+        "titleTa": "நிலைமை",
+        "textEn": "You paid ₹15,000 in advance for a home appliance installation service. The technicians never arrive on the scheduled date. The company repeatedly delays the appointment with vague excuses, refusing to give you a definitive date or refund.",
+        "textTa": "வீட்டு உபயோகப் பொருள் நிறுவல் சேவைக்காக ₹15,000 முன்பணம் செலுத்தினீர்கள். ஆனால் குறிப்பிட்ட தேதியில் தொழில்நுட்ப வல்லுநர்கள் வரவில்லை. நிறுவனம் திட்டவட்டமான தேதியையோ அல்லது பணத்தையோ திருப்பித் தராமல் மழுப்பலான காரணங்களைக் கூறி தொடர்ந்து தாமதப்படுத்துகிறது.",
+        "outcomeType": null,
+        "choices": [
+          {
+            "localChoiceId": "c1",
+            "textEn": "Send formal written complaint requesting refund with strict deadline",
+            "textTa": "பணத்தைத் திரும்பப் பெறக் கோரி முறையான எழுத்துப்பூர்வ புகாரை அனுப்பி, கடுமையான காலக்கெடுவை விதிக்கவும்",
+            "nextStageId": "consumer_service_success"
+          },
+          {
+            "localChoiceId": "c2",
+            "textEn": "Ignore issue and wait indefinitely for technicians to contact you",
+            "textTa": "பிரச்சனையை அலட்சியப்படுத்திவிட்டு, தொழில்நுட்ப வல்லுநர்கள் உங்களைத் தொடர்பு கொள்ளும் வரை காலவரையின்றி காத்திருங்கள்",
+            "nextStageId": "consumer_service_loss"
+          },
+          {
+            "localChoiceId": "c3",
+            "textEn": "Pay additional unofficial \"priority charge\" of ₹2,000 demanded by technician",
+            "textTa": "பணியை விரைவுபடுத்த ஒரு தொழில்நுட்ப வல்லுநர் முறைசாராமாகக் கோரிய ₹2,000 \"முன்னுரிமைக் கட்டணத்தை\" செலுத்துங்கள்",
+            "nextStageId": "consumer_service_warning"
+          }
+        ]
+      },
+      {
+        "localStageId": "consumer_service_loss",
+        "type": "OUTCOME",
+        "titleEn": "Money and Refund Lost",
+        "titleTa": "பணமும் காலக்கெடுவும் இழப்பு",
+        "textEn": "By waiting indefinitely, you missed the bank dispute window and the service provider closed their online portal, leaving you without the service or your ₹15,000 advance.\n\nLearning Note: Do not wait indefinitely for service failures. Timely written objections are necessary to maintain your legal claim under the law.",
+        "textTa": "காலவரையின்றி காத்திருந்ததால், வங்கியின் பணத் தகராறு காலக்கெடுவை இழந்தீர்கள், மேலும் சேவை நிறுவனம் தனது ஆன்லைன் போர்ட்டலை மூடிவிட்டதால், சேவையும் கிடைக்காமல் ₹15,000 முன்பணமும் வீணானது.\n\nகற்றல் குறிப்பு: சேவைத் தவறுகளுக்குக் காலவரையின்றி காத்திருக்கக் கூடாது. சட்டப்பூர்வ புகாரை உரிய நேரத்தில் எழுத்துப்பூர்வமாகப் பதிவு செய்ய வேண்டும்.",
+        "outcomeType": "LOSS",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Summary",
+            "textTa": "சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "consumer_service_final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "consumer_service_success",
+        "type": "OUTCOME",
+        "titleEn": "Refund & Compensation",
+        "titleTa": "முழு ரீஃபண்ட் & இழப்பீடு",
+        "textEn": "Your formal written complaint with the advance payment receipt prompted the company to issue a full ₹15,000 refund alongside a compensation discount voucher for the service failure!\n\nLearning Note: Under Section 2(11), \"Deficiency in Service\" covers pre-paid services not delivered. A formal notice signals legal preparedness, forcing immediate response.",
+        "textTa": "முன்பணம் செலுத்திய ரசீதுடன் நீங்கள் அனுப்பிய முறையான எழுத்துப்பூர்வ புகாரைத் தொடர்ந்து, நிறுவனம் ₹15,000 முழுப் பணத்தையும் திருப்பி அளித்ததுடன், சேவைத் தவறுக்காக இழப்பீட்டு தள்ளுபடி வவுச்சரையும் வழங்கியது!\n\nகற்றல் குறிப்பு: பிரிவு 2(11)-ன் கீழ், முன்பணம் பெற்றுக் கொண்டு சேவை வழங்காமல் இருப்பது சேவைக்குறைபாடாகக் கருதப்பட்டு, நுகர்வோருக்குப் பணத்தைத் திரும்பப் பெறும் உரிமையை வழங்குகிறது.",
+        "outcomeType": "SUCCESS",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Summary",
+            "textTa": "சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "consumer_service_final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "consumer_service_warning",
+        "type": "OUTCOME",
+        "titleEn": "Unofficial Scam Victim",
+        "titleTa": "முறைசாரா மோசடிக்கு ஆளாதல்",
+        "textEn": "You paid the additional ₹2,000, but the person who called was a rogue technician who pocketed the money and never showed up. The company disowned the transaction because it was paid unofficially.\n\nLearning Note: Paying extra charges outside the company's official payment channels leaves you legally unprotected. Never make unofficial cash or digital transfers.",
+        "textTa": "நீங்கள் கூடுதல் ₹2,000 செலுத்தினீர்கள், ஆனால் தொலைபேசியில் அழைத்தவர் ஒரு ஏமாற்று நபர் ஆவார். அவர் பணத்தைப் பெற்றுக்கொண்டு வரவில்லை. முறைசாரா முறையில் பணம் செலுத்தியதால் நிறுவனம் இதற்குப் பொறுப்பேற்க மறுத்துவிட்டது.\n\nகற்றல் குறிப்பு: நிறுவனத்தின் அதிகாரப்பூர்வ சேனல்களுக்கு வெளியே கூடுதல் கட்டணம் செலுத்துவது உங்களைச் சட்டப் பாதுகாப்பற்றதாக மாற்றும்.",
+        "outcomeType": "WARNING",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Summary",
+            "textTa": "சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "consumer_service_final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "consumer_service_final_summary",
+        "type": "SUMMARY",
+        "titleEn": "Final Learning Recap",
+        "titleTa": "இறுதி கற்றல் சுருக்கம்",
+        "textEn": "Review your deficiency in service rights and pre-paid service protections under consumer law.",
+        "textTa": "சேவைக்குறைபாடு மற்றும் முன்பணம் செலுத்திய சேவைகளுக்கான நுகர்வோர் உரிமைகளை மதிப்பாய்வு செய்யவும்.",
+        "outcomeType": null,
+        "choices": []
+      }
+    ],
+    "summary": {
+      "scenarioId": "consumer_service_not_delivered",
+      "situationEn": "Failure to deliver pre-paid services",
+      "situationTa": "முன்பணம் செலுத்திய சேவை வழங்கப்படாமை",
+      "meaningEn": "Under Section 2(11) of the CPA 2019, \"Deficiency in Service\" refers to any fault, imperfection, or shortcoming in performance. Pre-paid services are legally contractually protected, making refunds mandatory on failure.",
+      "meaningTa": "நுகர்வோர் பாதுகாப்பு சட்டம் 2019-ன் பிரிவு 2(11)-ன் கீழ், \"சேவைக்குறைபாடு\" என்பது சேவையின் தரம் அல்லது செயல்திறனில் உள்ள ஏதேனும் பற்றாக்குறையைக் குறிக்கிறது. முன்பணம் செலுத்திய சேவைகள் வழங்கப்படாவிட்டால் ரீஃபண்ட் சட்டப்பூர்வமாகக் கட்டாயமாகும்.",
+      "actionsEn": [
+        "Always retain copies of the service booking confirmation and payment receipts.",
+        "Send a formal written notice to the provider's official customer care email stating deficiency.",
+        "Never make unofficial cash or digital payments to individual technicians outside official pathways.",
+        "File a dispute on NCH (1915) or approach the Consumer Forum if the refund is denied."
+      ],
+      "actionsTa": [
+        "சேவை முன்பதிவு உறுதிப்படுத்தல் மற்றும் கட்டண ரசீதுகளின் நகல்களை எப்போதும் வைத்திருக்கவும்.",
+        "சேவைக்குறைபாட்டைக் குறிப்பிட்டு சேவை வழங்குநரின் அதிகாரப்பூர்வ மின்னஞ்சலுக்கு முறையான எழுத்துப்பூர்வ அறிவிப்பை அனுப்பவும்.",
+        "அதிகாரப்பூர்வ கட்டண நுழைவாயிலுக்கு வெளியே தனிப்பட்ட தொழில்நுட்ப வல்லுநர்களுக்கு முறைசாரா முறையில் பணம் செலுத்த வேண்டாம்.",
+        "பணம் திருப்பித் தரப்படாவிட்டால், தேசிய நுகர்வோர் ஹெல்ப்லைனில் (NCH 1915) புகாரளிக்கவும் அல்லது நுகர்வோர் மன்றத்தை அணுகவும்."
+      ],
+      "documentsEn": [
+        "Service order booking confirmation receipt and transaction details.",
+        "Payment receipt displaying advance payment of ₹15,000.",
+        "Email conversation history showing the service provider's failure and excuses.",
+        "Copy of the formal written complaint sent to the company."
+      ],
+      "documentsTa": [
+        "சேவை ஒழுங்கு முன்பதிவு உறுதிப்படுத்தல் ரசீது மற்றும் பரிவர்த்தனை விவரங்கள்.",
+        "₹15,000 முன்பணம் செலுத்தியதைக் காட்டும் கட்டண ரசீது.",
+        "சேவை வழங்குநரின் தவறுகள் மற்றும் காரணங்களைக் காட்டும் மின்னஞ்சல் உரையாடல் வரலாறு.",
+        "நிறுவனத்திற்கு அனுப்பப்பட்ட முறையான எழுத்துப்பூர்வ புகாரின் நகல்."
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "consumer_false_advertisement",
+      "categoryId": "consumer-protection-act",
+      "titleEn": "False Advertisement",
+      "titleTa": "தவறான விளம்பரம்"
+    },
+    "stages": [
+      {
+        "localStageId": "consumer_adv_start",
+        "type": "CONTEXT",
+        "titleEn": "Situation",
+        "titleTa": "நிலைமை",
+        "textEn": "You bought a smartphone online after watching a video advertisement claiming it is \"100% waterproof up to 5 meters.\" During light rain, the phone stops working due to water ingress. The service center refuses to repair it under warranty, claiming \"liquid damage voids warranty\" and demands ₹8,000 for repair.",
+        "textTa": "\"5 மீட்டர் வரை 100% நீர்ப்புகா (waterproof)\" என்று விளம்பரத்தைப் பார்த்து ஆன்லைனில் ஸ்மார்ட்போன் வாங்கினீர்கள். லேசான மழையின் போது, தண்ணீர் புகுந்து போன் வேலை செய்யாமல் போகிறது. \"தண்ணீர் சேதத்திற்கு உத்தரவாதம் செல்லாது\" என்று கூறி பழுதுபார்க்க ₹8,000 கட்டணம் கேட்கிறது சேவை மையம்.",
+        "outcomeType": null,
+        "choices": [
+          {
+            "localChoiceId": "c1",
+            "textEn": "Collect original advertisement proof and file formal misleading advertisement complaint",
+            "textTa": "அசல் விளம்பரத்தின் ஆதாரங்களைச் சேகரித்து, தவறான விளம்பரத்திற்கு எதிராக முறையான புகாரைப் பதிவுசெய்யுங்கள்",
+            "nextStageId": "consumer_false_advertisement_success"
+          },
+          {
+            "localChoiceId": "c2",
+            "textEn": "Accept company excuse and pay ₹8,000 repair cost out of pocket",
+            "textTa": "நிறுவனத்தின் காரணத்தை ஏற்றுக்கொண்டு ₹8,000 பழுதுபார்ப்புக் கட்டணத்தை உங்கள் சொந்தப் பணத்திலிருந்து செலுத்துங்கள்",
+            "nextStageId": "consumer_false_advertisement_loss"
+          },
+          {
+            "localChoiceId": "c3",
+            "textEn": "Post exaggerated fake claims online saying phone exploded due to rain to gain attention",
+            "textTa": "கவனத்தை ஈர்ப்பதற்காக மழையினால் போன் வெடித்துவிட்டது என்று ஆன்லைனில் மிகைப்படுத்தப்பட்ட பொய்யான குற்றச்சாட்டுகளைப் பரப்புங்கள்",
+            "nextStageId": "consumer_false_advertisement_warning"
+          }
+        ]
+      },
+      {
+        "localStageId": "consumer_false_advertisement_loss",
+        "type": "OUTCOME",
+        "titleEn": "Unwarranted Expense",
+        "titleTa": "தேவையற்ற பழுதுபார்ப்புச் செலவு",
+        "textEn": "You paid ₹8,000 for a feature that was advertised as built-in. By accepting their excuse, you allowed the brand to escape responsibility for misleading advertisement and suffered financial loss.\n\nLearning Note: Under the Consumer Protection Act, paying for repairs when a product fails to live up to its express advertised claims is unnecessary. Legal provisions protect you from deceptive advertising.",
+        "textTa": "உள்ளமைக்கப்பட்டதாக விளம்பரப்படுத்தப்பட்ட ஒரு அம்சத்திற்காக நீங்கள் ₹8,000 செலுத்தினீர்கள். அவர்களின் காரணத்தை ஏற்றுக்கொண்டதால், தவறான விளம்பரத்திற்கான பொறுப்பில் இருந்து நிறுவனம் தப்ப வழிவகுத்ததுடன் உங்களுக்கு நிதி இழப்பும் ஏற்பட்டது.\n\nகற்றல் குறிப்பு: விளம்பரத்தில் உறுதியளிக்கப்பட்டபடி தயாரிப்பு செயல்படாத போது, அதன் பழுதுபார்ப்புக்கு நுகர்வோர் பணம் செலுத்தத் தேவையில்லை.",
+        "outcomeType": "LOSS",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Summary",
+            "textTa": "சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "consumer_false_advertisement_final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "consumer_false_advertisement_success",
+        "type": "OUTCOME",
+        "titleEn": "Misleading Claim Resolved",
+        "titleTa": "தவறான விளம்பரத்திற்குத் தீர்வு",
+        "textEn": "Using the recorded advertisement proof of the \"100% waterproof\" claim, you filed an NCH complaint. The company admitted the advertisement was misleading and provided a free replacement under the Consumer Protection Act!\n\nLearning Note: Under Section 2(28), misleading claims that falsely describe the quality or capability of products are strictly illegal. Presenting ads as express warranties guarantees your rights.",
+        "textTa": "\"100% நீர்ப்புகா\" விளம்பரத்தின் ஆதாரத்துடன் NCH-ல் புகாரளித்தீர்கள். நிறுவனம் விளம்பரம் தவறானது என்பதை ஒப்புக்கொண்டு, நுகர்வோர் பாதுகாப்பு சட்டத்தின் கீழ் இலவச மாற்றுப் போனை வழங்கியது!\n\nகற்றல் குறிப்பு: பிரிவு 2(28)-ன் கீழ் தயாரிப்பின் தரம் குறித்து தவறான விளம்பரம் செய்வது சட்டவிரோதமாகும். விளம்பர ஆதாரங்கள் உங்கள் உரிமைகளை எளிதில் பெற்றுத்தரும்.",
+        "outcomeType": "SUCCESS",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Summary",
+            "textTa": "சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "consumer_false_advertisement_final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "consumer_false_advertisement_warning",
+        "type": "OUTCOME",
+        "titleEn": "Fake Accusation Risk",
+        "titleTa": "சட்ட நம்பகத்தன்மை இழப்பு",
+        "textEn": "By posting fake claims that the phone exploded, the company's legal team exposed your lie using service center photos, weakening your legal credibility and threatening counter-legal action for defamation.\n\nLearning Note: Never fabricate or exaggerate claims. Factual accuracy is your strongest shield in consumer disputes. Exaggerations turn a winning legal case into a liability.",
+        "textTa": "போன் வெடித்ததாகப் பொய்ப் பிரச்சாரம் செய்ததால், சேவை மைய புகைப்படங்களை வைத்து நிறுவனம் உங்களின் பொய்யை அம்பலப்படுத்தியது. இது உங்கள் சட்ட நம்பகத்தன்மையைக் கெடுத்ததுடன் அவதூறு சட்ட நடவடிக்கைக்கு வழிவகுத்தது.\n\nகற்றல் குறிப்பு: ஒருபோதும் பொய் வழக்குகளையோ அல்லது மிகைப்படுத்தப்பட்ட குற்றச்சாட்டுகளையோ பரப்பக் கூடாது. நுகர்வோர் வழக்குகளில் உண்மை மட்டுமே உங்களுக்குச் சாதகமாக அமையும்.",
+        "outcomeType": "WARNING",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Summary",
+            "textTa": "சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "consumer_false_advertisement_final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "consumer_false_advertisement_final_summary",
+        "type": "SUMMARY",
+        "titleEn": "Final Learning Recap",
+        "titleTa": "இறுதி கற்றல் சுருக்கம்",
+        "textEn": "Review your rights against misleading advertisements and unfair trade practices under consumer law.",
+        "textTa": "தவறான விளம்பரங்கள் மற்றும் நியாயமற்ற வர்த்தக முறைகளுக்கு எதிரான நுகர்வோர் உரிமைகளை மதிப்பாய்வு செய்யவும்.",
+        "outcomeType": null,
+        "choices": []
+      }
+    ],
+    "summary": {
+      "scenarioId": "consumer_false_advertisement",
+      "situationEn": "Misleading product claims and warranty denial",
+      "situationTa": "தவறான விளம்பரம் மற்றும் உத்தரவாத மறுப்பு",
+      "meaningEn": "Under Section 2(28) of the CPA 2019, a \"Misleading Advertisement\" falsely describes a product or guarantees performance without scientific basis. The Central Consumer Protection Authority (CCPA) regulates and fines brands for such violations.",
+      "meaningTa": "நுகர்வோர் பாதுகாப்பு சட்டம் 2019-ன் பிரிவு 2(28)-ன் கீழ், \"தவறான விளம்பரம்\" என்பது ஒரு பொருளைப் பற்றிப் பொய்யான விவரங்களைத் தருவதாகும். மத்திய நுகர்வோர் பாதுகாப்பு ஆணையம் (CCPA) இத்தகைய விதிமீறல்களுக்கு அபராதம் விதிக்கிறது.",
+      "actionsEn": [
+        "Save brochure PDFs, video ads, or website screenshots displaying the product claims at the time of purchase.",
+        "Never agree to pay repair fees for features explicitly advertised as built-in.",
+        "File a formal complaint with the Central Consumer Protection Authority (CCPA) online regarding unfair trade practices.",
+        "Submit a grievance on the National Consumer Helpline (NCH 1915) citing misleading representation."
+      ],
+      "actionsTa": [
+        "பொருள் வாங்கும் போது அதன் விளம்பர கையேடு PDF-கள் அல்லது இணையதள ஸ்கிரீன்ஷாட்டுகளைச் சேமித்து வைக்கவும்.",
+        "விளம்பரம் செய்யப்பட்ட அம்சங்கள் பழுதடையும் போது பழுதுபார்ப்புக் கட்டணம் செலுத்த உடன்பட வேண்டாம்.",
+        "நியாயமற்ற வர்த்தக நடைமுறை குறித்து மத்திய நுகர்வோர் பாதுகாப்பு ஆணையத்திடம் (CCPA) ஆன்லைனில் முறையான புகாரை அளிக்கவும்.",
+        "தவறான பிரதிநிதித்துவத்தைக் குறிப்பிட்டு தேசிய நுகர்வோர் ஹெல்ப்லைனில் (NCH 1915) முறையிடவும்."
+      ],
+      "documentsEn": [
+        "Original tax invoice showing product purchase details and date.",
+        "Screen recording, PDF brochure, or link to the misleading advertisement.",
+        "Job sheet or rejection letter from the service center stating liquid damage.",
+        "Written communication with brand refusing warranty repair."
+      ],
+      "documentsTa": [
+        "தயாரிப்பு வாங்கிய விவரங்கள் மற்றும் தேதியைக் காட்டும் அசல் வரி விலைப்பட்டியல்.",
+        "தவறான விளம்பரத்தின் ஸ்கிரீன் ரெக்கார்டிங் அல்லது PDF கையேடு.",
+        "தண்ணீர் நுழைந்ததாகக் கூறும் சேவை மையத்தின் மறுப்புக் கடிதம் அல்லது வேலைத் தாள்.",
+        "உத்தரவாதப் பழுதுபார்ப்பை மறுத்து நிறுவனத்துடன் மேற்கொள்ளப்பட்ட உரையாடல் நகல்."
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "consumer_online_delivery_issue",
+      "categoryId": "consumer-protection-act",
+      "titleEn": "Online Delivery Issue",
+      "titleTa": "ஆன்லைன் டெலிவரி பிரச்சனை"
+    },
+    "stages": [
+      {
+        "localStageId": "consumer_delivery_start",
+        "type": "CONTEXT",
+        "titleEn": "Situation",
+        "titleTa": "நிலைமை",
+        "textEn": "You ordered a pair of branded leather shoes online for ₹6,000. On delivery, the box is damaged and contains a cheap fake product of the wrong size. The e-commerce platform's automated customer service bot repeatedly rejects your return request saying \"delivery was successfully completed.\"",
+        "textTa": "ஆன்லைனில் ₹6,000-க்கு பிராண்டட் தோல் காலணிகளை ஆர்டர் செய்தீர்கள். டெலிவரி செய்யப்பட்ட போது பெட்டி சேதமடைந்துள்ளதுடன், அதில் தவறான அளவிலான மலிவான போலி தயாரிப்பு உள்ளது. ஆன்லைன் தளத்தின் வாடிக்கையாளர் சேவை போட் \"டெலிவரி வெற்றிகரமாக முடிந்தது\" எனக் கூறி உங்கள் ரிட்டர்ன் கோரிக்கையைத் திரும்பத் திரும்ப நிராகரிக்கிறது.",
+        "outcomeType": null,
+        "choices": [
+          {
+            "localChoiceId": "c1",
+            "textEn": "Raise formal complaint, provide structural delivery proof, and escalate to grievance officer",
+            "textTa": "முறையான புகாரை அளித்து, தயாரிப்பின் அசல் புகைப்படங்களுடன் தளத்தின் குறைதீர் அதிகாரிக்கு (Grievance Officer) கொண்டு செல்லுங்கள்",
+            "nextStageId": "consumer_delivery_success"
+          },
+          {
+            "localChoiceId": "c2",
+            "textEn": "Discard packaging material and ignore return process deadlines",
+            "textTa": "பேக்கிங் பொருட்களைத் தூக்கி எறிந்துவிட்டு, ரிட்டர்ன் செய்வதற்கான காலக்கெடுவைக் கடந்துவிடுங்கள்",
+            "nextStageId": "consumer_delivery_loss"
+          },
+          {
+            "localChoiceId": "c3",
+            "textEn": "Directly confront and threaten the delivery agent instead of platform support",
+            "textTa": "தள ஆதரவைத் தொடர்புகொள்வதற்குப் பதிலாக, பொருளைக் கொண்டு வந்த டெலிவரி நபரைத் தடுத்து நிறுத்தி ஆக்ரோஷமாக அச்சுறுத்துங்கள்",
+            "nextStageId": "consumer_delivery_warning"
+          }
+        ]
+      },
+      {
+        "localStageId": "consumer_delivery_loss",
+        "type": "OUTCOME",
+        "titleEn": "Return Denied",
+        "titleTa": "புகார் நிராகரிப்பு",
+        "textEn": "You discarded the original outer box and missed the 7-day return window. The platform permanently rejected your complaint due to lack of proof and packaging, leaving you with useless fake shoes and ₹6,000 loss.\n\nLearning Note: In e-commerce transactions, maintaining delivery packaging, tracking slips, and acting within the return window is vital. Discarding packaging invalidates your dispute rights.",
+        "textTa": "நீங்கள் அசல் பெட்டியைத் தூக்கி எறிந்துவிட்டு 7 நாட்கள் காலக்கெடுவையும் தவறவிட்டீர்கள். போதிய ஆதாரங்கள் மற்றும் பேக்கேஜிங் இல்லாததால் தளம் உங்கள் புகாரை நிரந்தரமாக நிராகரித்தது. இதனால் உங்களுக்கு ₹6,000 நிதி இழப்பு ஏற்பட்டது.\n\nகற்றல் குறிப்பு: மின்-வணிகத்தில், பேக்கேஜிங் பொருட்கள் மற்றும் டிராக்கிங் விபரங்களைப் பாதுகாப்பது மற்றும் உரிய காலக்கெடுவிற்குள் செயல்படுவது முக்கியமாகும்.",
+        "outcomeType": "LOSS",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Summary",
+            "textTa": "சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "consumer_online_delivery_issue_final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "consumer_delivery_success",
+        "type": "OUTCOME",
+        "titleEn": "Refund Approved",
+        "titleTa": "ரீஃபண்ட் அங்கீகரிக்கப்பட்டது",
+        "textEn": "By sending photos of the damaged box and the fake shoes to the platform's Grievance Officer, the platform approved a full refund and initiated investigation against the seller under E-Commerce Rules!\n\nLearning Note: Under the CPA E-Commerce Rules 2020, platforms are strictly liable for product authenticity and must have grievance mechanisms to resolve complaints within statutory timelines.",
+        "textTa": "சேதமடைந்த பெட்டி மற்றும் போலி காலணிகளின் புகைப்படங்களைக் குறைதீர் அதிகாரிக்கு அனுப்பியதன் மூலம், தளம் முழுப் பணத்தையும் திருப்பி வழங்க ஒப்புக்கொண்டதுடன் மின்-வணிக விதிகளின் கீழ் விற்பனையாளர் மீது விசாரணையைத் தொடங்கியது!\n\nகற்றல் குறிப்பு: மின்-வணிக விதிகள் 2020-ன் கீழ், தளங்கள் தயாரிப்புகளின் நம்பகத்தன்மைக்குப் பொறுப்பாவதோடு, புகார்களைத் தீர்க்க முறையான குறைதீர் அமைப்பைக் கொண்டிருக்க வேண்டும்.",
+        "outcomeType": "SUCCESS",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Summary",
+            "textTa": "சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "consumer_online_delivery_issue_final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "consumer_delivery_warning",
+        "type": "OUTCOME",
+        "titleEn": "Misdirected Escalation",
+        "titleTa": "விசாரணை தாமதம் & அசௌகரியம்",
+        "textEn": "Threatening the delivery agent did not solve the issue as they are third-party couriers with no platform authority. It delayed your official complaint, causing you to almost miss the return window.\n\nLearning Note: Delivery executives are third-party service providers and have no power to authorize returns or refunds. Escalating to the platform's structured support channels is the only legally effective path.",
+        "textTa": "டெலிவரி நபரை அச்சுறுத்தியதால் எந்தப் பயனும் இல்லை. ஏனெனில் அவர் மூன்றாம் தரப்பு கூரியர் நபர் மட்டுமே. இது உங்களின் முறையான புகாரைத் தாமதப்படுத்தி, ரிட்டர்ன் செய்யும் காலக்கெடுவை நெருங்கச் செய்தது.\n\nகற்றல் குறிப்பு: டெலிவரி செய்பவர்கள் கூரியர் முகவர்கள் மட்டுமே. பணத்தைத் திருப்பித் தரும் அதிகாரம் அவர்களுக்கு இல்லை. எனவே நிறுவனத்தின் அதிகாரப்பூர்வ சேனல்களைத் தொடர்புகொள்வதே தீர்வு தரும்.",
+        "outcomeType": "WARNING",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Summary",
+            "textTa": "சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "consumer_online_delivery_issue_final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "consumer_online_delivery_issue_final_summary",
+        "type": "SUMMARY",
+        "titleEn": "Final Learning Recap",
+        "titleTa": "இறுதி கற்றல் சுருக்கம்",
+        "textEn": "Review your e-commerce rights, platform liabilities, and fake product delivery recourse.",
+        "textTa": "ஆன்லைன் நுகர்வோர் உரிமைகள், மின்-வணிக விதிகள் மற்றும் போலி தயாரிப்புகளுக்கான தீர்வுகள் குறித்து மதிப்பாய்வு செய்யவும்.",
+        "outcomeType": null,
+        "choices": []
+      }
+    ],
+    "summary": {
+      "scenarioId": "consumer_online_delivery_issue",
+      "situationEn": "E-commerce fake product delivery and return denial",
+      "situationTa": "ஆன்லைன் போலி தயாரிப்பு டெலிவரி மற்றும் ரிட்டர்ன் மறுப்பு",
+      "meaningEn": "Under the CPA (E-Commerce) Rules 2020, every platform must appoint a Grievance Officer (Rule 5(4)) to address complaints. Selling counterfeit products is a serious offense under Unfair Trade Practices (Section 2(47)).",
+      "meaningTa": "நுகர்வோர் பாதுகாப்பு (மின்-வணிக) விதிகள் 2020-ன் கீழ், புகார்களைத் தீர்க்க ஒவ்வொரு ஆன்லைன் தளமும் குறைதீர் அதிகாரியை நியமிக்க வேண்டும். போலி தயாரிப்புகளை விற்பது பிரிவு 2(47)-ன் கீழ் கடுமையான குற்றமாகும்.",
+      "actionsEn": [
+        "Always record an unboxing video when opening high-value packages ordered online.",
+        "Retain all original packaging material and shipping labels until the return is processed.",
+        "Locate the platform's official Grievance Officer details and file a written escalation email.",
+        "If unresolved, file an official complaint on E-Daakhil or the NCH portal (1915)."
+      ],
+      "actionsTa": [
+        "ஆன்லைனில் ஆர்டர் செய்யப்படும் மதிப்புமிக்கப் பொருட்களைப் பிரிக்கும் போது எப்போதும் ஒரு அன்பாக்சிங் வீடியோவை எடுக்கவும்.",
+        "ரிட்டர்ன் செய்யும் காலம் முடியும் வரை அசல் பேக்கேஜிங் மற்றும் லேபிள்களைப் பாதுகாப்பாக வைத்திருக்கவும்.",
+        "தளத்தின் குறைதீர் அதிகாரியின் விவரங்களைக் கண்டறிந்து முறையான மின்னஞ்சல் புகாரை அனுப்பவும்.",
+        "தீர்வு கிடைக்கவில்லை எனில், நுகர்வோர் மன்ற போர்டல் (E-Daakhil) அல்லது NCH (1915)-ல் புகாரளிக்கவும்."
+      ],
+      "documentsEn": [
+        "Order booking invoice displaying product name, cost, and transaction ID.",
+        "Photographs and unboxing video of the fake/damaged product received.",
+        "Shipping label containing barcode and tracker details.",
+        "Rejection screenshot or email thread from automated customer support."
+      ],
+      "documentsTa": [
+        "தயாரிப்பின் பெயர், விலை மற்றும் பரிவர்த்தனை ஐடி காட்டும் ஆர்டர் பில்.",
+        "பெறப்பட்ட போலி/சேதமடைந்த தயாரிப்பின் புகைப்படங்கள் மற்றும் அன்பாக்சிங் வீடியோ.",
+        "பார்கோடு மற்றும் டிராக்கர் விவரங்கள் அடங்கிய கூரியர் லேபிள்.",
+        "வாடிக்கையாளர் ஆதரவு போட் உங்கள் கோரிக்கையை நிராகரித்த ஸக்கீரின்ஷாட் நகல்."
+      ]
+    }
+  }
+]

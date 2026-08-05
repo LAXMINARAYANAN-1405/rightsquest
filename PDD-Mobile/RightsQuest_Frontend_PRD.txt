@@ -1,0 +1,1232 @@
+================================================================================
+               RIGHTSQUEST — FRONTEND PRODUCT REQUIREMENTS DOCUMENT
+                         UI/UX Specification & Build Plan
+================================================================================
+Version       : 1.0
+Platform      : Android (Jetpack Compose + Material Design 3)
+Prepared by   : Product Team
+Status        : Draft
+================================================================================
+
+
+────────────────────────────────────────────────────────────────────────────────
+SECTION 1 — DESIGN SYSTEM
+────────────────────────────────────────────────────────────────────────────────
+
+1.1 COLOR PALETTE
+─────────────────
+  Primary Blue       #4A90D9   → Main CTAs, selected states, highlights
+  Dark Blue          #2E6DB4   → Button gradients, pressed states
+  Deep Navy          #0D1B2A   → Primary background
+  Mid Navy           #1A3A5C   → Secondary background / gradient midpoint
+  Muted Blue         #93B8D9   → Subtitles, hints, secondary text
+  White              #FFFFFF   → Primary text on dark backgrounds
+  White (dim)        #FFFFFF at 25–40% opacity → Tertiary text, borders
+  Success Green      #2ECC71   → Correct answers, completed states
+  Warning Amber      #F39C12   → Streak alerts, at-risk states
+  Error Red          #E74C3C   → Wrong answers, error states
+  Card Surface       #FFFFFF at 5–8% opacity → Card backgrounds on dark bg
+
+1.2 TYPOGRAPHY
+──────────────
+  Display / Headline  : Bold (700), sizes 28–34sp, color White
+  Title               : SemiBold (600), sizes 18–24sp, color White
+  Body                : Regular (400), sizes 14–16sp, color White or Muted Blue
+  Label / Caption     : Medium (500), sizes 10–13sp, color Muted Blue
+  Bilingual text      : Same scale, Tamil script rendered at same size
+
+1.2a BILINGUAL TEXT
+────────────────────
+  Applies wherever content is shown in both English and Tamil (e.g. module
+  titles, goal chips, headings) based on the user's language preference.
+
+  When language = Both:
+    English and Tamil lines are stacked vertically
+    Same font size, same color for both lines
+    4dp gap between the English line and the Tamil line
+
+  When language = English:
+    Tamil line is hidden; English line only
+
+  When language = Tamil:
+    English line is hidden; Tamil line only
+
+  Default language preference (app-wide): Both
+
+1.3 SHAPE & SPACING
+────────────────────
+  Card corner radius  : 16dp
+  Button corner radius: 14dp
+  Chip corner radius  : 12dp
+  Pill corner radius  : 50dp (fully rounded)
+  Screen padding      : 24–28dp horizontal
+  Section spacing     : 24dp between major sections
+  Element spacing     : 12–16dp between related items
+
+1.4 BUTTON SYSTEM
+──────────────────
+  PRIMARY BUTTON
+    Background  : #4A90D9 solid
+    Text        : White, SemiBold 16sp
+    Height      : 54dp
+    Corner      : 14dp
+    State:
+      Default   → #4A90D9
+      Pressed   → #2E6DB4 (darker)
+      Disabled  → #4A90D9 at 30% opacity, text at 40% opacity
+
+  SECONDARY (OUTLINED) BUTTON
+    Background  : Transparent
+    Border      : 1.5dp, White at 35% opacity
+    Text        : White, SemiBold 16sp
+    Height      : 54dp
+    State:
+      Pressed   → White at 8% opacity fill
+
+  TEXT BUTTON
+    Background  : None
+    Text        : Muted Blue (#93B8D9), Medium 14sp
+    No border, no background
+
+  ICON BUTTON
+    Size        : 44x44dp tap target
+    Icon        : 24dp, White or Muted Blue
+    Background  : White at 8% opacity, 12dp corner radius
+
+  DESTRUCTIVE BUTTON
+    Text / icon : Error Red (#E74C3C)
+    Used for    : Logout, delete actions only
+
+1.5 BACKGROUND SYSTEM
+──────────────────────
+  All screens use a vertical gradient:
+    Top    → #0D1B2A (deep navy)
+    Middle → #1A3A5C (mid navy)
+    Bottom → #0D1B2A (deep navy)
+
+  Decorative glow (select screens only):
+    Radial gradient, #4A90D9 at 18% opacity centered behind hero elements
+
+  Cards / surfaces:
+    White at 5–8% opacity background
+    1dp border, White at 12% opacity
+    16dp corner radius
+
+1.6 ICONS
+──────────
+  Icon set    : Material Symbols (Outlined style)
+  Size        : 24dp standard, 20dp compact, 28dp feature icons
+  Color       : White (active), Muted Blue (inactive/secondary)
+  Special     : Emoji used only for module topic icons and language flags
+
+1.7 ANIMATIONS
+───────────────
+  Screen entrance   : Fade in, 500–600ms, EaseOut
+  Staggered items   : 80–100ms delay between each item
+  Button press      : Scale 0.97, 100ms
+  Page transitions  : Slide horizontal (forward), Slide back (back nav)
+  Progress fill     : Animated width, 600ms, EaseInOut
+  XP earned         : Count-up number animation, 800ms
+  Loading dots      : 3 dots, staggered pulse, 600ms each
+
+
+────────────────────────────────────────────────────────────────────────────────
+SECTION 2 — NAVIGATION ARCHITECTURE
+────────────────────────────────────────────────────────────────────────────────
+
+  Top-level nav   : Jetpack Navigation Compose (NavHost)
+  Bottom nav      : Visible after auth, 5 tabs
+  Back stack      : Standard Android back stack
+
+  Bottom Nav Tabs (in order):
+    1. Home       icon: home-outline        label: Home
+    2. Learn      icon: school-outline      label: Learn
+    3. Library    icon: bookmark-outline    label: Library
+    4. Progress   icon: bar-chart-outline   label: Progress
+    5. Profile    icon: person-outline      label: Profile
+
+  Bottom nav visibility:
+    Hidden on  : Splash, Onboarding, Welcome, Login, Register, Profile Setup,
+                 Lesson, Quiz, Scenario, Results screens
+    Visible on : Dashboard, Module List, Library, Progress, Profile/Settings
+
+
+────────────────────────────────────────────────────────────────────────────────
+SECTION 3 — SCREENS SPECIFICATION
+────────────────────────────────────────────────────────────────────────────────
+
+════════════════════════════════════════════════════════════════════════════════
+SCREEN 01 — SPLASH SCREEN
+════════════════════════════════════════════════════════════════════════════════
+
+Purpose       : Brand entry point + session check
+
+Layout
+  - Full screen gradient background (dark navy)
+  - Decorative radial glow behind logo
+  - Centered column layout
+
+Elements (top to bottom)
+  1. App logo
+       Shape    : Rounded square, 110x110dp, primary blue gradient fill
+       Content  : ⚖ emoji, 52sp
+       Animation: Scale from 0.6 → 1.0 (spring bounce), fade in 600ms
+
+  2. App name "RightsQuest"
+       Style    : Bold, 34sp, White
+       Animation: Fade in with logo
+
+  3. Tagline "Know Your Rights"
+       Style    : Light, 16sp, Muted Blue, letter-spacing 2sp
+       Animation: Fade in 500ms, delayed 500ms after logo
+
+  4. Tamil tagline "உங்கள் உரிமைகளை அறிந்துகொள்ளுங்கள்"
+       Style    : Light, 13sp, Muted Blue at 70% opacity
+       Animation: Same as English tagline
+
+  5. Loading dots (3 animated dots)
+       Size     : 7dp each, 8dp gap
+       Color    : Primary Blue
+       Animation: Staggered pulse, 200ms offset each dot
+       Appears  : 800ms after screen open
+
+  6. Version label "v1.0" (bottom center)
+       Style    : 11sp, White at 25% opacity
+
+Workflow
+  Screen opens
+    → Logo animates in (spring bounce)
+    → Taglines fade in
+    → Background: check local cache (is user logged in? onboarding done?)
+    → After 2200ms minimum display time:
+        First-time user  → Navigate to Onboarding
+        Returning user   → Navigate to Dashboard
+
+No user interaction on this screen.
+
+════════════════════════════════════════════════════════════════════════════════
+SCREEN 02 — ONBOARDING — LANGUAGE SELECTION (Step 1 of 2)
+════════════════════════════════════════════════════════════════════════════════
+
+Purpose       : Let user pick their preferred language before auth
+
+Layout
+  - Full screen gradient background
+  - Step progress indicator at top (2 dots)
+  - Centered column
+
+Elements (top to bottom)
+  1. Step progress indicator
+       2 pills: active = 28dp wide, Primary Blue
+                inactive = 14dp wide, White at 25% opacity
+       Position: Top center, 56dp from top
+
+  2. Heading "Choose your language"
+       Style    : Bold, 26sp, White, centered
+
+  3. Sub-heading in Tamil "மொழியை தேர்ந்தெடுங்கள்"
+       Style    : Regular, 14sp, Muted Blue, centered
+
+  4. Language cards (stacked vertically, full width — 3 cards)
+
+       ENGLISH CARD
+         Left  : 🇬🇧 flag emoji (32sp)
+         Title : "English" — SemiBold 18sp, White
+         Sub   : "English" — 12sp, Muted Blue
+         Right : Checkmark circle when selected
+
+       TAMIL CARD
+         Left  : 🇮🇳 flag emoji (32sp)
+         Title : "தமிழ்" — SemiBold 18sp, White
+         Sub   : "Tamil" — 12sp, Muted Blue
+         Right : Checkmark circle when selected
+
+       BOTH CARD
+         Left  : 🌐 globe emoji (32sp)
+         Title : "English + தமிழ்" — SemiBold 18sp, White
+         Sub   : "Both" — 12sp, Muted Blue
+         Right : Checkmark circle when selected
+
+       Default selected on screen open: Both card (pre-selected)
+
+       Card states:
+         Unselected → White 5% bg, 1dp White 12% border
+         Selected   → Primary Blue 15% bg, 2dp Primary Blue border
+                      Checkmark circle (#4A90D9 fill, white ✓)
+
+  5. Primary button "Continue"
+       Standard primary button style (54dp height)
+       Enabled on open (Both is pre-selected)
+
+Workflow
+  Screen opens with Both card already selected
+  User taps a language card → card highlights, checkmark appears
+  User taps Continue
+    → Slide transition → Step 2 (Goals Selection)
+
+════════════════════════════════════════════════════════════════════════════════
+SCREEN 03 — ONBOARDING — GOALS SELECTION (Step 2 of 2)
+════════════════════════════════════════════════════════════════════════════════
+
+Purpose       : Personalise the learning experience before auth
+
+Layout
+  - Full screen gradient background
+  - Step progress indicator at top (2nd dot active)
+  - Scrollable content area
+  - Fixed button row at bottom
+
+Elements (top to bottom)
+  1. Step indicator (same as Step 1, dot 2 now active)
+
+  2. Heading
+       English : "What do you want to learn?"
+       Tamil   : "உங்கள் இலக்கு என்ன?"
+       Style   : Bold, 24sp, White, centered
+
+  3. Sub-heading
+       English : "Select one or more goals"
+       Tamil   : "ஒன்று அல்லது அதிகமாக தேர்ந்தெடுங்கள்"
+       Style   : Regular, 14sp, Muted Blue, centered
+
+  4. Goal chips — 2-column grid
+       6 chips total:
+         • 🏛️  Fundamental rights
+         • 🛒  Consumer protection
+         • 👮  Rights during arrest
+         • 📋  Right to Information
+         • 💼  Labour rights
+         • ⚖️  General legal literacy
+
+       Each chip contains:
+         - Emoji (26sp) at top-left
+         - Title: SemiBold 12sp White (bilingual based on chosen language)
+         - Desc : Regular 10sp Muted Blue (English always)
+
+       Chip states:
+         Unselected → White 5% bg, 1dp White 12% border
+         Selected   → Primary Blue 15% bg, 2dp Primary Blue border
+
+       Multiple chips can be selected simultaneously.
+
+  5. Bottom button row (fixed at bottom)
+       Left  : "Back" outlined button (weight 1)
+       Right : "Get Started" / "தொடரவும்" primary button (weight 2)
+               Disabled until at least 1 goal is selected
+
+Workflow
+  User taps goal chips (multi-select, any number)
+  User taps Back → slide back to Language Selection
+  User taps Get Started (enabled after ≥1 selection)
+    → Saves: language preference, selected goals, onboarding-complete flag
+    → Navigate to Welcome Screen
+
+════════════════════════════════════════════════════════════════════════════════
+SCREEN 04 — WELCOME SCREEN
+════════════════════════════════════════════════════════════════════════════════
+
+Purpose       : Auth choice — register, login, or guest
+
+Layout
+  - Full screen gradient background
+  - Vertically balanced: hero top half, buttons bottom half
+  - No app bar, no back button
+
+Elements (top to bottom)
+  1. App logo (smaller than splash — 90x90dp)
+       Same rounded square, primary blue gradient, ⚖ emoji (44sp)
+
+  2. Headline "Welcome to RightsQuest"
+       Style    : Bold, 32sp, White, centered, line-height 40sp
+
+  3. Sub-headline
+       "Learn your legal rights through scenarios and interactive lessons"
+       Style    : Regular, 15sp, Muted Blue, centered, line-height 22sp
+
+  4. Feature pills row (3 pills, equal width)
+       • 📚 10+ Modules
+       • 🌐 Bilingual
+       • 📶 Works Offline
+       Style : White 7% bg, 12dp corner, centered emoji + label
+       Label : 12sp Muted Blue
+
+  5. Auth buttons (stacked vertically)
+       a. "Create Account" — Primary button (full width, 54dp)
+       b. "Log In"         — Outlined button (full width, 54dp)
+       c. "Continue as Guest" — Text button (full width)
+
+  6. Terms note (bottom)
+       "By continuing you agree to our Terms & Privacy Policy"
+       Style : 11sp, White at 25% opacity, centered
+
+Workflow
+  Tap "Create Account" → Navigate to Register screen
+  Tap "Log In"         → Navigate to Login screen
+  Tap "Continue as Guest" → Skip auth, navigate to Dashboard
+                            (guest flag saved locally; progress not synced)
+
+════════════════════════════════════════════════════════════════════════════════
+SCREEN 05 — LOGIN SCREEN
+════════════════════════════════════════════════════════════════════════════════
+
+Purpose       : Authenticate returning user
+
+Layout
+  - Full screen gradient background
+  - Back arrow (top left) to go back to Welcome
+  - Scrollable form, keyboard-aware
+
+Elements (top to bottom)
+  1. Back icon button (top left, 44x44dp tap target)
+
+  2. Heading "Welcome back"
+       Style : Bold, 28sp, White
+
+  3. Sub-heading "Log in to continue your learning"
+       Style : Regular, 15sp, Muted Blue
+
+  4. Email input field
+       Label    : "Email address"
+       Type     : Email keyboard, autofill supported
+       Style    : White 8% bg, 1dp White 20% border, 14dp corner, 56dp height
+       Focus    : Border changes to Primary Blue
+       Error    : Border turns Error Red, error message below in Red 13sp
+
+  5. Password input field
+       Label    : "Password"
+       Type     : Password (hidden by default)
+       Right    : Eye icon to toggle visibility (44x44dp tap)
+       Same style as email field
+
+  6. "Forgot Password?" text button
+       Aligned  : Right
+       Style    : 13sp, Primary Blue (#4A90D9)
+       Action   : Navigate to Forgot Password screen
+
+  7. "Log In" primary button (full width, 54dp)
+       Loading state: button shows circular progress spinner while auth runs
+       Disabled : if email or password fields are empty
+
+  8. Divider with "or" text
+       Style : Thin line both sides, "or" 12sp Muted Blue centered
+
+  9. "Continue with Google" outlined button
+       Left icon : Google logo (24dp)
+       Text      : "Continue with Google", 15sp White
+       Style     : Outlined button style
+
+  10. Register prompt at bottom
+       "Don't have an account? " + "Sign up" (Primary Blue, tappable)
+
+Workflow
+  User fills email + password
+  Taps "Log In"
+    → Show loading spinner on button
+    → Firebase Auth call
+    → Success: navigate to Dashboard
+    → Failure: show inline error message below relevant field
+  Taps "Forgot Password?" → Navigate to Forgot Password screen
+  Taps "Sign up" → Navigate to Register screen
+  Taps Google button → Google Sign-In flow → Dashboard on success
+
+════════════════════════════════════════════════════════════════════════════════
+SCREEN 06 — FORGOT PASSWORD SCREEN
+════════════════════════════════════════════════════════════════════════════════
+
+Purpose       : Send password reset email
+
+Layout
+  - Back icon button (top left)
+  - Simple single-field form
+
+Elements
+  1. Back icon button
+
+  2. Envelope icon (centered, 64dp, Primary Blue tint)
+
+  3. Heading "Forgot your password?"
+       Style : Bold, 26sp, White
+
+  4. Body copy
+       "Enter the email address linked to your account.
+        We'll send you a reset link."
+       Style : Regular, 14sp, Muted Blue, centered
+
+  5. Email input field (same style as Login screen)
+
+  6. "Send Reset Link" primary button (full width, 54dp)
+       Loading state while request is in flight
+
+  7. Success state (replaces form after send)
+       Checkmark icon (green, 64dp)
+       "Check your email" heading
+       "A reset link has been sent to [email]" body
+       "Back to Login" text button
+
+Workflow
+  User enters email → taps Send Reset Link
+    → Firebase sends reset email
+    → Screen transitions to success state
+  Taps Back → returns to Login
+
+════════════════════════════════════════════════════════════════════════════════
+SCREEN 07 — REGISTER SCREEN
+════════════════════════════════════════════════════════════════════════════════
+
+Purpose       : Create a new account
+
+Layout
+  - Back icon button
+  - Scrollable form
+
+Elements
+  1. Back icon button
+
+  2. Heading "Create your account"
+       Style : Bold, 28sp, White
+
+  3. Sub-heading "Start your legal literacy journey"
+       Style : Regular, 15sp, Muted Blue
+
+  4. Full Name input field
+       Label : "Full name"
+       Type  : Name keyboard, capitalize words
+
+  5. Email input field
+       Label : "Email address"
+
+  6. Password input field
+       Label    : "Create password"
+       Eye icon : Toggle visibility
+       Helper   : "Minimum 8 characters" shown below in 11sp Muted Blue
+
+  7. Confirm Password input field
+       Label : "Confirm password"
+       Error : "Passwords do not match" if mismatch
+
+  8. "Create Account" primary button (full width, 54dp)
+       Loading state during registration
+       Disabled until all fields are valid
+
+  9. Divider + "Continue with Google" button (same as Login screen)
+
+  10. Login prompt
+       "Already have an account? " + "Log in" (Primary Blue, tappable)
+
+Input field style: identical to Login screen fields.
+
+Workflow
+  User fills all fields → taps Create Account
+    → Client-side validation first
+    → Firebase Auth create user
+    → Success: Navigate to Profile Setup screen
+    → Failure: Show inline error under relevant field
+  Taps Google → Google Sign-In → Profile Setup on first-time Google auth
+
+════════════════════════════════════════════════════════════════════════════════
+SCREEN 08 — PROFILE SETUP SCREEN
+════════════════════════════════════════════════════════════════════════════════
+
+Purpose       : Collect display name + avatar initial after registration
+
+Layout
+  - No back button (force forward flow)
+  - Centered, minimal
+
+Elements
+  1. Heading "Set up your profile"
+       Style : Bold, 26sp, White
+
+  2. Sub-heading "This is how you'll appear in the app"
+       Style : Regular, 14sp, Muted Blue
+
+  3. Avatar circle (tappable for future photo upload — v2)
+       Size  : 96dp, Primary Blue bg, initials from name in White 32sp Bold
+       Badge : Small camera icon overlay (bottom-right, 28dp) — placeholder for v2
+
+  4. Display Name input (pre-filled from registration name)
+       Label : "Display name"
+
+  5. "Let's Go!" primary button (full width, 54dp)
+       Saves profile → Navigate to Dashboard
+
+Workflow
+  User edits name if needed → taps Let's Go!
+    → Saves profile to Firestore
+    → Navigate to Dashboard (onboarding fully complete)
+
+
+────────────────────────────────────────────────────────────────────────────────
+SECTION 4 — MAIN APP SCREENS
+────────────────────────────────────────────────────────────────────────────────
+
+════════════════════════════════════════════════════════════════════════════════
+SCREEN 09 — DASHBOARD (Home tab)
+════════════════════════════════════════════════════════════════════════════════
+
+Purpose       : Central hub — greet user, show streak, surface learning
+
+Layout
+  - Bottom navigation visible
+  - Top: greeting header (no app bar)
+  - Vertical scroll
+
+Elements (top to bottom)
+  1. Top bar (not a system app bar — custom row)
+       Left  : "Hi, [Name] 👋" — Bold 22sp White
+               Sub: "Ready to learn today?" — 13sp Muted Blue
+       Right : Notification bell icon button (44x44dp)
+               Avatar circle (32dp, initials, Primary Blue bg)
+
+  2. XP + Streak card (full width, card surface style)
+       Left side  : 🔥 streak count — Bold 28sp White
+                    "day streak" — 13sp Muted Blue
+       Divider    : 1dp vertical, White 15% opacity
+       Right side : ⚡ total XP — Bold 28sp White
+                    "total XP" — 13sp Muted Blue
+
+  3. "Continue Learning" section
+       Section title : "Continue Learning" — SemiBold 16sp White
+       Card          : Last accessed module card
+         - Module topic icon (emoji, 36sp) in colored circle
+         - Module title — SemiBold 15sp White
+         - Progress bar (linear, Primary Blue fill, animated on appear)
+         - "X% complete" — 12sp Muted Blue
+         - "Continue →" text button (right-aligned, Primary Blue)
+
+  4. "Recommended for You" section
+       Section title : "Recommended" — SemiBold 16sp White
+       Horizontal scrollable row of module cards:
+         Each card:
+           - Colored background (per module color)
+           - Topic emoji (32sp)
+           - Module title (SemiBold 13sp White)
+           - Difficulty badge (pill: Beginner/Intermediate/Advanced)
+             Colors: Green / Amber / Red, pill shape, 11sp
+
+  5. Daily Quote card
+       Icon   : 💬 or quote marks decoration
+       Quote  : Legal/civic quote, 14sp White italic
+       Source : "— [Source]", 12sp Muted Blue
+       Card surface background, full width
+
+  6. Quick Access section
+       2x2 grid of icon cards:
+         • 📚 Learn         → navigates to Learn tab
+         • 📖 Library       → navigates to Library tab
+         • 📊 My Progress   → navigates to Progress tab
+         • ⚙️  Settings      → navigates to Profile/Settings tab
+       Each: 80x80dp card, centered emoji (28sp) + label (11sp Muted Blue)
+
+════════════════════════════════════════════════════════════════════════════════
+SCREEN 10 — LEARN SCREEN (Module List tab)
+════════════════════════════════════════════════════════════════════════════════
+
+Purpose       : Browse and select learning modules
+
+Layout
+  - Bottom nav visible
+  - Top: screen title + search icon
+  - Horizontal category filter chips
+  - Vertical list of module cards
+
+Elements
+  1. Screen title "Learn" — Bold 24sp White (top left)
+     Search icon button (top right, 44x44dp)
+
+  2. Category filter chips (horizontal scroll, no wrap)
+       Chips: All · Rights · Consumer · RTI · Labour · Women's
+       Active chip  : Primary Blue bg, White text, pill shape
+       Inactive chip: White 10% bg, Muted Blue text
+
+  3. Module cards (vertical list, full width)
+       Each card:
+         Left  : Colored icon circle (48dp) with topic emoji (26sp)
+         Body  :
+           Title      : SemiBold 15sp White
+           Description: 12sp Muted Blue, 2 lines max
+           Tags row   : Difficulty pill + lesson count label
+         Right :
+           Progress ring (32dp) if started — shows % complete
+           Lock icon if locked (White 30% opacity)
+
+       Card states:
+         Unlocked + not started : Normal card
+         Unlocked + in progress : Progress ring shown, continue label
+         Unlocked + completed   : Green checkmark ring, "Completed" label
+         Locked                 : Dimmed card (60% opacity), lock icon
+
+  4. Empty state (if no modules in category)
+       Illustration placeholder (simple emoji 64sp)
+       "No modules here yet" — 15sp Muted Blue, centered
+
+════════════════════════════════════════════════════════════════════════════════
+SCREEN 11 — MODULE DETAIL SCREEN
+════════════════════════════════════════════════════════════════════════════════
+
+Purpose       : Preview a module before starting
+
+Layout
+  - Back button (top left)
+  - Hero section at top
+  - Scrollable content below
+
+Elements
+  1. Back icon button
+
+  2. Hero card (colored background per module theme)
+       Large topic emoji (56sp) centered
+       Module title — Bold 24sp White
+       Category label — 13sp White 70% opacity
+       Difficulty badge (pill)
+       XP reward — "🏆 [X] XP" — 13sp White
+
+  3. Description
+       2–4 sentences about what the module covers
+       Style: Regular 14sp Muted Blue
+
+  4. What you'll learn section
+       Bullet list (3–5 items) with ✓ icons in Primary Blue
+       Each item: 14sp White
+
+  5. Lesson breakdown
+       List of lessons with type icons:
+         📖 Introduction · 🎭 Scenario · ❓ Quiz · 📋 Summary
+       Shows lesson count by type, e.g. "4 Scenarios · 5 Quiz questions"
+
+  6. Start / Continue / Review button (full width, primary, fixed at bottom)
+       Not started : "Start Module"
+       In progress  : "Continue Module"
+       Completed    : "Review Module"
+
+Workflow
+  Tap Start/Continue → Navigate to Lesson Introduction screen
+
+════════════════════════════════════════════════════════════════════════════════
+SCREEN 12 — LESSON INTRODUCTION SCREEN
+════════════════════════════════════════════════════════════════════════════════
+
+Purpose       : Orient the user before the first scenario
+
+Layout
+  - Close (X) icon top right to exit module
+  - Progress bar at top (step 1 of N)
+  - Centered card content
+
+Elements
+  1. Top progress bar
+       Thin (4dp) linear bar, Primary Blue fill
+       Shows position: step 1 of total lessons
+
+  2. Lesson number label "Lesson 1" — 12sp Muted Blue, centered
+
+  3. Concept title — Bold 22sp White, centered
+
+  4. Concept illustration
+       Large emoji or icon (72sp) in a soft colored circle (100dp)
+
+  5. Concept body text
+       2–4 paragraphs, 14sp White, line-height 22sp
+       Uses simple plain language (no legal jargon)
+
+  6. Key term chips (horizontal, scrollable if many)
+       Pill chips: term label in 12sp, White 10% bg
+
+  7. "Next →" primary button (full width, fixed bottom)
+
+Workflow
+  Tap Next → Navigate to Scenario Gameplay screen (first scenario)
+  Tap X    → Confirmation dialog "Exit module? Progress will be saved"
+             Confirm → back to Module Detail
+
+════════════════════════════════════════════════════════════════════════════════
+SCREEN 13 — SCENARIO GAMEPLAY SCREEN
+════════════════════════════════════════════════════════════════════════════════
+
+Purpose       : Core learning experience — real-world situation + user choices
+
+Layout
+  - Progress bar at top
+  - Scrollable content
+  - Fixed choice buttons at bottom
+
+Elements
+  1. Top progress bar + step counter ("Scenario 1 of 4")
+
+  2. Situation card (card surface)
+       Scene emoji (40sp) in colored circle
+       "Situation" label — 11sp Muted Blue uppercase
+       Scenario title — SemiBold 18sp White
+       Situation body — 14sp White, line-height 22sp
+         (3–6 sentences describing a real-world legal situation)
+
+  3. Characters strip (if applicable)
+       Small avatar bubbles with role labels (e.g. "You", "Police Officer")
+       12sp Muted Blue labels below each
+
+  4. "What would you do?" label — 13sp Muted Blue, centered
+
+  5. Choice buttons (2–4 options, stacked vertically)
+       Each choice:
+         Background : White 7% opacity
+         Border     : White 15% opacity, 1dp
+         Corner     : 14dp
+         Padding    : 16dp vertical
+         Text       : 14sp White, regular weight
+         Left accent: Colored dot (Primary Blue) — no letter labels
+
+       Choice states:
+         Default   : As above
+         Selected  : Primary Blue 20% bg, Primary Blue 2dp border
+         Correct   : Success Green bg 15%, Green 2dp border, ✓ icon right
+         Incorrect : Error Red bg 15%, Red 2dp border, ✗ icon right
+         Revealed  : All options shown with correct highlighted
+
+  6. "Submit" primary button → changes to "Next" after answer revealed
+
+Workflow
+  User reads situation
+  User taps a choice → choice highlights (selected state)
+  User taps Submit
+    → All choices reveal their states (correct/incorrect)
+    → Submit button changes to "See Explanation"
+  Tap "See Explanation" → Navigate to Answer Explanation screen
+
+════════════════════════════════════════════════════════════════════════════════
+SCREEN 14 — ANSWER EXPLANATION SCREEN
+════════════════════════════════════════════════════════════════════════════════
+
+Purpose       : Explain why the correct answer is correct (legal grounding)
+
+Layout
+  - Progress bar continues
+  - Card-based content
+  - Fixed Next button at bottom
+
+Elements
+  1. Result banner (full width, rounded top)
+       Correct   : Green bg, "✓ Correct!" — Bold 18sp White
+       Incorrect : Red bg, "✗ Not quite" — Bold 18sp White
+
+  2. Correct answer recap
+       Shows the correct choice text — SemiBold 15sp White
+       Card surface background
+
+  3. "Why this is correct" section
+       ⚖ icon + "Legal Explanation" label — 12sp Muted Blue
+       Explanation text — 14sp White, 3–6 sentences, plain language
+
+  4. Legal reference chip (optional)
+       "📋 Consumer Protection Act, 2019 — Section 18"
+       Pill chip style, Muted Blue text, White 10% bg
+
+  5. "Next →" primary button (fixed bottom)
+
+Workflow
+  Tap Next:
+    If more scenarios → next Scenario screen
+    If all scenarios done → Quiz screen
+
+════════════════════════════════════════════════════════════════════════════════
+SCREEN 15 — QUIZ SCREEN
+════════════════════════════════════════════════════════════════════════════════
+
+Purpose       : Test understanding with MCQ or true/false questions
+
+Layout
+  - Progress bar (quiz position shown)
+  - Question card
+  - Option buttons
+  - Submit / Next button
+
+Elements
+  1. Progress bar + "Question X of 5"
+
+  2. Question card (card surface)
+       "Quiz" label — 11sp Muted Blue uppercase + 🧠 icon
+       Question text — SemiBold 17sp White, line-height 26sp
+
+  3. Answer options (stacked, same style as Scenario choices)
+       MCQ  : 4 options, A/B/C/D letter prefix inside colored dot
+       T/F  : 2 options — "True" and "False"
+
+  4. "Submit Answer" primary button
+       Disabled until an option is selected
+       Changes to "Next Question" after answer revealed
+
+Workflow
+  User selects option → Submit enables
+  Taps Submit → answer revealed (correct/incorrect states)
+  Taps Next Question → next quiz question
+  After last question → Navigate to Summary screen
+
+════════════════════════════════════════════════════════════════════════════════
+SCREEN 16 — SUMMARY SCREEN
+════════════════════════════════════════════════════════════════════════════════
+
+Purpose       : Key takeaways from the module + option to save
+
+Layout
+  - Progress bar at 100%
+  - Scrollable content
+  - Fixed action buttons at bottom
+
+Elements
+  1. Module complete header
+       Large checkmark animation (circle drawing itself, green, 80dp)
+       "Module Complete!" — Bold 24sp White
+
+  2. Quiz score card
+       "Your score: X/5" — Bold 28sp Primary Blue
+       Score bar (same as progress bar)
+       "Well done!" / "Good effort!" text based on score
+
+  3. Key Takeaways section
+       Section title : "Key Takeaways" — SemiBold 16sp White
+       3–5 bullet points with ✦ icon (Primary Blue)
+       Each point: 14sp White, line-height 22sp
+
+  4. "Save Summary to Library" button
+       Style  : Outlined button (full width)
+       Icon   : 🔖 bookmark icon left
+       Action : Saves this module's summary to Library tab
+       State after save: changes to "Saved ✓" with Green color
+
+  5. "Earn your XP" primary button (full width)
+
+Workflow
+  Tap "Save Summary" → summary saved to local Room DB → button shows "Saved ✓"
+  Tap "Earn your XP" → Navigate to XP Earned screen
+
+════════════════════════════════════════════════════════════════════════════════
+SCREEN 17 — XP EARNED / COMPLETION SCREEN
+════════════════════════════════════════════════════════════════════════════════
+
+Purpose       : Celebrate module completion, show XP gained
+
+Layout
+  - Full screen, no bottom nav
+  - Centered celebration layout
+
+Elements
+  1. Confetti / particle animation (CSS-style, subtle)
+
+  2. Trophy emoji 🏆 (72sp) in animated scaling circle
+
+  3. "+[X] XP" counter (count-up animation from 0 to X)
+       Style : Bold 52sp, Primary Blue
+
+  4. "Module Completed!" — Bold 24sp White
+
+  5. Stats row
+       Left  : 🔥 Streak updated → "+1 day"
+       Center: ⚡ Total XP with new total
+       Right : 🏅 New badge if unlocked (or locked placeholder)
+
+  6. Badge earned (if applicable)
+       Badge illustration (emoji-based, 64dp)
+       Badge name — SemiBold 15sp White
+       Badge description — 13sp Muted Blue
+
+  7. Action buttons
+       Primary   : "Continue Learning" → back to Module List
+       Secondary : "Back to Home" → back to Dashboard (text button)
+
+════════════════════════════════════════════════════════════════════════════════
+SCREEN 18 — LIBRARY SCREEN
+════════════════════════════════════════════════════════════════════════════════
+
+Purpose       : View summaries saved from completed scenarios
+
+Layout
+  - Bottom nav visible
+  - Screen title at top
+  - List of saved summary cards
+
+Elements
+  1. Screen title "Library" — Bold 24sp White (top left)
+
+  2. Summary count — "X saved summaries" — 13sp Muted Blue
+
+  3. Saved summary cards (vertical list)
+       Each card:
+         Left  : Module topic emoji in colored circle (44dp)
+         Body  :
+           Module name — SemiBold 15sp White
+           Saved date — 12sp Muted Blue ("Saved on 12 May 2026")
+         Right : Chevron right icon → tap to read
+         Swipe left: Reveals red Delete button (destructive action)
+
+  4. Empty state (no saved summaries yet)
+       Emoji illustration (📖, 64sp) centered
+       "Nothing saved yet" — Bold 17sp White
+       "Complete a scenario and tap 'Save Summary' to save it here."
+       — 14sp Muted Blue, centered
+       "Go to Learn →" text button (Primary Blue) → navigates to Learn tab
+
+Workflow
+  Tap a card → Navigate to Saved Summary Detail screen
+  Swipe left on card → "Delete" button appears
+  Tap Delete → confirmation snackbar with Undo option
+
+════════════════════════════════════════════════════════════════════════════════
+SCREEN 19 — SAVED SUMMARY DETAIL SCREEN
+════════════════════════════════════════════════════════════════════════════════
+
+Purpose       : Re-read a saved module summary
+
+Layout
+  - Back button (top left)
+  - Scrollable content
+
+Elements
+  1. Back icon button
+
+  2. Module header (same as Module Detail hero, smaller)
+       Topic emoji, module title, date saved
+
+  3. Key Takeaways (same content as Summary screen)
+       3–5 bullet points
+
+  4. Quiz Score reminder
+       "You scored X/5 on this module" — 13sp Muted Blue
+
+  5. "Delete from Library" destructive text button (bottom)
+
+Workflow
+  Tap Back → return to Library list
+  Tap Delete → confirm dialog → remove from Library
+
+════════════════════════════════════════════════════════════════════════════════
+SCREEN 20 — PROGRESS SCREEN
+════════════════════════════════════════════════════════════════════════════════
+
+Purpose       : Show overall learning progress, XP, streak, badges
+
+Layout
+  - Bottom nav visible
+  - Screen title at top
+  - Vertical scroll
+
+Elements
+  1. Screen title "Progress" — Bold 24sp White
+
+  2. Stats cards row (3 cards, equal width)
+       Card 1: 🔥 [X] day streak
+       Card 2: ⚡ [X] total XP
+       Card 3: 📚 [X] / [Total] modules done
+       Each: card surface bg, emoji (24sp) + number (Bold 22sp White)
+             + label (11sp Muted Blue)
+
+  3. Overall progress
+       "Overall completion" — SemiBold 15sp White
+       Large horizontal progress bar (8dp height, animated on load)
+       "[X]% complete" — right-aligned, 13sp Muted Blue
+
+  4. Module-by-module breakdown
+       Section title: "Module Progress"
+       List of all modules with individual progress bars:
+         Left  : Topic emoji in small circle (36dp)
+         Body  : Module name (14sp White) + progress bar
+         Right : % label or "Done ✓" in Green
+
+  5. Achievements / Badges section
+       Section title : "Achievements"
+       Grid (3 columns) of badge icons:
+         Unlocked : Full color emoji (44sp) + name below (10sp White)
+         Locked   : Grayscale / dimmed (40% opacity) + "Locked" label
+
+════════════════════════════════════════════════════════════════════════════════
+SCREEN 21 — PROFILE & SETTINGS SCREEN
+════════════════════════════════════════════════════════════════════════════════
+
+Purpose       : User account info and app settings
+
+Layout
+  - Bottom nav visible
+  - Profile header at top
+  - Settings list below
+
+Elements
+  1. Profile header card
+       Avatar circle (72dp, initials, Primary Blue bg)
+       Display name — Bold 20sp White
+       Email — 13sp Muted Blue
+       "Edit Profile" text button (Primary Blue)
+
+  2. Settings sections (grouped lists)
+
+     LEARNING PREFERENCES
+       • Language           → 3-option segmented control: English / தமிழ் / Both
+                              Default: Both
+                              (see §1.2a Bilingual Text for display rules)
+       • Daily Reminder     → on/off toggle + time picker
+       • Notification alerts→ on/off toggle
+
+     APPEARANCE
+       • Theme              → System / Light / Dark (segmented control)
+       • Font Size          → Normal / Large (segmented control)
+
+     DATA & SYNC
+       • Offline Sync Status → label: "Last synced: [time ago]"
+                               or "Not synced — offline" with amber dot
+       • Sync Now           → text button (if unsynced)
+
+     ACCOUNT
+       • Change Password    → chevron row
+       • Delete Account     → chevron row (Destructive Red text)
+       • Log Out            → chevron row (Destructive Red text)
+
+  Each setting row:
+    Left  : Icon (24dp, Muted Blue) + label (15sp White)
+    Right : Toggle, chevron, or value label (13sp Muted Blue)
+    48dp minimum height, 24dp horizontal padding
+    Thin divider between rows (White 8% opacity)
+
+
+────────────────────────────────────────────────────────────────────────────────
+SECTION 5 — COMMON COMPONENTS
+────────────────────────────────────────────────────────────────────────────────
+
+  TOP PROGRESS BAR (used in lesson/quiz flow)
+    Height    : 4dp
+    Track     : White 15% opacity
+    Fill      : Primary Blue, animated width on progress
+    Position  : Below status bar, full width
+
+  MODULE CARD (reused in Dashboard + Learn tab)
+    Height    : ~88dp
+    Padding   : 16dp all sides
+    Contents  : Icon circle, title, description (2 lines), tags row, state
+
+  SNACKBAR
+    Background: #1E3A5C (dark card)
+    Text      : White 14sp
+    Action    : Primary Blue text button
+    Duration  : 4s auto-dismiss, 8s with action
+
+  DIALOG (confirmation)
+    Background: Card surface (dark)
+    Title     : Bold 18sp White
+    Body      : Regular 14sp Muted Blue
+    Buttons   : Text button (cancel) + Primary button (confirm)
+    Destructive: confirm button uses Error Red
+
+  EMPTY STATE
+    Emoji     : 64sp, centered
+    Title     : Bold 17sp White
+    Body      : 14sp Muted Blue, centered, 2–3 sentences
+    CTA       : Text button or primary button (optional)
+
+  OFFLINE BANNER
+    Shown     : When no internet connectivity detected
+    Style     : Full-width, amber bg (Warning Amber), 40dp height
+    Text      : "You're offline — changes will sync when connected"
+                13sp, dark amber text, centered
+    Position  : Below status bar, above screen content
+
+
+────────────────────────────────────────────────────────────────────────────────
+SECTION 6 — PHASED BUILD ORDER
+────────────────────────────────────────────────────────────────────────────────
+
+════════════════════════════════
+PHASE 1 — LAUNCH FLOW (Build first)
+════════════════════════════════
+These screens are the entry point every user sees. Must work perfectly.
+
+  Screen 01 : Splash Screen
+  Screen 02 : Onboarding — Language Selection
+  Screen 03 : Onboarding — Goals Selection
+  Screen 04 : Welcome Screen
+
+  Dependency: UserRepository (local prefs), session check logic, NavGraph stub
+  Notes     : No backend needed yet. All local. Get animations right here.
+
+════════════════════════════════
+PHASE 2 — AUTH FLOW
+════════════════════════════════
+  Screen 05 : Login Screen
+  Screen 06 : Forgot Password Screen
+  Screen 07 : Register Screen
+  Screen 08 : Profile Setup Screen
+
+  Dependency: Firebase Auth, Firebase Firestore (user profile save)
+  Notes     : Implement form validation thoroughly. Handle all error states.
+
+════════════════════════════════
+PHASE 3 — MAIN SHELL
+════════════════════════════════
+  Bottom Navigation (5 tabs wired up, stubs for unbuilt tabs)
+  Screen 09 : Dashboard (Home tab)
+
+  Dependency: Room DB (progress read), UserRepository
+  Notes     : Dashboard can use mock/static data initially.
+              Real data plugged in after module flow is built.
+
+════════════════════════════════
+PHASE 4 — LEARN FLOW (Most important)
+════════════════════════════════
+  Screen 10 : Learn Screen (Module List)
+  Screen 11 : Module Detail Screen
+  Screen 12 : Lesson Introduction
+  Screen 13 : Scenario Gameplay
+  Screen 14 : Answer Explanation
+  Screen 15 : Quiz Screen
+  Screen 16 : Summary Screen (+ Save to Library)
+  Screen 17 : XP Earned / Completion Screen
+
+  Dependency: Room DB (modules, lessons, progress), ModuleRepository
+  Notes     : This is the core product. All learning content driven from
+              Room DB seeded locally. Firestore sync added in Phase 6.
+
+════════════════════════════════
+PHASE 5 — SUPPORTING TABS
+════════════════════════════════
+  Screen 18 : Library Screen
+  Screen 19 : Saved Summary Detail
+  Screen 20 : Progress Screen
+  Screen 21 : Profile & Settings Screen
+
+  Dependency: Room DB (saved summaries, badges), UserRepository
+  Notes     : Library is purely local — no backend needed.
+              Progress reads from existing Room progress table.
+
+════════════════════════════════
+PHASE 6 — OFFLINE SYNC + POLISH
+════════════════════════════════
+  Offline banner component
+  WorkManager sync implementation
+  Firestore sync for user progress
+  Push notifications (daily reminder, streak alert)
+  Performance pass (smooth 60fps scroll, fast cold start)
+  Accessibility audit (content descriptions, tap targets)
+  Dark/light theme final polish
+
+════════════════════════════════
+PHASE 7 — QA & LAUNCH PREP
+════════════════════════════════
+  All error states implemented and tested
+  All empty states implemented
+  All loading states implemented
+  Bilingual content (Tamil strings) fully filled in
+  Play Store screenshots and listing
+  Beta release
+
+
+────────────────────────────────────────────────────────────────────────────────
+SECTION 7 — SCREEN COUNT SUMMARY
+────────────────────────────────────────────────────────────────────────────────
+
+  Total screens    : 21
+  Phase 1 (Launch) : 4 screens
+  Phase 2 (Auth)   : 4 screens
+  Phase 3 (Shell)  : 1 screen + nav
+  Phase 4 (Learn)  : 8 screens
+  Phase 5 (Tabs)   : 4 screens
+  Phase 6–7        : Polish, sync, QA
+
+
+================================================================================
+END OF DOCUMENT — RightsQuest Frontend PRD v1.0
+================================================================================

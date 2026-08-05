@@ -1,0 +1,107 @@
+<resources>
+    <string name="app_name">RightsQuest</string>
+    <string name="splash_tagline_en">Know Your Rights</string>
+    <string name="splash_tagline_ta">உங்கள் உரிமைகளை அறிந்துகொள்ளுங்கள்</string>
+    <string name="splash_version">v1.0</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_learn">Learn</string>
+    <string name="nav_library">Library</string>
+    <string name="nav_progress">Progress</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Screen 02 — Language Selection -->
+    <string name="onboarding_language_title">Choose your language</string>
+    <string name="onboarding_language_title_ta">மொழியை தேர்ந்தெடுங்கள்</string>
+    <string name="language_english_title">English</string>
+    <string name="language_english_sub">English</string>
+    <string name="language_tamil_title">தமிழ்</string>
+    <string name="language_tamil_sub">Tamil</string>
+
+    <!-- Screen 03 — Goals Selection -->
+    <string name="onboarding_goals_title_en">What do you want to learn?</string>
+    <string name="onboarding_goals_title_ta">உங்கள் இலக்கு என்ன?</string>
+    <string name="onboarding_goals_subtitle_en">Select one or more goals</string>
+    <string name="onboarding_goals_subtitle_ta">ஒன்று அல்லது அதிகமாக தேர்ந்தெடுங்கள்</string>
+
+    <!-- Screen 04 — Welcome -->
+    <string name="welcome_headline">Welcome to RightsQuest</string>
+    <string name="welcome_subheadline">Learn your legal rights through scenarios and interactive lessons</string>
+    <string name="welcome_pill_modules">10+ Modules</string>
+    <string name="welcome_pill_bilingual">Bilingual</string>
+    <string name="welcome_pill_offline">Works Offline</string>
+    <string name="welcome_create_account">Create Account</string>
+    <string name="welcome_log_in">Log In</string>
+    <string name="welcome_continue_guest">Continue as Guest</string>
+    <string name="welcome_terms">By continuing you agree to our Terms &amp; Privacy Policy</string>
+
+    <string name="action_continue">Continue</string>
+    <string name="action_back">Back</string>
+    <string name="action_back_ta">பின்செல்</string>
+    <string name="action_get_started">Get Started</string>
+    <string name="action_get_started_ta">தொடரவும்</string>
+    <string name="action_login">Log in</string>
+    <string name="action_register">Create account</string>
+    <string name="action_go_to_register">New here? Register</string>
+    <string name="action_go_to_login">Already have an account? Log in</string>
+    <string name="action_sign_out">Sign out</string>
+
+    <string name="login_title">Welcome back</string>
+    <string name="login_subtitle">Enter your credentials to continue</string>
+    <string name="login_forgot_password">Forgot Password?</string>
+    <string name="login_or">or</string>
+    <string name="login_google">Continue with Google</string>
+    <string name="login_signup_prompt">Don\'t have an account? </string>
+    <string name="login_signup_action">Sign up</string>
+
+    <string name="forgot_password_title">Forgot your password?</string>
+    <string name="forgot_password_subtitle">Enter the email address linked to your account. We\'ll send you a reset link.</string>
+    <string name="forgot_password_send">Send Reset Link</string>
+    <string name="forgot_password_success_title">Check your email</string>
+    <string name="forgot_password_success_subtitle">A reset link has been sent to %1$s</string>
+    <string name="forgot_password_back_login">Back to Login</string>
+
+    <string name="register_title">Join RightsQuest</string>
+    <string name="register_subtitle">Create your account to continue</string>
+    <string name="action_create_account">Create Account</string>
+    <string name="register_field_confirm_password">Confirm password</string>
+    <string name="register_password_helper">Minimum 8 characters</string>
+    <string name="register_login_prompt">Already have an account? </string>
+    <string name="register_login_action">Log in</string>
+
+    <string name="profile_setup_title">Set up your profile</string>
+    <string name="profile_setup_subtitle">This is how you\'ll appear in the app</string>
+    <string name="profile_setup_field_display_name">Display name</string>
+    <string name="profile_setup_action">Let\'s Go!</string>
+
+    <string name="error_invalid_email">Enter a valid email address</string>
+    <string name="error_password_too_short">Password must be at least 8 characters</string>
+    <string name="error_passwords_mismatch">Passwords do not match</string>
+    <string name="error_field_required">This field is required</string>
+    <string name="field_email">Email</string>
+    <string name="field_password">Password</string>
+    <string name="field_name">Full name</string>
+
+    <string name="home_greeting">Hello, %1$s</string>
+    <string name="home_subtitle">Continue your legal literacy journey today.</string>
+    <string name="home_continue_learning">Continue learning</string>
+    <string name="stat_xp">Total XP: %1$d</string>
+    <string name="stat_streak">Current streak: %1$d days</string>
+
+    <string name="learn_title">Learning modules</string>
+    <string name="module_locked">Module locked</string>
+
+    <string name="library_placeholder">Legal resource library — search and bookmarks coming in Phase 3.</string>
+    <string name="progress_placeholder">Progress dashboard — XP, streaks, and weekly summaries coming in Phase 2.</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_dark_mode">Dark mode</string>
+
+    <!-- Legacy / settings -->
+    <string name="language_english">English</string>
+    <string name="language_tamil">தமிழ் (Tamil)</string>
+
+    <!-- Firebase/Google Authentication fallback (overridden automatically by google-services.json Web Client ID if configured in Firebase Console) -->
+    <string name="google_web_client_id">130611099135-sjc4qm3fj4915lvrtf9dtfvrsbhea58a.apps.googleusercontent.com</string>
+</resources>

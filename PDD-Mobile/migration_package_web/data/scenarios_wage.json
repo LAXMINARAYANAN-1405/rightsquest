@@ -1,0 +1,647 @@
+[
+  {
+    "scenario": {
+      "id": "wage_unpaid_salary",
+      "categoryId": "wage-law",
+      "titleEn": "Unpaid Salary",
+      "titleTa": "வழங்கப்படாத சம்பளம்"
+    },
+    "stages": [
+      {
+        "localStageId": "start",
+        "type": "CONTEXT",
+        "titleEn": "Situation",
+        "titleTa": "நிலைமை",
+        "textEn": "You have been working at a company for three months, but the employer has not paid your salary for the last two months, citing \"financial difficulties\".",
+        "textTa": "நீங்கள் ஒரு நிறுவனத்தில் மூன்று மாதங்களாக வேலை செய்கிறீர்கள், ஆனால் \"நிதி நெருக்கடி\" என்று கூறி கடந்த இரண்டு மாதங்களாக உங்கள் முதலாளி சம்பளம் வழங்கவில்லை.",
+        "outcomeType": null,
+        "choices": [
+          {
+            "localChoiceId": "c1",
+            "textEn": "Wait indefinitely without asking",
+            "textTa": "கேட்காமல் காலவரையின்றி காத்திருங்கள்",
+            "nextStageId": "outcome_loss"
+          },
+          {
+            "localChoiceId": "c2",
+            "textEn": "Send a formal written request for unpaid wages",
+            "textTa": "வழங்கப்படாத ஊதியத்திற்கு முறையான எழுத்துப்பூர்வ கோரிக்கையை அனுப்புங்கள்",
+            "nextStageId": "outcome_success"
+          },
+          {
+            "localChoiceId": "c3",
+            "textEn": "Argue and stop coming to work immediately",
+            "textTa": "வாதிட்டு உடனடியாக வேலைக்கு வருவதை நிறுத்துங்கள்",
+            "nextStageId": "outcome_warning"
+          }
+        ]
+      },
+      {
+        "localStageId": "outcome_loss",
+        "type": "OUTCOME",
+        "titleEn": "Lost Wages",
+        "titleTa": "இழந்த ஊதியம்",
+        "textEn": "You kept waiting and the employer never paid. It became harder to claim the money later.\n\nLearning Note: Under the Payment of Wages Act, 1936, salaries must be paid on time. Delaying action hurts your claim.",
+        "textTa": "நீங்கள் காத்திருந்தீர்கள், முதலாளி பணம் செலுத்தவில்லை. பின்னர் பணத்தை கோருவது கடினமாகிவிட்டது.",
+        "outcomeType": "LOSS",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Final Learning Recap",
+            "textTa": "இறுதி கற்றல் சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "outcome_success",
+        "type": "OUTCOME",
+        "titleEn": "Professional Approach",
+        "titleTa": "தொழில்முறை அணுகுமுறை",
+        "textEn": "Your written request served as official proof. The employer was forced to respond and eventually cleared the dues.\n\nLearning Note: Always communicate payment issues in writing (email/letter) to create a record for the Labour Commissioner if needed.",
+        "textTa": "உங்கள் எழுத்துப்பூர்வ கோரிக்கை அதிகாரப்பூர்வ ஆதாரமாக அமைந்தது. முதலாளி பதிலளிக்க வேண்டிய கட்டாயம் ஏற்பட்டது.",
+        "outcomeType": "SUCCESS",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Final Learning Recap",
+            "textTa": "இறுதி கற்றல் சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "outcome_warning",
+        "type": "OUTCOME",
+        "titleEn": "Risky Move",
+        "titleTa": "ஆபத்தான முடிவு",
+        "textEn": "You stopped working, but the employer marked you as \"absconding\", complicating your claim for past dues.\n\nLearning Note: While you have the right to demand pay, abandoning the job without formal notice can be used against you.",
+        "textTa": "நீங்கள் வேலையை நிறுத்தினீர்கள், ஆனால் முதலாளி உங்களை \"தலைமறைவு\" என்று குறித்தார்.",
+        "outcomeType": "WARNING",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Final Learning Recap",
+            "textTa": "இறுதி கற்றல் சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "final_summary",
+        "type": "SUMMARY",
+        "titleEn": "Final Learning Recap",
+        "titleTa": "இறுதி கற்றல் சுருக்கம்",
+        "textEn": "Review your rights regarding unpaid salaries.",
+        "textTa": "வழங்கப்படாத சம்பளம் தொடர்பான உங்கள் உரிமைகளை மதிப்பாய்வு செய்யவும்.",
+        "outcomeType": null,
+        "choices": []
+      }
+    ],
+    "summary": {
+      "scenarioId": "wage_unpaid_salary",
+      "situationEn": "Unpaid Salary",
+      "situationTa": "வழங்கப்படாத சம்பளம்",
+      "meaningEn": null,
+      "meaningTa": null,
+      "actionsEn": [
+        "Send written reminders for pending salary",
+        "Do not wait for too long to take action",
+        "File a complaint with the Labour Commissioner under the Payment of Wages Act, 1936",
+        "Keep records of employment and attendance"
+      ],
+      "actionsTa": [
+        "நிலுவையில் உள்ள சம்பளத்திற்கு எழுத்துப்பூர்வ நினைவூட்டல்களை அனுப்பவும்",
+        "நடவடிக்கை எடுக்க அதிக நேரம் காத்திருக்க வேண்டாம்",
+        "1936 ஆம் ஆண்டு ஊதியப் பட்டுவாடா சட்டத்தின் கீழ் தொழிலாளர் ஆணையரிடம் புகார் அளிக்கவும்",
+        "வேலைவாய்ப்பு மற்றும் வருகை பதிவுகளை வைத்திருக்கவும்"
+      ],
+      "documentsEn": [
+        "Offer Letter / Employment Contract",
+        "Emails or Messages regarding unpaid salary",
+        "Bank Statements showing past payments"
+      ],
+      "documentsTa": [
+        "வேலைவாய்ப்பு ஒப்பந்தம்",
+        "வழங்கப்படாத சம்பளம் தொடர்பான மின்னஞ்சல்கள்",
+        "கடந்த கால கொடுப்பனவுகளைக் காட்டும் வங்கி அறிக்கைகள்"
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "wage_below_minimum",
+      "categoryId": "wage-law",
+      "titleEn": "Below Minimum Wage",
+      "titleTa": "குறைந்தபட்ச ஊதியத்தை விட குறைவான சம்பளம்"
+    },
+    "stages": [
+      {
+        "localStageId": "start",
+        "type": "CONTEXT",
+        "titleEn": "Situation",
+        "titleTa": "நிலைமை",
+        "textEn": "You are working at a factory, but your daily wage is significantly lower than the government-mandated minimum wage for your state.",
+        "textTa": "நீங்கள் ஒரு தொழிற்சாலையில் வேலை செய்கிறீர்கள், ஆனால் உங்கள் தினசரி ஊதியம் அரசாங்கத்தால் நிர்ணயிக்கப்பட்ட குறைந்தபட்ச ஊதியத்தை விட மிகக் குறைவாக உள்ளது.",
+        "outcomeType": null,
+        "choices": [
+          {
+            "localChoiceId": "c1",
+            "textEn": "Accept the low pay because finding a job is hard",
+            "textTa": "வேலை கிடைப்பது கடினம் என்பதால் குறைந்த சம்பளத்தை ஏற்றுக்கொள்ளுங்கள்",
+            "nextStageId": "outcome_loss"
+          },
+          {
+            "localChoiceId": "c2",
+            "textEn": "Gather evidence and report to the Labour Department",
+            "textTa": "ஆதாரங்களைச் சேகரித்து தொழிலாளர் துறைக்குத் தெரிவிக்கவும்",
+            "nextStageId": "outcome_success"
+          },
+          {
+            "localChoiceId": "c3",
+            "textEn": "Complain directly to the supervisor aggressively",
+            "textTa": "மேற்பார்வையாளரிடம் நேரடியாகவும் கோபமாகவும் புகார் கூறுங்கள்",
+            "nextStageId": "outcome_warning"
+          }
+        ]
+      },
+      {
+        "localStageId": "outcome_loss",
+        "type": "OUTCOME",
+        "titleEn": "Exploitation Continued",
+        "titleTa": "தொடரும் சுரண்டல்",
+        "textEn": "You continued to be paid unfairly, losing thousands of rupees over time.\n\nLearning Note: The Minimum Wages Act, 1948 guarantees a base wage. Accepting less encourages illegal exploitation.",
+        "textTa": "நீங்கள் தொடர்ந்து நியாயமற்ற முறையில் பணம் பெற்றீர்கள், காலப்போக்கில் பல ஆயிரம் ரூபாய்களை இழந்தீர்கள்.",
+        "outcomeType": "LOSS",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Final Learning Recap",
+            "textTa": "இறுதி கற்றல் சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "outcome_success",
+        "type": "OUTCOME",
+        "titleEn": "Legal Protection",
+        "titleTa": "சட்டப் பாதுகாப்பு",
+        "textEn": "The Labour Department inspected the factory and mandated the owner to pay the correct minimum wage and arrears.\n\nLearning Note: Reporting violations protects not just you, but all workers in the facility.",
+        "textTa": "தொழிலாளர் துறை தொழிற்சாலையை ஆய்வு செய்து சரியான ஊதியத்தை வழங்க உத்தரவிட்டது.",
+        "outcomeType": "SUCCESS",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Final Learning Recap",
+            "textTa": "இறுதி கற்றல் சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "outcome_warning",
+        "type": "OUTCOME",
+        "titleEn": "Job Risk",
+        "titleTa": "வேலைக்கு ஆபத்து",
+        "textEn": "The supervisor fired you for insubordination before you could gather proof of low pay.\n\nLearning Note: It is better to collect evidence (like attendance cards and pay slips) before confronting management.",
+        "textTa": "குறைந்த சம்பளத்திற்கான ஆதாரங்களை நீங்கள் சேகரிக்கும் முன் மேற்பார்வையாளர் உங்களை வேலையிலிருந்து நீக்கினார்.",
+        "outcomeType": "WARNING",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Final Learning Recap",
+            "textTa": "இறுதி கற்றல் சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "final_summary",
+        "type": "SUMMARY",
+        "titleEn": "Final Learning Recap",
+        "titleTa": "இறுதி கற்றல் சுருக்கம்",
+        "textEn": "Review your rights regarding minimum wages.",
+        "textTa": "குறைந்தபட்ச ஊதியம் தொடர்பான உங்கள் உரிமைகளை மதிப்பாய்வு செய்யவும்.",
+        "outcomeType": null,
+        "choices": []
+      }
+    ],
+    "summary": {
+      "scenarioId": "wage_below_minimum",
+      "situationEn": "Below Minimum Wage",
+      "situationTa": "குறைந்தபட்ச ஊதியத்தை விட குறைவான சம்பளம்",
+      "meaningEn": null,
+      "meaningTa": null,
+      "actionsEn": [
+        "Check the current minimum wage for your state and industry",
+        "Collect evidence of the wage being paid",
+        "File a complaint under the Minimum Wages Act, 1948",
+        "Seek help from a trade union or Labour Commissioner"
+      ],
+      "actionsTa": [
+        "உங்கள் மாநிலம் மற்றும் தொழில்துறைக்கான தற்போதைய குறைந்தபட்ச ஊதியத்தை சரிபார்க்கவும்",
+        "வழங்கப்படும் ஊதியத்தின் ஆதாரங்களை சேகரிக்கவும்",
+        "1948 குறைந்தபட்ச ஊதியச் சட்டத்தின் கீழ் புகார் அளிக்கவும்",
+        "தொழிற்சங்கம் அல்லது தொழிலாளர் ஆணையரிடம் உதவி கோரவும்"
+      ],
+      "documentsEn": [
+        "Wage Slips or Envelopes",
+        "Bank Statements",
+        "Attendance Register Copies"
+      ],
+      "documentsTa": [
+        "சம்பள ரசீதுகள்",
+        "வங்கி அறிக்கைகள்",
+        "வருகை பதிவேடு நகல்கள்"
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "wage_no_payslip",
+      "categoryId": "wage-law",
+      "titleEn": "No Payslip Provided",
+      "titleTa": "சம்பள ரசீது வழங்கப்படாமை"
+    },
+    "stages": [
+      {
+        "localStageId": "start",
+        "type": "CONTEXT",
+        "titleEn": "Situation",
+        "titleTa": "நிலைமை",
+        "textEn": "Your employer deposits a lumpsum amount in your account every month, but never provides a payslip showing PF, ESI, or tax deductions.",
+        "textTa": "உங்கள் முதலாளி ஒவ்வொரு மாதமும் உங்கள் கணக்கில் ஒரு மொத்த தொகையை செலுத்துகிறார், ஆனால் பிஎஃப், இஎஸ்ஐ அல்லது வரி விலக்குகளைக் காட்டும் சம்பள ரசீதை ஒருபோதும் வழங்குவதில்லை.",
+        "outcomeType": null,
+        "choices": [
+          {
+            "localChoiceId": "c1",
+            "textEn": "Ignore it as long as money comes in",
+            "textTa": "பணம் வரும் வரை இதைப் புறக்கணிக்கவும்",
+            "nextStageId": "outcome_loss"
+          },
+          {
+            "localChoiceId": "c2",
+            "textEn": "Formally request payslips via email to track deductions",
+            "textTa": "விலக்குகளைக் கண்காணிக்க மின்னஞ்சல் மூலம் சம்பள ரசீதுகளைக் கோரவும்",
+            "nextStageId": "outcome_success"
+          },
+          {
+            "localChoiceId": "c3",
+            "textEn": "Ask verbally once and forget about it",
+            "textTa": "ஒரு முறை வாய்மொழியாகக் கேட்டுவிட்டு அதை மறந்து விடுங்கள்",
+            "nextStageId": "outcome_warning"
+          }
+        ]
+      },
+      {
+        "localStageId": "outcome_loss",
+        "type": "OUTCOME",
+        "titleEn": "Hidden Deductions",
+        "titleTa": "மறைக்கப்பட்ட விலக்குகள்",
+        "textEn": "Later you discovered your PF was being deducted but not deposited into your EPFO account.\n\nLearning Note: Without a payslip, employers can steal your social security contributions.",
+        "textTa": "உங்கள் பிஎஃப் கழிக்கப்பட்டாலும், உங்கள் கணக்கில் அது செலுத்தப்படவில்லை என்பதை பின்னர் நீங்கள் கண்டுபிடித்தீர்கள்.",
+        "outcomeType": "LOSS",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Final Learning Recap",
+            "textTa": "இறுதி கற்றல் சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "outcome_success",
+        "type": "OUTCOME",
+        "titleEn": "Transparency Achieved",
+        "titleTa": "வெளிப்படைத்தன்மை",
+        "textEn": "The HR department provided payslips, allowing you to verify your PF and tax deductions.\n\nLearning Note: Providing a payslip is a legal requirement under the Payment of Wages Act.",
+        "textTa": "மனித வளத் துறை சம்பள ரசீதுகளை வழங்கியது, உங்கள் பிஎஃப் மற்றும் வரி விலக்குகளை சரிபார்க்க முடிந்தது.",
+        "outcomeType": "SUCCESS",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Final Learning Recap",
+            "textTa": "இறுதி கற்றல் சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "outcome_warning",
+        "type": "OUTCOME",
+        "titleEn": "No Proof",
+        "titleTa": "ஆதாரம் இல்லை",
+        "textEn": "The employer agreed verbally but never sent the slip. You have no proof of employment or deductions.\n\nLearning Note: Verbal requests can be ignored. Always put requests for documentation in writing.",
+        "textTa": "முதலாளி வாய்மொழியாக ஒப்புக்கொண்டார் ஆனால் ரசீதை அனுப்பவில்லை. உங்களிடம் வேலைக்கான எந்த ஆதாரமும் இல்லை.",
+        "outcomeType": "WARNING",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Final Learning Recap",
+            "textTa": "இறுதி கற்றல் சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "final_summary",
+        "type": "SUMMARY",
+        "titleEn": "Final Learning Recap",
+        "titleTa": "இறுதி கற்றல் சுருக்கம்",
+        "textEn": "Review your rights regarding payslips.",
+        "textTa": "சம்பள ரசீதுகள் தொடர்பான உங்கள் உரிமைகளை மதிப்பாய்வு செய்யவும்.",
+        "outcomeType": null,
+        "choices": []
+      }
+    ],
+    "summary": {
+      "scenarioId": "wage_no_payslip",
+      "situationEn": "No Payslip Provided",
+      "situationTa": "சம்பள ரசீது வழங்கப்படாமை",
+      "meaningEn": null,
+      "meaningTa": null,
+      "actionsEn": [
+        "Always ask for a monthly payslip",
+        "Verify your PF and ESI deductions online",
+        "Submit a written request if denied",
+        "Report to the PF commissioner if deductions are not deposited"
+      ],
+      "actionsTa": [
+        "எப்பொழுதும் மாதாந்திர சம்பள ரசீதைக் கேளுங்கள்",
+        "உங்கள் பிஎஃப் மற்றும் இஎஸ்ஐ விலக்குகளை ஆன்லைனில் சரிபார்க்கவும்",
+        "மறுக்கப்பட்டால் எழுத்துப்பூர்வ கோரிக்கையை சமர்ப்பிக்கவும்",
+        "விலக்குகள் செலுத்தப்படாவிட்டால் பிஎஃப் ஆணையரிடம் புகார் அளிக்கவும்"
+      ],
+      "documentsEn": [
+        "Bank Statements",
+        "Emails requesting payslips",
+        "UAN / EPF details"
+      ],
+      "documentsTa": [
+        "வங்கி அறிக்கைகள்",
+        "சம்பள ரசீதுகளைக் கோரும் மின்னஞ்சல்கள்",
+        "UAN / EPF விவரங்கள்"
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "wage_unpaid_overtime",
+      "categoryId": "wage-law",
+      "titleEn": "Unpaid Overtime",
+      "titleTa": "கூடுதல் நேர வேலைக்கு ஊதியமின்மை"
+    },
+    "stages": [
+      {
+        "localStageId": "start",
+        "type": "CONTEXT",
+        "titleEn": "Situation",
+        "titleTa": "நிலைமை",
+        "textEn": "You regularly work 10-12 hours a day at the factory, but your employer only pays you for 8 hours of work with no overtime compensation.",
+        "textTa": "நீங்கள் தொழிற்சாலையில் தினமும் 10-12 மணி நேரம் தொடர்ந்து வேலை செய்கிறீர்கள், ஆனால் உங்கள் முதலாளி 8 மணி நேரத்திற்கு மட்டுமே பணம் செலுத்துகிறார்.",
+        "outcomeType": null,
+        "choices": [
+          {
+            "localChoiceId": "c1",
+            "textEn": "Accept it to avoid losing the job",
+            "textTa": "வேலையை இழப்பதைத் தவிர்க்க இதை ஏற்றுக்கொள்ளுங்கள்",
+            "nextStageId": "outcome_loss"
+          },
+          {
+            "localChoiceId": "c2",
+            "textEn": "Record overtime hours and request legal OT pay (double rate)",
+            "textTa": "கூடுதல் நேரத்தைப் பதிவுசெய்து சட்டப்பூர்வமான கூடுதல் நேர ஊதியத்தைக் கோரவும்",
+            "nextStageId": "outcome_success"
+          },
+          {
+            "localChoiceId": "c3",
+            "textEn": "Refuse to work beyond 8 hours suddenly",
+            "textTa": "திடீரென்று 8 மணி நேரத்திற்கு மேல் வேலை செய்ய மறுக்கவும்",
+            "nextStageId": "outcome_warning"
+          }
+        ]
+      },
+      {
+        "localStageId": "outcome_loss",
+        "type": "OUTCOME",
+        "titleEn": "Free Labor",
+        "titleTa": "இலவச உழைப்பு",
+        "textEn": "You burned out from excessive work without fair compensation.\n\nLearning Note: The Factories Act, 1948 mandates that overtime must be paid at twice the ordinary rate of wages.",
+        "textTa": "நியாயமான இழப்பீடு இல்லாமல் அதிகப்படியான வேலையால் நீங்கள் சோர்வடைந்தீர்கள்.",
+        "outcomeType": "LOSS",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Final Learning Recap",
+            "textTa": "இறுதி கற்றல் சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "outcome_success",
+        "type": "OUTCOME",
+        "titleEn": "Fair Compensation",
+        "titleTa": "நியாயமான இழப்பீடு",
+        "textEn": "By presenting your logbook and citing the Factories Act, you negotiated your rightful overtime pay.\n\nLearning Note: Keeping personal records of your in/out times is crucial for claiming overtime.",
+        "textTa": "உங்கள் வருகைப் பதிவேட்டைக் காட்டி சட்டத்தைக் குறிப்பிட்டு, நீங்கள் சரியான கூடுதல் நேர ஊதியத்தைப் பெற்றீர்கள்.",
+        "outcomeType": "SUCCESS",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Final Learning Recap",
+            "textTa": "இறுதி கற்றல் சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "outcome_warning",
+        "type": "OUTCOME",
+        "titleEn": "Management Retaliation",
+        "titleTa": "நிர்வாகத்தின் பழிவாங்கல்",
+        "textEn": "You were marked absent or penalized for leaving the shift early without formal discussion.\n\nLearning Note: Refusing work abruptly can lead to disciplinary action. Address the pay issue legally first.",
+        "textTa": "முறையான விவாதமின்றி ஷிப்ட்டில் இருந்து முன்கூட்டியே வெளியேறியதற்காக நீங்கள் அபராதம் விதிக்கப்பட்டீர்கள்.",
+        "outcomeType": "WARNING",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Final Learning Recap",
+            "textTa": "இறுதி கற்றல் சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "final_summary",
+        "type": "SUMMARY",
+        "titleEn": "Final Learning Recap",
+        "titleTa": "இறுதி கற்றல் சுருக்கம்",
+        "textEn": "Review your rights regarding overtime pay.",
+        "textTa": "கூடுதல் நேர ஊதியம் தொடர்பான உங்கள் உரிமைகளை மதிப்பாய்வு செய்யவும்.",
+        "outcomeType": null,
+        "choices": []
+      }
+    ],
+    "summary": {
+      "scenarioId": "wage_unpaid_overtime",
+      "situationEn": "Unpaid Overtime",
+      "situationTa": "கூடுதல் நேர வேலைக்கு ஊதியமின்மை",
+      "meaningEn": null,
+      "meaningTa": null,
+      "actionsEn": [
+        "Maintain a personal log of daily working hours",
+        "Know that OT must be paid at double the normal rate (under Factories Act)",
+        "Discuss the OT policy formally with HR/Management",
+        "File a grievance with the Labour Commissioner if unpaid"
+      ],
+      "actionsTa": [
+        "தினசரி வேலை நேரங்களின் தனிப்பட்ட பதிவேட்டை பராமரிக்கவும்",
+        "கூடுதல் நேர வேலைக்கு இருமடங்கு விகிதத்தில் ஊதியம் வழங்கப்பட வேண்டும் என்பதை அறியவும்",
+        "மனித வளம்/நிர்வாகத்துடன் OT கொள்கையை முறையாக விவாதிக்கவும்",
+        "பணம் வழங்கப்படாவிட்டால் தொழிலாளர் ஆணையரிடம் குறை தீர்க்கவும்"
+      ],
+      "documentsEn": [
+        "Time Cards / Attendance logs",
+        "Emails or messages asking for OT pay",
+        "Company HR policy document"
+      ],
+      "documentsTa": [
+        "நேர அட்டைகள் / வருகைப் பதிவுகள்",
+        "OT ஊதியத்தைக் கோரும் மின்னஞ்சல்கள்",
+        "நிறுவனத்தின் மனித வளக் கொள்கை ஆவணம்"
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "wage_delayed_payment",
+      "categoryId": "wage-law",
+      "titleEn": "Delayed Wages",
+      "titleTa": "தாமதப்படுத்தப்படும் சம்பளம்"
+    },
+    "stages": [
+      {
+        "localStageId": "start",
+        "type": "CONTEXT",
+        "titleEn": "Situation",
+        "titleTa": "நிலைமை",
+        "textEn": "Your employer consistently pays your salary 15 to 20 days late every month, causing you to default on rent and loans.",
+        "textTa": "உங்கள் முதலாளி தொடர்ந்து ஒவ்வொரு மாதமும் 15 முதல் 20 நாட்கள் தாமதமாக உங்கள் சம்பளத்தை செலுத்துகிறார், இதனால் வாடகை மற்றும் கடன்களைச் செலுத்துவதில் உங்களுக்கு சிக்கல் ஏற்படுகிறது.",
+        "outcomeType": null,
+        "choices": [
+          {
+            "localChoiceId": "c1",
+            "textEn": "Take personal loans to cover the gap",
+            "textTa": "இடைவெளியை ஈடுகட்ட தனிநபர் கடன்களைப் பெறுங்கள்",
+            "nextStageId": "outcome_loss"
+          },
+          {
+            "localChoiceId": "c2",
+            "textEn": "Unite with coworkers and send a joint notice for timely pay",
+            "textTa": "சக ஊழியர்களுடன் இணைந்து சரியான நேரத்தில் ஊதியம் கோரி நோட்டீஸ் அனுப்பவும்",
+            "nextStageId": "outcome_success"
+          },
+          {
+            "localChoiceId": "c3",
+            "textEn": "Shout at the HR manager",
+            "textTa": "மனித வள மேலாளரிடம் கோபமாகக் கத்துங்கள்",
+            "nextStageId": "outcome_warning"
+          }
+        ]
+      },
+      {
+        "localStageId": "outcome_loss",
+        "type": "OUTCOME",
+        "titleEn": "Debt Trap",
+        "titleTa": "கடன் பொறி",
+        "textEn": "You fell into a cycle of debt due to late fees and loan interest.\n\nLearning Note: Tolerating delayed wages hurts your financial stability. The Payment of Wages Act requires payment by the 7th or 10th of the month.",
+        "textTa": "தாமதக் கட்டணம் மற்றும் கடன் வட்டி காரணமாக நீங்கள் கடனில் சிக்கினீர்கள்.",
+        "outcomeType": "LOSS",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Final Learning Recap",
+            "textTa": "இறுதி கற்றல் சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "outcome_success",
+        "type": "OUTCOME",
+        "titleEn": "Collective Bargaining",
+        "titleTa": "கூட்டுப் பேரம்",
+        "textEn": "By organizing together, the management realized the severity of the issue and fixed the payroll schedule.\n\nLearning Note: Collective action is powerful and legally protected under trade union laws.",
+        "textTa": "ஒன்றாகச் செயல்பட்டதன் மூலம், நிர்வாகம் சிக்கலின் தீவிரத்தை உணர்ந்து ஊதிய அட்டவணையை சரிசெய்தது.",
+        "outcomeType": "SUCCESS",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Final Learning Recap",
+            "textTa": "இறுதி கற்றல் சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "outcome_warning",
+        "type": "OUTCOME",
+        "titleEn": "Professional Damage",
+        "titleTa": "தொழில்முறை சேதம்",
+        "textEn": "Your outburst was recorded as a disciplinary violation, and your pay issue remained unresolved.\n\nLearning Note: Maintain professionalism. Use formal complaints rather than emotional outbursts.",
+        "textTa": "உங்கள் கோபம் ஒழுங்கு மீறலாகப் பதிவு செய்யப்பட்டது, உங்கள் ஊதியப் பிரச்சினை தீர்க்கப்படாமலேயே உள்ளது.",
+        "outcomeType": "WARNING",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Final Learning Recap",
+            "textTa": "இறுதி கற்றல் சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "final_summary",
+        "type": "SUMMARY",
+        "titleEn": "Final Learning Recap",
+        "titleTa": "இறுதி கற்றல் சுருக்கம்",
+        "textEn": "Review your rights regarding delayed wages.",
+        "textTa": "தாமதமான சம்பளம் தொடர்பான உங்கள் உரிமைகளை மதிப்பாய்வு செய்யவும்.",
+        "outcomeType": null,
+        "choices": []
+      }
+    ],
+    "summary": {
+      "scenarioId": "wage_delayed_payment",
+      "situationEn": "Delayed Wages",
+      "situationTa": "தாமதப்படுத்தப்படும் சம்பளம்",
+      "meaningEn": null,
+      "meaningTa": null,
+      "actionsEn": [
+        "Know that wages must be paid before the 7th or 10th depending on company size",
+        "Write formal emails to HR regarding the delay",
+        "Form a collective request with coworkers if everyone is affected",
+        "Approach the Labour Commissioner for chronic delays"
+      ],
+      "actionsTa": [
+        "நிறுவனத்தின் அளவைப் பொறுத்து 7 அல்லது 10 ஆம் தேதிக்குள் ஊதியம் வழங்கப்பட வேண்டும் என்பதை அறியவும்",
+        "தாமதம் குறித்து மனித வளத்துறைக்கு முறையான மின்னஞ்சல்களை எழுதவும்",
+        "அனைவரும் பாதிக்கப்பட்டிருந்தால் சக ஊழியர்களுடன் கூட்டுக் கோரிக்கையை உருவாக்கவும்",
+        "நாள்பட்ட தாமதங்களுக்கு தொழிலாளர் ஆணையரை அணுகவும்"
+      ],
+      "documentsEn": [
+        "Bank Statements showing delayed dates",
+        "Employment Contract",
+        "Joint letter signed by employees"
+      ],
+      "documentsTa": [
+        "தாமதமான தேதிகளைக் காட்டும் வங்கி அறிக்கைகள்",
+        "வேலைவாய்ப்பு ஒப்பந்தம்",
+        "பணியாளர்கள் கையொப்பமிட்ட கூட்டுக் கடிதம்"
+      ]
+    }
+  }
+]

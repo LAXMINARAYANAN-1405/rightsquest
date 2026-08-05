@@ -1,0 +1,120 @@
+{
+  "testMetadata": {
+    "testDate": "2026-08-05T00:12:54.183Z",
+    "durationSeconds": 60.07,
+    "virtualUsers": 100,
+    "totalRequests": 127363,
+    "requestsPerSecond": 2120.24,
+    "passRatePercent": 100,
+    "overallStatus": "PASSED (100%)"
+  },
+  "trafficMetrics": {
+    "totalRequests": 127363,
+    "successfulRequests": 127363,
+    "failedRequests": 0,
+    "requestsPerSecond": 2120.24,
+    "errorRatePercent": 0,
+    "successRatePercent": 100
+  },
+  "responseTimeMetrics": {
+    "avgResponseTimeMs": 31.88,
+    "minResponseTimeMs": 10,
+    "maxResponseTimeMs": 88,
+    "p50Ms": 32,
+    "p90Ms": 47,
+    "p95Ms": 49,
+    "p99Ms": 52
+  },
+  "httpMetrics": {
+    "200": 127363,
+    "400": 0,
+    "401": 0,
+    "403": 0,
+    "404": 0,
+    "429": 0,
+    "500": 0,
+    "Other": 0
+  },
+  "endpointResults": [
+    {
+      "endpoint": "/api/v1/health",
+      "name": "Health Check",
+      "method": "GET",
+      "trafficShare": "15.2%",
+      "totalRequests": 19351,
+      "avgLatency": 32.03,
+      "failedRequests": 0,
+      "status": "Passed"
+    },
+    {
+      "endpoint": "/api/v1/auth/login",
+      "name": "Auth Login",
+      "method": "POST",
+      "trafficShare": "10.1%",
+      "totalRequests": 12811,
+      "avgLatency": 31.82,
+      "failedRequests": 0,
+      "status": "Passed"
+    },
+    {
+      "endpoint": "/api/v1/users/usr_1001",
+      "name": "Get User Profile",
+      "method": "GET",
+      "trafficShare": "14.9%",
+      "totalRequests": 18919,
+      "avgLatency": 31.92,
+      "failedRequests": 0,
+      "status": "Passed"
+    },
+    {
+      "endpoint": "/api/v1/users/usr_1001/completed_scenarios",
+      "name": "Sync Completed Scenario",
+      "method": "POST",
+      "trafficShare": "24.8%",
+      "totalRequests": 31533,
+      "avgLatency": 31.73,
+      "failedRequests": 0,
+      "status": "Passed"
+    },
+    {
+      "endpoint": "/api/v1/users/usr_1001/saved_summaries",
+      "name": "Get Saved Summaries",
+      "method": "GET",
+      "trafficShare": "10.1%",
+      "totalRequests": 12877,
+      "avgLatency": 31.98,
+      "failedRequests": 0,
+      "status": "Passed"
+    },
+    {
+      "endpoint": "/api/v1/users/usr_1001/achievements",
+      "name": "Get Achievements",
+      "method": "GET",
+      "trafficShare": "10.1%",
+      "totalRequests": 12884,
+      "avgLatency": 31.91,
+      "failedRequests": 0,
+      "status": "Passed"
+    },
+    {
+      "endpoint": "/api/v1/modules",
+      "name": "Get Modules Catalog",
+      "method": "GET",
+      "trafficShare": "9.9%",
+      "totalRequests": 12617,
+      "avgLatency": 31.98,
+      "failedRequests": 0,
+      "status": "Passed"
+    },
+    {
+      "endpoint": "/api/v1/scenarios/daily",
+      "name": "Get Daily Scenario",
+      "method": "GET",
+      "trafficShare": "5.0%",
+      "totalRequests": 6371,
+      "avgLatency": 31.81,
+      "failedRequests": 0,
+      "status": "Passed"
+    }
+  ]
+}

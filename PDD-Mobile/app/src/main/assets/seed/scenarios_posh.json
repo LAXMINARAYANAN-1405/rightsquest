@@ -1,0 +1,657 @@
+[
+  {
+    "scenario": {
+      "id": "posh_complaint_ignored",
+      "categoryId": "posh-act",
+      "titleEn": "Complaint Ignored",
+      "titleTa": "புகார் மீது நடவடிக்கை எடுக்கப்படாமை"
+    },
+    "stages": [
+      {
+        "localStageId": "start",
+        "type": "CONTEXT",
+        "titleEn": "Situation",
+        "titleTa": "நிலைமை",
+        "textEn": "You face uncomfortable comments and inappropriate sexual remarks from your manager at your workplace (a company of 50 employees). You want to report this behavior but are unsure of the correct path under the POSH Act.",
+        "textTa": "உங்கள் பணியிடத்தில் (50 பணியாளர்கள் கொண்ட நிறுவனம்) மேலாளரிடமிருந்து சங்கடமான கருத்துகளையும் பாலியல் ரீதியான சீண்டல்களையும் எதிர்கொள்கிறீர்கள். இந்த நடத்தையைப் புகாரளிக்க விரும்புகிறீர்கள், ஆனால் பாஷ் சட்டத்தின் (POSH Act) கீழ் சரியான வழி என்னவென்று உங்களுக்குத் தெரியவில்லை.",
+        "outcomeType": null,
+        "choices": [
+          {
+            "localChoiceId": "c1",
+            "textEn": "Escalate the complaint to the Local Complaints Committee (LCC) / District Officer",
+            "textTa": "உள்ளூர் புகார்கள் குழுவிடம் (LCC) / மாவட்ட அதிகாரியிடம் புகாரை கொண்டு செல்லுங்கள்",
+            "nextStageId": "outcome_success"
+          },
+          {
+            "localChoiceId": "c2",
+            "textEn": "Wait patiently as HR requested, letting the 90-day inquiry timeline expire",
+            "textTa": "HR கோரியபடி பொறுமையாக காத்திருங்கள், 90 நாட்கள் காலக்கெடுவை காலாவதியாக விடுங்கள்",
+            "nextStageId": "outcome_loss"
+          },
+          {
+            "localChoiceId": "c3",
+            "textEn": "Confront the manager aggressively in public or office meetings",
+            "textTa": "மேலாளரை பொது இடத்தில் அல்லது அலுவலகக் கூட்டங்களில் ஆக்ரோஷமாக எதிர்கொள்ளுங்கள்",
+            "nextStageId": "outcome_warning"
+          }
+        ]
+      },
+      {
+        "localStageId": "outcome_loss",
+        "type": "OUTCOME",
+        "titleEn": "Hostile Environment",
+        "titleTa": "துன்புறுத்தல் அதிகரிப்பு",
+        "textEn": "You waited patiently, and the 90-day statutory limitation period under Section 11(4) of the POSH Act for the ICC to complete its inquiry expired. By ignoring the delay, you allowed the behavior to continue, and your evidence became stale, leaving you with no recourse within the company.\n\nLearning Note: Section 11 of the POSH Act, 2013 requires a written inquiry to be completed within 90 days of the complaint. Do not wait indefinitely.",
+        "textTa": "நீங்கள் செயலற்றுக் காத்திருந்தீர்கள். 90 நாட்கள் கடந்துவிட்டன. பாஷ் சட்டத்தின் பிரிவு 11(4)-ன் கீழ் ஐசிசி தனது விசாரணையை முடிப்பதற்கான அதிகபட்ச காலக்கெடு இதுவாகும். நிறுவனம் எந்த நடவடிக்கையும் எடுக்கவில்லை, மேலும் ஆதாரங்களும் காலாவதியாயின.\n\nகற்றல் குறிப்பு: 90 நாட்களுக்குள் விசாரணை முடிக்கப்பட வேண்டும்.",
+        "outcomeType": "LOSS",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Summary",
+            "textTa": "சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "outcome_success",
+        "type": "OUTCOME",
+        "titleEn": "Employer Held Accountable",
+        "titleTa": "முதலாளி பொறுப்பேற்கச் செய்தல்",
+        "textEn": "You escalated the case to the LCC / District Officer! The LCC issued a notice to the employer. Facing a penalty of ₹50,000 and potential cancellation of their business license under Section 26 for repeat offenses, the employer immediately suspended the perpetrator and initiated a proper inquiry. You also received interim relief and anti-retaliation protection.\n\nLearning Note: Knowing how to leverage Section 26 (employer penalties) and Section 12 (interim relief) ensures a safe and legally compliant resolution.",
+        "textTa": "உள்ளூர் குழுவிடம் (LCC) புகாரைக் கொண்டு சென்றீர்கள்! எல்சிசி முதலாளிக்கு நோட்டீஸ் அனுப்பியது. பிரிவு 26-ன் கீழ் ₹50,000 அபராதம் மற்றும் உரிமம் ரத்து செய்யப்படும் அபாயத்தை எதிர்கொண்ட நிறுவனம், உடனடியாக குற்றவாளியை சஸ்பெண்ட் செய்து விசாரணையைத் தொடங்கியது. உங்களுக்குப் பாதுகாப்பும் வழங்கப்பட்டது.",
+        "outcomeType": "SUCCESS",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Summary",
+            "textTa": "சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "outcome_warning",
+        "type": "OUTCOME",
+        "titleEn": "Counter-Accusations",
+        "titleTa": "எதிர் குற்றச்சாட்டுகள்",
+        "textEn": "Confronting the manager aggressively in public without documented proof allowed the company to accuse you of unprofessional conduct and defaming the manager, complicating your case and distracting from the harassment inquiry.\n\nLearning Note: While expressing disapproval is valid, it is safer to document incidents first and follow the formal inquiry procedure to prevent management from using counter-accusations.",
+        "textTa": "மேலாளரை பொது இடத்தில் ஆக்ரோஷமாக எதிர்கொண்டதால், உங்களிடம் ஆதாரங்கள் இல்லாததைப் பயன்படுத்தி, நிறுவனம் உங்களை ஒழுங்கீனமாக நடந்துகொண்டதாகக் குற்றம் சாட்டியதுடன் வழக்கை திசைதிருப்பியது.\n\nகற்றல் குறிப்பு: மேலாண்மை உங்களை பழிவாங்குவதைத் தடுக்க, சம்பவங்களை முதலில் ஆவணப்படுத்தி முறையான புகார் செயல்முறையைப் பின்பற்றுவதே பாதுகாப்பானது.",
+        "outcomeType": "WARNING",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Summary",
+            "textTa": "சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "final_summary",
+        "type": "SUMMARY",
+        "titleEn": "Final Learning Recap",
+        "titleTa": "இறுதி கற்றல் சுருக்கம்",
+        "textEn": "Review your rights regarding ignored sexual harassment complaints and ICC failures.",
+        "textTa": "புறக்கணிக்கப்பட்ட புகார்கள் மற்றும் ஐசிசி செயலிழப்பு தொடர்பான உங்கள் உரிமைகளை மதிப்பாய்வு செய்யவும்.",
+        "outcomeType": null,
+        "choices": []
+      }
+    ],
+    "summary": {
+      "scenarioId": "posh_complaint_ignored",
+      "situationEn": "Ignored Sexual Harassment Complaint",
+      "situationTa": "புறக்கணிக்கப்பட்ட பாலியல் துன்புறுத்தல் புகார்",
+      "meaningEn": "Under the POSH Act 2013, an employer with 10+ employees must have a functional ICC. Failing to investigate within 90 days or ignoring a complaint violates Section 11 and invites a ₹50,000 fine under Section 26.",
+      "meaningTa": "பாஷ் சட்டம் 2013-ன் கீழ், 10-க்கும் மேற்பட்ட பணியாளர்களைக் கொண்ட ஒரு நிறுவனம் செயல்படும் ஐசிசியைக் கொண்டிருக்க வேண்டும். 90 நாட்களுக்குள் விசாரிக்கத் தவறுவது அல்லது புறக்கணிப்பது பிரிவு 11-ன் கீழ் சட்டமீறல் ஆகும், இதற்கு பிரிவு 26-ன் கீழ் ₹50,000 அபராதம் விதிக்கப்படும்.",
+      "actionsEn": [
+        "File complaints in writing to the ICC within 3 months of the last incident (Section 9).",
+        "Request interim relief under Section 12 (such as paid leaves up to 3 months or changing reporting lines) to prevent interaction with the respondent.",
+        "Refuse informal verbal settlements; conciliation must be formally recorded under Section 10 and cannot involve monetary transactions.",
+        "If the ICC is delayed, biased, or non-constituted, file directly with the District Officer / Local Complaints Committee (LCC) to initiate Section 26 penalties."
+      ],
+      "actionsTa": [
+        "சம்பவம் நடந்த 3 மாதங்களுக்குள் ஐசிசியிடம் எழுத்துப்பூர்வமாகப் புகாரளிக்கவும் (பிரிவு 9).",
+        "விசாரணை முடியும் வரை எதிர்மனுதாரருடன் தொடர்பைத் தவிர்க்க, பிரிவு 12-ன் கீழ் தற்காலிக நிவாரணம் (3 மாதங்கள் வரை சம்பளத்துடன் விடுப்பு அல்லது இடமாற்றம்) கோருங்கள்.",
+        "முறையற்ற வாய்மொழி சமரசங்களை மறுக்கவும்; சமரசம் பிரிவு 10-ன் கீழ் அதிகாரப்பூர்வமாகப் பதிவு செய்யப்பட வேண்டும், அதில் பண பரிவர்த்தனை இருக்கக் கூடாது.",
+        "ஐசிசி விசாரணையை தாமதப்படுத்தினால், மாவட்ட அதிகாரி / உள்ளூர் புகார்கள் குழுவிடம் (LCC) நேரடியாகப் புகாரளித்து, பிரிவு 26-ன் கீழ் அபராதம் விதிக்க நடவடிக்கை எடுங்கள்."
+      ],
+      "documentsEn": [
+        "Copy of the written complaint stamped by HR or sent via official email.",
+        "Screen-grabs, messages, and call logs containing evidence of harassment.",
+        "LCC / District Officer Complaint Letter citing Section 26 non-compliance.",
+        "Follow-up emails and written refusal of informal compromise."
+      ],
+      "documentsTa": [
+        "HR-ஆல் அங்கீகரிக்கப்பட்ட அல்லது அதிகாரப்பூர்வ மின்னஞ்சல் மூலம் அனுப்பப்பட்ட புகாரின் நகல்.",
+        "துன்புறுத்தலுக்கான ஆதாரங்களைக் கொண்ட குறுஞ்செய்திகள் மற்றும் அழைப்புப் பதிவுகள்.",
+        "விதிமீறலைக் குறிப்பிட்டு எல்சிசி / மாவட்ட அதிகாரிக்கு எழுதப்பட்ட புகார் கடிதம்.",
+        "நினைவூட்டல் மின்னஞ்சல்கள் மற்றும் முறையற்ற சமரசத்தை மறுத்ததற்கான ஆதாரங்கள்."
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "posh_verbal_harassment",
+      "categoryId": "posh-act",
+      "titleEn": "Verbal Harassment",
+      "titleTa": "வார்த்தைகள் மூலம் பாலியல் துன்புறுத்தல்"
+    },
+    "stages": [
+      {
+        "localStageId": "start",
+        "type": "CONTEXT",
+        "titleEn": "Situation",
+        "titleTa": "நிலைமை",
+        "textEn": "A senior colleague repeatedly makes sexually suggestive jokes, comments on your appearance, and makes you extremely uncomfortable during meetings. He frames it as \"harmless banter,\" but it is affecting your work peace.",
+        "textTa": "ஒரு மூத்த சக ஊழியர் தொடர்ந்து பாலியல் ரீதியான நகைச்சுவைகளைச் சொல்கிறார், உங்கள் தோற்றத்தைப் பற்றித் தவறான கருத்துகளைக் கூறுகிறார், மேலும் கூட்டங்களில் உங்களை மிகவும் சங்கடப்படுத்துகிறார். அவர் இதை \"சாதாரண விளையாட்டு\" என்று கூறுகிறார், ஆனால் இது உங்கள் நிம்மதியைக் கெடுக்கிறது.",
+        "outcomeType": null,
+        "choices": [
+          {
+            "localChoiceId": "c1",
+            "textEn": "Confront perpetrator, log all comments, and file a formal ICC complaint with witness statements",
+            "textTa": "சம்பவங்களை தேதி/நேரத்துடன் ஆவணப்படுத்தி, சக ஊழியர்களின் சாட்சி அறிக்கைகளுடன் ஐசிசியிடம் முறையான புகாரை அளியுங்கள்",
+            "nextStageId": "outcome_success"
+          },
+          {
+            "localChoiceId": "c2",
+            "textEn": "Laugh along or ignore the remarks to avoid making things awkward in the team",
+            "textTa": "அலுவலகத்தில் அசௌகரியத்தைத் தவிர்க்க அவருடன் சேர்ந்து சிரித்துப் புறக்கணியுங்கள்",
+            "nextStageId": "outcome_loss"
+          },
+          {
+            "localChoiceId": "c3",
+            "textEn": "Report verbally to HR without keeping any written proof or log of the comments",
+            "textTa": "எந்த ஆதாரமும் இல்லாமல் மனிதவளத் துறையிடம் வாய்மொழியாக புகாரளிக்கவும்",
+            "nextStageId": "outcome_warning"
+          }
+        ]
+      },
+      {
+        "localStageId": "outcome_loss",
+        "type": "OUTCOME",
+        "titleEn": "Hostile Environment Solidified",
+        "titleTa": "துன்புறுத்தல் நிலைபெறுதல்",
+        "textEn": "By trying to laugh it off or drop the matter, the perpetrator was emboldened. The behavior became a daily occurrence, severely impacting your mental health and making the workplace intolerable.\n\nLearning Note: Sexually colored remarks and verbal jokes constitute sexual harassment under Section 2(n) of the POSH Act. Never ignore them to avoid team tension.",
+        "textTa": "அதை நகைச்சுவையாக எடுத்துக் கொண்டதால் குற்றவாளிக்குத் தைரியம் கூடியது. பாலியல் ரீதியான வார்த்தைகள் மற்றும் இரட்டை அர்த்த நகைச்சுவைகள் அனைத்தும் பாஷ் சட்டத்தின் பிரிவு 2(n)-ன் கீழ் பாலியல் துன்புறுத்தலே ஆகும்.",
+        "outcomeType": "LOSS",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Summary",
+            "textTa": "சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "outcome_success",
+        "type": "OUTCOME",
+        "titleEn": "Successful Disciplinary Action",
+        "titleTa": "முறையான ஒழுங்கு நடவடிக்கை",
+        "textEn": "The ICC conducted an inquiry. Supported by your detailed log and coworker testimonies, the ICC found the colleague guilty of creating a hostile environment. The management issued a formal written warning, placed him on probation, and mandated sensitivity training.\n\nLearning Note: Verbal harassment is fully covered under the POSH Act. Clear documentation and witness support are highly effective in proving verbal harassment.",
+        "textTa": "ஐசிசி விசாரணை நடத்தியது. உங்கள் விரிவான சம்பவப் பதிவு மற்றும் சக ஊழியர்களின் சாட்சியங்களின் உதவியுடன், அவர் குற்றம் செய்தது நிரூபிக்கப்பட்டது. நிர்வாகம் அவருக்கு முறையான எச்சரிக்கை விடுத்து, பாலியல் உணர்திறன் பயிற்சிக்கு அனுப்பியது.",
+        "outcomeType": "SUCCESS",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Summary",
+            "textTa": "சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "outcome_warning",
+        "type": "OUTCOME",
+        "titleEn": "Temporary Safety but Unprotected",
+        "titleTa": "தற்காலிக அமைதி ஆனால் பாதுகாப்பற்றது",
+        "textEn": "The HR department listened but took no action, saying: \"Without any written log, screenshots, or witnesses, it is your word against his.\" You have no formal legal protection if the behavior resumes or if the colleague retaliates in performance reviews.\n\nLearning Note: Always start keeping a detailed written record of all subsequent remarks. Verbal reports without logs make it easy for companies to dismiss claims.",
+        "textTa": "நடத்தை தற்காலிகமாகக் குறைந்தாலும், ஐசிசியால் முறையான புகார் பதிவு செய்யப்படாததால், பிற்காலத்தில் அவர் உங்களை பழிவாங்க நினைத்தாலோ அல்லது தரம் குறைந்த மதிப்பீடுகளை வழங்கினாலோ உங்களுக்குச் சட்டப் பாதுகாப்பு இருக்காது.",
+        "outcomeType": "WARNING",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Summary",
+            "textTa": "சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "final_summary",
+        "type": "SUMMARY",
+        "titleEn": "Final Learning Recap",
+        "titleTa": "இறுதி கற்றல் சுருக்கம்",
+        "textEn": "Review your rights regarding verbal sexual harassment and building a strong case.",
+        "textTa": "வார்த்தைகள் மூலமான பாலியல் துன்புறுத்தல் மற்றும் வழக்கை வலுவாக்குதல் பற்றிய உங்கள் உரிமைகளை மதிப்பாய்வு செய்யவும்.",
+        "outcomeType": null,
+        "choices": []
+      }
+    ],
+    "summary": {
+      "scenarioId": "posh_verbal_harassment",
+      "situationEn": "Verbal Sexual Harassment at Workplace",
+      "situationTa": "பணியிடத்தில் வார்த்தைகள் மூலமான பாலியல் துன்புறுத்தல்",
+      "meaningEn": "Under Section 2(n) of the POSH Act, sexual harassment includes unwelcome physical, verbal, or non-verbal conduct of a sexual nature. Sexually suggestive remarks and jokes create a hostile work environment and are strictly illegal.",
+      "meaningTa": "பாஷ் சட்டத்தின் பிரிவு 2(n)-ன் கீழ், பாலியல் ரீதியான எந்தவொரு விரும்பத்தகாத உடல், வார்த்தை அல்லது வார்த்தையற்ற நடத்தையும் துன்புறுத்தலாகும். இரட்டை அர்த்த நகைச்சுவைகள் மற்றும் தவறான கருத்துகள் சட்டவிரோதமானவை.",
+      "actionsEn": [
+        "Clearly state to the perpetrator, preferably in writing/message, that the behavior is unwelcome.",
+        "Document every incident: note down the date, time, exact words spoken, location, and any witnesses present.",
+        "Secure support from coworkers who witnessed the comments; written statements from witnesses strengthen your case.",
+        "Submit a formal written complaint to the ICC with your detailed incident log and witness details."
+      ],
+      "actionsTa": [
+        "பிரச்சனை தரும் நபரிடம் அத்தகைய நடத்தை பிடிக்கவில்லை என்பதை நேரடியாகவோ அல்லது எழுத்துப்பூர்வமாகவோ தெளிவுபடுத்துங்கள்.",
+        "ஒவ்வொரு சம்பவத்தையும் குறிப்பெடுங்கள்: தேதி, நேரம், பேசப்பட்ட வார்த்தைகள் மற்றும் அங்கிருந்த சாட்சிகளை ஆவணப்படுத்துங்கள்.",
+        "சம்பவத்தைக் கேட்ட சக ஊழியர்களின் ஆதரவைப் பெற்று சாட்சி அறிக்கைகளைத் தயார் செய்யுங்கள்.",
+        "சம்பவப் பதிவுகள் மற்றும் சாட்சிகளின் விவரங்களுடன் ஐசிசியிடம் முறையான எழுத்துப்பூர்வ புகாரை அளிக்கவும்."
+      ],
+      "documentsEn": [
+        "Detailed diary log or record of comments with dates and times.",
+        "Screenshots of any inappropriate digital messages (WhatsApp/Slack).",
+        "Signed witness statements from supportive coworkers.",
+        "Copy of written communication indicating objection to remarks."
+      ],
+      "documentsTa": [
+        "தேதி மற்றும் நேரங்களுடன் கூடிய கருத்துகளின் விரிவான நாட்குறிப்புப் பதிவு.",
+        "தவறான டிஜிட்டல் செய்திகளின் ஸ்கிரீன்ஷாட்டுகள் (WhatsApp/Slack).",
+        "ஆதரவளிக்கும் சக ஊழியர்களிடமிருந்து கையொப்பமிடப்பட்ட சாட்சி அறிக்கைகள்.",
+        "கருத்துக்களுக்கு எதிர்ப்புத் தெரிவித்து அனுப்பப்பட்ட எழுத்துப்பூர்வ கடித நகல்."
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "posh_retaliation_post_complaint",
+      "categoryId": "posh-act",
+      "titleEn": "Retaliation After Complaint",
+      "titleTa": "புகார் அளித்ததற்காக பழிவாங்கும் நடவடிக்கை"
+    },
+    "stages": [
+      {
+        "localStageId": "start",
+        "type": "CONTEXT",
+        "titleEn": "Situation",
+        "titleTa": "நிலைமை",
+        "textEn": "Two weeks after filing a formal sexual harassment complaint against a senior director, HR issues you a sudden transfer order to another city within 7 days. They claim it is due to \"business exigencies\" despite your excellent performance rating and lack of prior warning.",
+        "textTa": "ஒரு மூத்த இயக்குநருக்கு எதிராக முறையான பாலியல் துன்புறுத்தல் புகாரைப் பதிவு செய்த இரண்டு வாரங்களுக்குப் பிறகு, 7 நாட்களுக்குள் உங்களை வேறொரு நகரத்திற்கு மாற்றி HR உத்தரவிடுகிறது. உங்களின் சிறந்த செயல்திறன் இருந்தபோதிலும், \"வணிகத் தேவைக்காக\" இந்த இடமாற்றம் என்று அவர்கள் கூறுகிறார்கள்.",
+        "outcomeType": null,
+        "choices": [
+          {
+            "localChoiceId": "c1",
+            "textEn": "Submit a formal written objection invoking Section 12 interim relief to stay the forced transfer",
+            "textTa": "பாஷ் சட்டத்தின் பிரிவு 12-ஐக் குறிப்பிட்டு முறையான எழுத்துப்பூர்வ எதிர்ப்பைச் சமர்ப்பித்து மாற்றுத்தடை கோருங்கள்",
+            "nextStageId": "outcome_success"
+          },
+          {
+            "localChoiceId": "c2",
+            "textEn": "Accept the transfer and move to the other city, uprooting your life and weakening your case",
+            "textTa": "இடமாற்றத்தை ஏற்றுக்கொண்டு புதிய நகரத்திற்குச் செல்லுங்கள்",
+            "nextStageId": "outcome_loss"
+          },
+          {
+            "localChoiceId": "c3",
+            "textEn": "Refuse the transfer order and stop coming to work in protest without writing formal objections",
+            "textTa": "இடமாற்ற உத்தரவை மறுத்து, முறையான எழுத்துப்பூர்வ எதிர்ப்பு இல்லாமல் வேலைக்கு வருவதை நிறுத்துங்கள்",
+            "nextStageId": "outcome_warning"
+          }
+        ]
+      },
+      {
+        "localStageId": "outcome_loss",
+        "type": "OUTCOME",
+        "titleEn": "Uprooted and Disadvantaged",
+        "titleTa": "வாழ்வாதாரம் பாதிக்கப்படல்",
+        "textEn": "By accepting the forced transfer, you were uprooted from your city and family. Attending the ICC inquiry hearings in your original city became extremely difficult and expensive, and the director faced no constraints.\n\nLearning Note: Forced transfer of the victim is a classic form of retaliation, which is prohibited under Section 12. Complainants should never accept forced transfers.",
+        "textTa": "கட்டாய இடமாற்றத்தை ஏற்றுக்கொண்டதால், நீங்கள் உங்கள் குடும்பத்தை விட்டு பிரிய நேரிட்டது. அசல் நகரில் நடக்கும் ஐசிசி விசாரணைக்குச் செல்வது கடினமாகவும் செலவுமிக்கதாகவும் மாறியது. பாதிக்கப்பட்டவரை மாற்றக் கோருவது சட்டவிரோத பழிவாங்கலாகும்.",
+        "outcomeType": "LOSS",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Summary",
+            "textTa": "சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "outcome_success",
+        "type": "OUTCOME",
+        "titleEn": "Transfer Stayed & Protected",
+        "titleTa": "இடமாற்றத் தடை & பாதுகாப்பு",
+        "textEn": "The ICC formally stayed your transfer order and recommended that the respondent (director) be transferred to another location or suspended until the inquiry is completed, which the employer had to implement under Section 12. You were protected against victimization.\n\nLearning Note: Section 12 guarantees that the complainant cannot be retaliated against. The burden is on the employer to ensure the complainant is not disadvantaged.",
+        "textTa": "ஐசிசி உங்கள் இடமாற்ற உத்தரவுக்குத் தடை விதித்தது, மேலும் இயக்குநர் விசாரணை முடியும் வரை வேறு இடத்திற்கு மாற்றப்பட வேண்டும் அல்லது சஸ்பெண்ட் செய்யப்பட வேண்டும் என்று உத்தரவிட்டது. பிரிவு 12-ன் கீழ் முதலாளி இதை நடைமுறைப்படுத்த வேண்டிய கட்டாயத்தில் இருந்தார்.",
+        "outcomeType": "SUCCESS",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Summary",
+            "textTa": "சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "outcome_warning",
+        "type": "OUTCOME",
+        "titleEn": "Absconding Accusation",
+        "titleTa": "தலைமறைவு என்ற குற்றச்சாட்டு",
+        "textEn": "You stopped working without formal written objections. The company used this opportunity to mark you as \"absent without leave\" and initiated disciplinary action, distracting from the sexual harassment inquiry.\n\nLearning Note: Never stop attending work without placing your legal objections in writing or obtaining an official stay from the ICC. Otherwise, you face dismissal for absconding.",
+        "textTa": "எழுத்துப்பூர்வ எதிர்ப்பு தெரிவிக்காமல் நீங்கள் வேலைக்கு வராமல் இருந்ததால், நீங்கள் அனுமதியின்றி விடுப்பு எடுத்துள்ளதாகக் கூறி நிறுவனம் ஒழுங்கு நடவடிக்கை எடுத்தது. இது அசல் புகாரை திசைதிருப்பியது.",
+        "outcomeType": "WARNING",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Summary",
+            "textTa": "சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "final_summary",
+        "type": "SUMMARY",
+        "titleEn": "Final Learning Recap",
+        "titleTa": "இறுதி கற்றல் சுருக்கம்",
+        "textEn": "Review your rights and protections against retaliation after filing a POSH complaint.",
+        "textTa": "பாஷ் புகார் அளித்த பிறகு பழிவாங்குதலுக்கு எதிரான உங்கள் உரிமைகளை மதிப்பாய்வு செய்யவும்.",
+        "outcomeType": null,
+        "choices": []
+      }
+    ],
+    "summary": {
+      "scenarioId": "posh_retaliation_post_complaint",
+      "situationEn": "Retaliation & Victimization Post-Complaint",
+      "situationTa": "புகாருக்குப் பிந்தைய பழிவாங்குதல் மற்றும் துன்புறுத்தல்",
+      "meaningEn": "Section 12 of the POSH Act provides for interim reliefs to protect the complainant from workplace victimization, including forced transfers, negative appraisal retaliation, or hostile supervision during the inquiry.",
+      "meaningTa": "பாஷ் சட்டத்தின் பிரிவு 12, கட்டாய இடமாற்றங்கள், தரம் குறைந்த மதிப்பீடுகள் அல்லது விரோதமான அணுகுமுறைகளில் இருந்து புகார்தாரரைப் பாதுகாக்க தற்காலிக நிவாரணங்களை வழங்குகிறது.",
+      "actionsEn": [
+        "Recognize that forced transfer of the complainant after filing a complaint is illegal retaliation.",
+        "Submit a written objection to the ICC and HR citing Section 12 protections.",
+        "Request the transfer or suspension of the respondent (accused director) to ensure a fair inquiry.",
+        "Apply for up to 3 months of fully paid leave (which is in addition to your regular leaves) if working there is uncomfortable."
+      ],
+      "actionsTa": [
+        "புகார் அளித்த பிறகு உங்களை கட்டாயமாக மாற்றுவது சட்டவிரோத பழிவாங்கும் நடவடிக்கை என்பதை உணருங்கள்.",
+        "பிரிவு 12-ன் பாதுகாப்புகளைக் குறிப்பிட்டு ஐசிசி மற்றும் HR-க்கு எழுத்துப்பூர்வ எதிர்ப்பைச் சமர்ப்பிக்கவும்.",
+        "விசாரணைக்கு இடையூறாக இருக்கும் பட்சத்தில், குற்றம் சாட்டப்பட்டவரை இடமாற்றம் செய்ய அல்லது சஸ்பெண்ட் செய்யக் கோருங்கள்.",
+        "சூழல் அசௌகரியமாக இருந்தால், உங்கள் வழக்கமான விடுப்புகளைத் தவிர 3 மாதங்கள் வரை முழு ஊதியத்துடன் கூடிய தற்காலிக விடுப்பிற்கு விண்ணப்பிக்கவும்."
+      ],
+      "documentsEn": [
+        "Immediate transfer order issued by HR.",
+        "Past performance appraisal ratings showing excellent history.",
+        "Written objection and application for interim relief under Section 12.",
+        "Copy of the original POSH complaint showing timeline proximity."
+      ],
+      "documentsTa": [
+        "HR-ஆல் திடீரென வழங்கப்பட்ட இடமாற்ற உத்தரவு நகல்.",
+        "உங்களின் சிறந்த செயல்திறனைக் காட்டும் கடந்த கால மதிப்பீட்டு ஆவணங்கள்.",
+        "பிரிவு 12-ன் கீழ் தற்காலிக நிவாரணம் கோரும் விண்ணப்பம்.",
+        "புகார் அளித்த காலத்தைக் காட்டும் அசல் பாஷ் புகாரின் நகல்."
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "posh_no_icc_office",
+      "categoryId": "posh-act",
+      "titleEn": "No ICC in Office",
+      "titleTa": "அலுவலகத்தில் ICC இல்லாமை"
+    },
+    "stages": [
+      {
+        "localStageId": "start",
+        "type": "CONTEXT",
+        "titleEn": "Situation",
+        "titleTa": "நிலைமை",
+        "textEn": "You work in a startup with 45 employees. A colleague behaves highly inappropriately. You ask HR where the Internal Complaints Committee (ICC) is. The HR manager says: \"We are a small startup. We don't have a formal ICC. If you have issues, just talk to the CEO directly.\"",
+        "textTa": "நீங்கள் 45 ஊழியர்கள் கொண்ட ஒரு ஸ்டார்ட்அப் நிறுவனத்தில் வேலை செய்கிறீர்கள். ஒரு சக ஊழியர் தவறாக நடந்துகொள்கிறார். நீங்கள் HR-யிடம் உள் புகார்கள் குழு (ICC) எங்கே இருக்கிறது என்று கேட்கிறீர்கள். அதற்கு HR: \"நாங்கள் ஒரு சிறிய நிறுவனம். எங்களிடம் ஐசிசி இல்லை. ஏதேனும் பிரச்சனை என்றால் நேரடியாக சிஇஓ-விடம் பேசுங்கள்\" என்கிறார்.",
+        "outcomeType": null,
+        "choices": [
+          {
+            "localChoiceId": "c1",
+            "textEn": "Inform HR that every company with 10+ employees must legally have an ICC under Section 4",
+            "textTa": "10+ ஊழியர்கள் கொண்ட ஒவ்வொரு நிறுவனமும் பிரிவு 4-ன் கீழ் ஐசிசி-ஐக் கொண்டிருக்க வேண்டும் என்று HR-க்குத் தெரியப்படுத்துங்கள்",
+            "nextStageId": "outcome_success"
+          },
+          {
+            "localChoiceId": "c2",
+            "textEn": "Accept the informal \"talk to CEO verbally\" route, which gets dismissed",
+            "textTa": "சிஇஓ-விடம் வாய்மொழியாகப் புகாரளித்து, முறைசாரா முறையில் பிரச்சனையை கையாள விடுங்கள்",
+            "nextStageId": "outcome_loss"
+          },
+          {
+            "localChoiceId": "c3",
+            "textEn": "File a direct complaint with the LCC immediately, forcing compliance but creating workplace friction",
+            "textTa": "உள்ளூர் புகார்கள் குழுவிடம் (LCC) உடனடியாகப் புகாரளித்து சட்ட ரீதியான அபராத நடவடிக்கை எடுங்கள்",
+            "nextStageId": "outcome_warning"
+          }
+        ]
+      },
+      {
+        "localStageId": "outcome_loss",
+        "type": "OUTCOME",
+        "titleEn": "Unsafe Workplace",
+        "titleTa": "பாதுகாப்பற்ற வேலைச் சூழல்",
+        "textEn": "The CEO dismissed the complaint, saying: \"The colleague is our lead developer, let's keep this informal.\" No action was taken, the colleague continued the behavior, and you were eventually forced to resign to protect yourself.\n\nLearning Note: Bypassing legal mandates and keeping quiet allows employers to escape penalties under Section 26 and perpetuates an unsafe environment.",
+        "textTa": "சிஇஓ புகாரை நிராகரித்தார். நீங்கள் அமைதியாக இருந்ததால் துன்புறுத்தல் தொடர்ந்தது. நிறுவனத்தில் முறையான புகார் அமைப்பு இல்லாததால், உங்கள் பாதுகாப்பிற்காக இறுதியில் வேலையை ராஜினாமா செய்ய வேண்டியதாயிற்று.",
+        "outcomeType": "LOSS",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Summary",
+            "textTa": "சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "outcome_success",
+        "type": "OUTCOME",
+        "titleEn": "ICC Constituted and Heard",
+        "titleTa": "ஐசிசி அமைக்கப்பட்டு விசாரணை",
+        "textEn": "Based on the details you provided, the company immediately constituted a valid ICC with a senior female Presiding Officer and an external NGO expert. The newly formed ICC took up your complaint professionally and initiated an inquiry, ensuring your safety.\n\nLearning Note: Section 4 mandates a very specific composition for the ICC. A committee without an external member or a female Presiding Officer is invalid under the law.",
+        "textTa": "நீங்கள் வழங்கிய விவரங்களின் அடிப்படையில், நிறுவனம் பெண் தலைவர் மற்றும் வெளிப்புற தொண்டு நிறுவன உறுப்பினருடன் முறையான ஐசிசி-ஐ அமைத்தது. புதிதாக அமைக்கப்பட்ட குழு உங்கள் புகாரை விசாரித்து நடவடிக்கை எடுத்தது.",
+        "outcomeType": "SUCCESS",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Summary",
+            "textTa": "சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "outcome_warning",
+        "type": "OUTCOME",
+        "titleEn": "LCC Intervention & Fines",
+        "titleTa": "எல்சிசி தலையீடு & அபராதம்",
+        "textEn": "You filed a complaint with the LCC. The District Officer issued a summons to the company and fined the employer ₹50,000 under Section 26. While compliance was forced, bypassing HR first created significant workplace friction.\n\nLearning Note: Under the POSH Act, if an employer fails to constitute an ICC, the LCC is the direct authority to hear the case and fine the employer. However, it is usually better to demand the company set up its own ICC first.",
+        "textTa": "மாவட்ட ஆட்சியரகத்தில் உள்ள எல்சிசியிடம் புகாரளித்தீர்கள். மாவட்ட அதிகாரி நிறுவனத்திற்கு நோட்டீஸ் அனுப்பி, பிரிவு 26-ன் கீழ் ₹50,000 அபராதம் விதித்ததுடன் உடனடியாக ஐசிசி-ஐ அமைத்து விசாரிக்க உத்தரவிட்டார்.",
+        "outcomeType": "WARNING",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Summary",
+            "textTa": "சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "final_summary",
+        "type": "SUMMARY",
+        "titleEn": "Final Learning Recap",
+        "titleTa": "இறுதி கற்றல் சுருக்கம்",
+        "textEn": "Review your rights regarding the mandatory constitution and composition of the ICC.",
+        "textTa": "ஐசிசி-ஐக் கட்டாயம் அமைத்தல் மற்றும் அதன் கட்டமைப்பு குறித்த உங்கள் உரிமைகளை மதிப்பாய்வு செய்யவும்.",
+        "outcomeType": null,
+        "choices": []
+      }
+    ],
+    "summary": {
+      "scenarioId": "posh_no_icc_office",
+      "situationEn": "Non-Constitution of ICC in Workplace",
+      "situationTa": "பணியிடத்தில் ஐசிசி அமைக்கப்படாமை",
+      "meaningEn": "Section 4 of the POSH Act mandates that every employer with 10 or more employees must constitute an Internal Complaints Committee. Failure to constitute it or forming an invalid committee attracts a ₹50,000 fine under Section 26, and repeat offenses can double the fine or lead to business license revocation.",
+      "meaningTa": "பாஷ் சட்டத்தின் பிரிவு 4, 10 அல்லது அதற்கு மேற்பட்ட ஊழியர்களைக் கொண்ட ஒவ்வொரு முதலாளியும் ஐசிசி-ஐ அமைப்பதைக் கட்டாயமாக்குகிறது. தவறினால் பிரிவு 26-ன் கீழ் ₹50,000 அபராதமும், தொடர் விதிமீறல்களுக்கு வணிக உரிமம் ரத்து செய்யப்படும் அபாயமும் உண்டு.",
+      "actionsEn": [
+        "Confirm if your workplace has 10 or more employees. If yes, an ICC is legally mandatory.",
+        "Check the composition of the ICC: It must have a Presiding Officer (senior female employee), at least 2 employee members, and 1 external member (from an NGO or legal background).",
+        "If the company has no ICC, write a formal notice to HR/Management demanding its constitution under Section 4.",
+        "If they refuse or ignore, file your harassment complaint directly with the Local Complaints Committee (LCC) at the District Collector's office."
+      ],
+      "actionsTa": [
+        "உங்கள் பணியிடத்தில் 10 அல்லது அதற்கு மேற்பட்ட ஊழியர்கள் உள்ளனரா என்பதை உறுதிப்படுத்தவும். ஆம் எனில், ஐசிசி அமைப்பது கட்டாயமாகும்.",
+        "குழுவின் கட்டமைப்பைச் சரிபார்க்கவும்: பெண் தலைவர், குறைந்தது 2 ஊழியர்கள் மற்றும் ஒரு வெளிப்புற உறுப்பினர் (NGO அல்லது சட்டப் பின்னணி கொண்டவர்) இருக்க வேண்டும்.",
+        "குழு இல்லை எனில், பிரிவு 4-ன் கீழ் அதை அமைக்கக் கோரி HR/மேலாண்மைக்கு முறையான கடிதம் எழுதுங்கள்.",
+        "அவர்கள் புறக்கணித்தால், மாவட்ட ஆட்சியர் அலுவலகத்தில் உள்ள உள்ளூர் புகார்கள் குழுவிடம் (LCC) நேரடியாகப் புகாரளியுங்கள்."
+      ],
+      "documentsEn": [
+        "Company organogram or employee count proof showing 10+ employees.",
+        "Copy of written communication to HR asking for the ICC details.",
+        "Harassment complaint prepared for the LCC / District Officer.",
+        "Evidence of CEO or HR dismissing the complaint or refusing to form the ICC."
+      ],
+      "documentsTa": [
+        "நிறுவனத்தில் 10-க்கும் மேற்பட்ட ஊழியர்கள் உள்ளதைக் காட்டும் வருகைப் பதிவேடு அல்லது ஆதாரம்.",
+        "ஐசிசி விவரங்களைக் கேட்டு HR-க்கு அனுப்பிய கடிதத்தின் நகல்.",
+        "எல்சிசி / மாவட்ட அதிகாரிக்கு வழங்குவதற்காகத் தயார் செய்யப்பட்ட புகார் கடிதம்.",
+        "புகாரை நிராகரித்த அல்லது ஐசிசி அமைக்க மறுத்த சிஇஓ/HR-ன் பதில்கள்."
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "posh_wfh_harassment",
+      "categoryId": "posh-act",
+      "titleEn": "Work From Home Harassment",
+      "titleTa": "வீட்டில் இருந்து வேலை செய்யும்போது துன்புறுத்தல்"
+    },
+    "stages": [
+      {
+        "localStageId": "start",
+        "type": "CONTEXT",
+        "titleEn": "Situation",
+        "titleTa": "நிலைமை",
+        "textEn": "During remote work, your manager regularly sends highly inappropriate personal messages on WhatsApp at 11:30 PM under the guise of \"urgent project work.\" He also makes suggestive personal remarks during one-on-one video calls and insists you keep your camera on even when not required.",
+        "textTa": "வீட்டிலிருந்து வேலை செய்யும் போது, உங்கள் மேலாளர் தொடர்ந்து இரவு 11:30 மணிக்கு \"அவசர வேலை\" என்ற பெயரில் வாட்ஸ்அப்பில் தவறான செய்திகளை அனுப்புகிறார். வீடியோ அழைப்புகளின் போது தனிப்பட்ட முறையில் சங்கடமான கருத்துகளைக் கூறுவதுடன், தேவையில்லாத போதும் கேமராவை ஆன் செய்ய வற்புறுத்துகிறார்.",
+        "outcomeType": null,
+        "choices": [
+          {
+            "localChoiceId": "c1",
+            "textEn": "Save late-night chats/video recordings, and file an ICC complaint citing virtual workplace protections",
+            "textTa": "அரட்டை மற்றும் வீடியோக்களைச் சேமித்து, மெய்நிகர் பணியிடப் பிரிவின் கீழ் ஐசிசியிடம் முறையான புகார் அளியுங்கள்",
+            "nextStageId": "outcome_success"
+          },
+          {
+            "localChoiceId": "c2",
+            "textEn": "Ignore late-night messages because they occur outside the physical office premises",
+            "textTa": "இது அலுவலக வளாகத்திற்கு வெளியே வீட்டிலிருந்து நடப்பதால் இதை அலட்சியப்படுத்துங்கள்",
+            "nextStageId": "outcome_loss"
+          },
+          {
+            "localChoiceId": "c3",
+            "textEn": "Block the manager immediately on WhatsApp without reporting the harassment",
+            "textTa": "எந்த புகாரும் அளிக்காமல் மேலாளரை உடனடியாக வாட்ஸ்அப்பில் பிளாக் செய்துவிடுங்கள்",
+            "nextStageId": "outcome_warning"
+          }
+        ]
+      },
+      {
+        "localStageId": "outcome_loss",
+        "type": "OUTCOME",
+        "titleEn": "Harassment Escalated",
+        "titleTa": "துன்புறுத்தல் அதிகரிப்பு",
+        "textEn": "You deleted records and kept quiet. The manager's demands grew more persistent and hostile. When you finally decided to report, you had no screenshots or recordings to back your claim, and HR dismissed your case.\n\nLearning Note: Always preserve digital footprints (chats, emails, call logs) as they serve as crucial evidence in virtual workplace harassment cases.",
+        "textTa": "ஆதாரங்களை நீக்கி அமைதியாக இருந்ததால் மேலாளரின் துன்புறுத்தல் மேலும் அதிகரித்தது. பின்னர் நீங்கள் புகாரளிக்க முயன்றபோது உங்களிடம் எந்த ஆதாரமும் இல்லாததால் எச்ஆர் வழக்கை தள்ளுபடி செய்தது.",
+        "outcomeType": "LOSS",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Summary",
+            "textTa": "சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "outcome_success",
+        "type": "OUTCOME",
+        "titleEn": "Virtual Workplace Upheld",
+        "titleTa": "மெய்நிகர் பணியிடம் உறுதிப்படுத்தப்படல்",
+        "textEn": "The ICC accepted your complaint, confirming that under Section 2(o) of the POSH Act and recent high court judgments, a \"workplace\" includes virtual meetings, Slack/WhatsApp chats, and even the home of an employee during work hours. The manager was suspended pending inquiry.\n\nLearning Note: The \"extended workplace\" doctrine covers any location where work is carried out, including online digital platforms and home environments during remote work.",
+        "textTa": "ஐசிசி உங்கள் புகாரை ஏற்றுக்கொண்டது. பிரிவு 2(o)-ன் கீழ் மெய்நிகர் கூட்டங்கள் மற்றும் வீட்டிலிருந்து வேலை செய்யும் இடங்களும் \"பணியிடம்\" என்ற எல்லைக்குள் வரும். மேலாளர் சஸ்பெண்ட் செய்யப்பட்டார்.\n\nகற்றல் குறிப்பு: நீட்டிக்கப்பட்ட பணியிடக் கோட்பாடு, வேலைக்காகப் பயன்படுத்தப்படும் ஆன்லைன் தளங்கள் உட்பட அனைத்து இடங்களையும் உள்ளடக்குகிறது.",
+        "outcomeType": "SUCCESS",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Summary",
+            "textTa": "சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "outcome_warning",
+        "type": "OUTCOME",
+        "titleEn": "Victimized on Appraisals",
+        "titleTa": "மதிப்பீட்டில் பழிவாங்கல்",
+        "textEn": "Blocking the manager stopped the messages, but he gave you a poor performance review for \"insubordination\" and \"lack of availability.\" Because you didn't report the harassment formally, you had no official protection.\n\nLearning Note: Do not suffer in silence. Blocking the perpetrator stops the immediate act but leaves you vulnerable to professional retaliation.",
+        "textTa": "மேலாளரைப் பிளாக் செய்தது செய்திகளை நிறுத்தியது, ஆனால் அவர் உங்களை \"வேலை நேரத்தில் கிடைக்கவில்லை\" என்று கூறி மதிப்பீட்டில் மோசமாகப் பழிவாங்கினார். நீங்கள் புகாரளிக்காததால் உங்களுக்குப் பாதுகாப்பு கிடைக்கவில்லை.",
+        "outcomeType": "WARNING",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Summary",
+            "textTa": "சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "final_summary",
+        "type": "SUMMARY",
+        "titleEn": "Final Learning Recap",
+        "titleTa": "இறுதி கற்றல் சுருக்கம்",
+        "textEn": "Review your rights regarding virtual harassment and WFH boundaries under the POSH Act.",
+        "textTa": "மெய்நிகர் துன்புறுத்தல் மற்றும் வீட்டிலிருந்து வேலை செய்வதற்கான வரம்புகள் குறித்த உங்கள் உரிமைகளை மதிப்பாய்வு செய்யவும்.",
+        "outcomeType": null,
+        "choices": []
+      }
+    ],
+    "summary": {
+      "scenarioId": "posh_wfh_harassment",
+      "situationEn": "Work From Home (WFH) & Virtual Harassment",
+      "situationTa": "வீட்டிலிருந்து வேலை செய்தல் மற்றும் மெய்நிகர் துன்புறுத்தல்",
+      "meaningEn": "The definition of \"workplace\" under Section 2(o) of the POSH Act has been judicially interpreted to include virtual spaces, online communication channels (WhatsApp, Slack, emails), and the home environment during remote work.",
+      "meaningTa": "பாஷ் சட்டத்தின் பிரிவு 2(o)-ன் கீழ் \"பணியிடம்\" என்பது மெய்நிகர் தளங்கள், ஆன்லைன் தகவல் தொடர்பு சேனல்கள் மற்றும் வீட்டிலிருந்து வேலை செய்யும் சூழலையும் உள்ளடக்கும் என நீதிமன்றத் தீர்ப்புகள் தெளிவுபடுத்துகின்றன.",
+      "actionsEn": [
+        "Do not ignore late-night personal messages; draw clear professional boundaries for work communication.",
+        "Keep screenshot records of all inappropriate messages, chat histories, emails, and video call logs.",
+        "Reject any HR claims that remote work falls outside company jurisdiction; WFH is legally protected.",
+        "Submit a formal complaint to the ICC backed by your digital evidence to initiate inquiry."
+      ],
+      "actionsTa": [
+        "இரவு நேரத் தனிப்பட்ட செய்திகளை அலட்சியப்படுத்தாதீர்கள்; வேலைக்கான தொடர்புகளுக்குத் தெளிவான தொழில்முறை வரம்புகளை வகுத்திடுங்கள்.",
+        "தவறான செய்திகள், மின்னஞ்சல்கள் மற்றும் வீடியோ அழைப்புப் பதிவுகளின் ஸ்கிரீன்ஷாட்டுகளைச் சேமித்து வையுங்கள்.",
+        "வீட்டிலிருந்து வேலை செய்வது நிறுவன எல்லைக்கு வெளியே என்ற மனிதவளத் துறையின் வாதங்களை மறுக்கவும்; WFH-க்கு சட்டப் பாதுகாப்பு உண்டு.",
+        "விசாரணையைத் தொடங்க உங்கள் டிஜிட்டல் ஆதாரங்களுடன் ஐசிசியிடம் முறையான புகாரைச் சமர்ப்பிக்கவும்."
+      ],
+      "documentsEn": [
+        "Screenshots of WhatsApp / Slack messages showing late-night inappropriate comments.",
+        "Video or audio recordings of online call remarks.",
+        "Email communications with HR demonstrating jurisdictional discussions.",
+        "Company Remote Working Policy guidelines."
+      ],
+      "documentsTa": [
+        "இரவு நேரத் தவறான உரையாடல்களைக் காட்டும் வாட்ஸ்அப் / ஸ்லாக் செய்திகளின் ஸ்கிரீன்ஷாட்டுகள்.",
+        "ஆன்லைன் வீடியோ அழைப்புகளில் தவறான பேச்சின் ஒலி அல்லது ஒளிப்பதிவு.",
+        "அதிகார எல்லை குறித்து எச்ஆர்-டன் பரிமாறிக்கொண்ட மின்னஞ்சல்கள்.",
+        "நிறுவனத்தின் தொலைதூர வேலைக் கொள்கை வழிகாட்டுதல்கள்."
+      ]
+    }
+  }
+]

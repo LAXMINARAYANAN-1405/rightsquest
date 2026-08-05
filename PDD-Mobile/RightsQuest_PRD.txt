@@ -1,0 +1,426 @@
+================================================================================
+                        PRODUCT REQUIREMENTS DOCUMENT
+                                 RightsQuest
+                      Bilingual Legal Awareness Mobile App
+================================================================================
+Version       : 1.0
+Platform      : Android
+Language      : Kotlin
+Prepared by   : Product Team
+Status        : Draft
+================================================================================
+
+
+--------------------------------------------------------------------------------
+1. PRODUCT OVERVIEW
+--------------------------------------------------------------------------------
+
+RightsQuest is a bilingual (English + regional language) Android application
+designed to improve legal literacy among everyday users. Through scenario-based
+interactive modules, offline-accessible resources, and personalized progress
+tracking, RightsQuest makes constitutional and legal rights education simple,
+engaging, and accessible.
+
+The app targets users with little to no legal background, empowering them to
+understand their rights through structured, gamified learning content delivered
+via a modern mobile-first experience.
+
+
+--------------------------------------------------------------------------------
+2. GOALS & OBJECTIVES
+--------------------------------------------------------------------------------
+
+Primary Goals
+  - Educate users about constitutional rights, fundamental duties, and legal
+    procedures in a simple and accessible way.
+  - Support bilingual content delivery (English + one or more regional languages).
+  - Provide offline access to core legal resources for users in low-connectivity
+    areas.
+  - Track and personalize learning progress for each registered user.
+
+Success Metrics
+  - 70%+ module completion rate among active users within 30 days of signup.
+  - Average session duration of 8+ minutes.
+  - 60%+ DAU/MAU ratio after first month of launch.
+  - User satisfaction score of 4.2+ on Play Store within 3 months.
+
+
+--------------------------------------------------------------------------------
+3. TARGET AUDIENCE
+--------------------------------------------------------------------------------
+
+Primary Users
+  - Students (ages 15–25) studying civics, law, or social sciences.
+  - First-generation smartphone users in semi-urban and rural India.
+  - Citizens seeking awareness of consumer rights, labor rights, or police
+    interaction rights.
+
+Secondary Users
+  - NGO workers and legal aid volunteers.
+  - School and college educators using the app as a supplementary tool.
+
+Language Needs
+  - English (default)
+  - Tamil (initial regional language support)
+  - Expandable to Hindi, Telugu, Kannada in future releases.
+
+
+--------------------------------------------------------------------------------
+4. TECHNICAL STACK
+--------------------------------------------------------------------------------
+
+Platform          : Android (API Level 26+, targeting API 34)
+Language          : Kotlin (primary)
+Build System      : Gradle (Kotlin DSL)
+UI Framework      : Jetpack Compose
+Design System     : Material Design 3 (material3)
+Architecture      : MVVM (Model-View-ViewModel)
+ViewModel         : lifecycle-viewmodel-compose
+Image Loading     : Coil (coil-compose)
+Navigation        : Jetpack Navigation Compose
+Local Database    : Room (for offline content and progress storage)
+Network           : Retrofit + OkHttp
+Auth              : Firebase Authentication (Email/Password + Google Sign-In)
+Backend Storage   : Firebase Firestore (user profiles, progress sync)
+Offline Sync      : WorkManager (background sync)
+DI Framework      : Hilt (Dagger Hilt)
+Testing           : JUnit 4, Espresso, Compose Testing
+
+
+--------------------------------------------------------------------------------
+5. CORE FEATURES
+--------------------------------------------------------------------------------
+
+5.1 User Authentication & Profiles
+  - Secure registration and login via email/password.
+  - Google Sign-In option.
+  - User profile creation: name, preferred language, learning goals.
+  - Password reset via email.
+  - Session persistence using secure token storage.
+
+5.2 Bilingual Content Delivery
+  - All UI strings and module content available in English and Tamil.
+  - Language toggle accessible from Settings and onboarding.
+  - Language preference stored per user profile.
+  - Content strings managed via Android string resources (strings.xml per locale).
+
+5.3 Scenario-Based Learning Modules
+  - Modules organized by topic: Fundamental Rights, Consumer Rights, Labor Laws,
+    Police & Arrest Rights, RTI (Right to Information), Women's Rights.
+  - Each module contains:
+      * Introduction card (concept overview)
+      * 3–5 scenario cards (real-world situations)
+      * Multiple-choice or true/false quiz questions
+      * Explanation screen (correct answer + legal reference)
+      * Summary card with key takeaways
+  - Modules marked as Beginner / Intermediate / Advanced.
+  - Locked modules unlocked progressively as user completes prior ones.
+
+5.4 Progress Tracking
+  - Dashboard shows: modules completed, current streak, total XP earned.
+  - Per-module progress: percentage completed, quiz score, last accessed date.
+  - Streak counter resets if user misses a day (with grace period notification).
+  - Weekly summary notification: "You've completed X modules this week."
+
+5.5 Offline Access
+  - Core module content downloaded on first launch (or when Wi-Fi available).
+  - Offline content includes: scenario text, quiz questions, legal summaries.
+  - Content cached via Room database.
+  - Sync status indicator shown in the UI (synced / pending sync).
+  - WorkManager handles background content refresh every 24 hours.
+
+5.6 Legal Resource Library
+  - Searchable reference library of legal terms and constitutional articles.
+  - Filterable by category (Criminal, Civil, Constitutional, Labor, Consumer).
+  - Bookmarking feature to save articles for later reading.
+  - All library content available offline post first-sync.
+
+5.7 Notifications
+  - Daily learning reminder (user-configurable time).
+  - Streak at-risk alert (if user hasn't opened the app by evening).
+  - New module available notification.
+  - All notifications opt-in and manageable from Settings.
+
+5.8 Settings & Accessibility
+  - Language toggle (English / Tamil).
+  - Dark mode / Light mode support.
+  - Font size preference (Normal / Large).
+  - Notification preferences.
+  - Account management: edit profile, change password, delete account.
+
+
+--------------------------------------------------------------------------------
+6. APP SCREENS & NAVIGATION
+--------------------------------------------------------------------------------
+
+Screen Map
+
+  Splash Screen
+    └── Onboarding Flow (first launch only)
+          └── Language Selection → Goals Selection → Auth Gate
+                ├── Login Screen
+                └── Register Screen
+                      └── Home Dashboard
+                            ├── Module List Screen
+                            │     └── Module Detail Screen
+                            │           └── Lesson/Quiz Screen
+                            │                 └── Results Screen
+                            ├── Progress Screen
+                            ├── Library Screen
+                            │     └── Article Detail Screen
+                            └── Settings Screen
+
+Bottom Navigation Tabs
+  - Home (Dashboard)
+  - Learn (Module List)
+  - Library (Legal Resources)
+  - Progress
+  - Profile / Settings
+
+
+--------------------------------------------------------------------------------
+7. MVVM ARCHITECTURE DETAIL
+--------------------------------------------------------------------------------
+
+Layer Structure
+
+  UI Layer (Composables)
+    - Stateless composable screens receive state from ViewModel.
+    - UI events dispatched back to ViewModel via event functions.
+    - No business logic in composables.
+
+  ViewModel Layer
+    - Holds UI state as StateFlow / MutableStateFlow.
+    - Calls Repository functions.
+    - Handles loading, success, and error states.
+    - Survives configuration changes via lifecycle-viewmodel-compose.
+
+  Repository Layer
+    - Single source of truth: decides whether to fetch from network or Room.
+    - Abstracts data source details from ViewModel.
+
+  Data Sources
+    - Remote: Retrofit API / Firebase Firestore.
+    - Local: Room DAO (modules, progress, bookmarks, user prefs).
+
+  Dependency Injection
+    - Hilt modules provide Repository, DAO, Retrofit, and Firebase instances.
+
+Package Structure
+
+  com.rightsquest.app
+    ├── ui/
+    │   ├── auth/          (LoginScreen, RegisterScreen, AuthViewModel)
+    │   ├── home/          (HomeScreen, HomeViewModel)
+    │   ├── module/        (ModuleListScreen, ModuleDetailScreen, QuizScreen)
+    │   ├── library/       (LibraryScreen, ArticleDetailScreen)
+    │   ├── progress/      (ProgressScreen, ProgressViewModel)
+    │   ├── settings/      (SettingsScreen, SettingsViewModel)
+    │   └── components/    (shared composables: cards, buttons, dialogs)
+    ├── data/
+    │   ├── model/         (User, Module, Lesson, Quiz, Article data classes)
+    │   ├── local/         (Room DB, DAOs)
+    │   ├── remote/        (Retrofit API service, Firebase service)
+    │   └── repository/    (ModuleRepository, UserRepository, LibraryRepository)
+    ├── domain/
+    │   └── usecase/       (GetModulesUseCase, SubmitQuizUseCase, etc.)
+    ├── di/                (Hilt modules)
+    ├── navigation/        (NavGraph, Screen sealed class)
+    └── util/              (extensions, constants, helper functions)
+
+
+--------------------------------------------------------------------------------
+8. DATA MODELS
+--------------------------------------------------------------------------------
+
+User
+  - userId: String
+  - name: String
+  - email: String
+  - preferredLanguage: String       ("en" | "ta")
+  - joinedDate: Long
+  - totalXP: Int
+  - currentStreak: Int
+  - lastActiveDate: Long
+
+Module
+  - moduleId: String
+  - titleEn: String
+  - titleTa: String
+  - category: String
+  - difficulty: String              ("beginner" | "intermediate" | "advanced")
+  - isLocked: Boolean
+  - lessons: List<Lesson>
+  - totalXP: Int
+
+Lesson
+  - lessonId: String
+  - moduleId: String
+  - type: String                    ("scenario" | "quiz" | "summary")
+  - contentEn: String
+  - contentTa: String
+  - options: List<String>?          (for quiz type)
+  - correctAnswer: Int?
+  - explanation: String?
+
+UserProgress
+  - userId: String
+  - moduleId: String
+  - completedLessons: List<String>
+  - quizScore: Int
+  - isCompleted: Boolean
+  - lastAccessed: Long
+  - xpEarned: Int
+
+LibraryArticle
+  - articleId: String
+  - titleEn: String
+  - titleTa: String
+  - category: String
+  - bodyEn: String
+  - bodyTa: String
+  - isBookmarked: Boolean           (stored locally per user)
+
+
+--------------------------------------------------------------------------------
+9. NON-FUNCTIONAL REQUIREMENTS
+--------------------------------------------------------------------------------
+
+Performance
+  - App cold start time under 2.5 seconds.
+  - Screen transitions complete within 300ms.
+  - Module content loads within 1 second from cache.
+
+Offline Support
+  - 100% of core learning content accessible without internet after first sync.
+  - Progress saved locally and synced when connection is restored.
+
+Security
+  - Passwords never stored locally; Firebase Auth handles credential management.
+  - User data transmitted over HTTPS only.
+  - Sensitive preferences stored in EncryptedSharedPreferences.
+  - No PII logged in crash reports.
+
+Accessibility
+  - All interactive elements have content descriptions for screen readers.
+  - Minimum tap target size of 48x48dp.
+  - Sufficient color contrast ratio (WCAG AA, minimum 4.5:1).
+  - Large font size option available in Settings.
+
+Scalability
+  - Content architecture supports adding new languages without code changes
+    (string resource files only).
+  - Module content managed server-side for OTA updates without app updates.
+
+Device Support
+  - Minimum: Android 8.0 (API 26)
+  - Target: Android 14 (API 34)
+  - Screen sizes: phones 5"–7", with tablet layout consideration in v2.
+
+
+--------------------------------------------------------------------------------
+10. CONTENT REQUIREMENTS
+--------------------------------------------------------------------------------
+
+Initial Module Set (v1.0 Launch)
+  Module 1  : Fundamental Rights (Articles 12–35)
+  Module 2  : Right to Information (RTI Act 2005)
+  Module 3  : Consumer Rights (Consumer Protection Act 2019)
+  Module 4  : Rights During Police Arrest
+  Module 5  : Labor Rights (Minimum Wages, POSH Act basics)
+  Module 6  : Women's Rights & Safety Laws
+
+Content Format per Module
+  - 1 intro card
+  - 4 scenario cards
+  - 5 quiz questions (MCQ or True/False)
+  - 1 summary card with 3–5 key takeaways
+  - Legal references cited at the bottom of each module
+
+Content Localization
+  - All content authored in English first.
+  - Tamil translations reviewed by a legal professional before publishing.
+  - Future: Hindi, Telugu, Kannada to be added in v1.1+.
+
+
+--------------------------------------------------------------------------------
+11. OUT OF SCOPE (v1.0)
+--------------------------------------------------------------------------------
+
+  - iOS version
+  - In-app legal consultation or chatbot
+  - Video content or audio narration
+  - Community forums or peer discussion
+  - Lawyer directory or referral system
+  - Push notification scheduling via custom backend (Firebase FCM used instead)
+  - Tablet-optimized adaptive layouts (deferred to v2)
+
+
+--------------------------------------------------------------------------------
+12. MILESTONES & TIMELINE
+--------------------------------------------------------------------------------
+
+  Phase 1 — Foundation (Weeks 1–3)
+    - Project setup: Gradle, Hilt, Room, Retrofit, Firebase
+    - Authentication flow (Login, Register, Onboarding)
+    - Navigation scaffold and bottom nav
+
+  Phase 2 — Core Learning (Weeks 4–7)
+    - Module list and detail screens
+    - Lesson and quiz engine
+    - Progress tracking and XP system
+    - Room DB integration for offline storage
+
+  Phase 3 — Library & Bilingual (Weeks 8–10)
+    - Legal resource library with search and bookmark
+    - Tamil language integration (all strings + module content)
+    - Language toggle in Settings
+
+  Phase 4 — Polish & QA (Weeks 11–12)
+    - UI polish: animations, transitions, Material 3 theming
+    - Notifications (reminders, streak alerts)
+    - Performance testing and accessibility audit
+    - Internal QA and bug fixes
+
+  Phase 5 — Launch (Week 13)
+    - Play Store listing and submission
+    - Beta release to 100 test users
+    - Monitoring via Firebase Crashlytics + Analytics
+
+
+--------------------------------------------------------------------------------
+13. RISKS & MITIGATIONS
+--------------------------------------------------------------------------------
+
+  Risk: Legal content inaccuracy
+  Mitigation: All content reviewed by a qualified legal professional before
+              publishing. Disclaimer shown on every module.
+
+  Risk: Low adoption in low-literacy demographics
+  Mitigation: Scenario-based visual storytelling, simple vocabulary, and
+              audio support planned for v1.1.
+
+  Risk: Offline sync conflicts
+  Mitigation: Local-first architecture with WorkManager sync; conflict
+              resolution favors server state for content, local state for
+              user progress.
+
+  Risk: Firebase dependency and data privacy
+  Mitigation: Minimal PII collected. Privacy policy published before launch.
+              GDPR/PDPA-aligned data handling documented.
+
+
+--------------------------------------------------------------------------------
+14. OPEN QUESTIONS
+--------------------------------------------------------------------------------
+
+  1. Should Tamil be the only regional language at v1.0, or include Hindi?
+  2. Is a guest (unauthenticated) mode required, or is login mandatory?
+  3. Who owns content management — a CMS or direct Firestore updates?
+  4. Is there a target state exam alignment (e.g., TNPSC, UPSC) for modules?
+  5. What is the monetization model — free, freemium, or fully subsidized?
+
+
+================================================================================
+END OF DOCUMENT — RightsQuest PRD v1.0
+================================================================================

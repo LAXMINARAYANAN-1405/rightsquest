@@ -1,0 +1,643 @@
+[
+  {
+    "scenario": {
+      "id": "rent_1",
+      "categoryId": "rent-law",
+      "titleEn": "Excessive Security Deposit Demand",
+      "titleTa": "அதிகப்படியான முன்பணம்"
+    },
+    "stages": [
+      {
+        "localStageId": "start",
+        "type": "CONTEXT",
+        "titleEn": "Situation",
+        "titleTa": "நிலைமை",
+        "textEn": "You found a good 2BHK house near your workplace in Chennai. Monthly rent is ₹10,000. The landlord asks: \"Advance deposit is ₹40,000.\" It feels unusually high.",
+        "textTa": "சென்னையில் வேலை இடத்திற்கு அருகில் ஒரு வீடு கிடைத்துள்ளது. மாத வாடகை ₹10,000. ஆனால் வீட்டு உரிமையாளர் ₹40,000 முன்பணம் கேட்கிறார்.",
+        "outcomeType": null,
+        "choices": [
+          {
+            "localChoiceId": "c1",
+            "textEn": "Agree and pay immediately",
+            "textTa": "உடனே பணம் செலுத்துங்கள்",
+            "nextStageId": "outcome_loss"
+          },
+          {
+            "localChoiceId": "c2",
+            "textEn": "Ask whether the amount is legally reasonable",
+            "textTa": "இந்த தொகை சரியானதா என்று கேளுங்கள்",
+            "nextStageId": "outcome_success"
+          },
+          {
+            "localChoiceId": "c3",
+            "textEn": "Leave the house and search elsewhere",
+            "textTa": "வேறு வீடு தேடுங்கள்",
+            "nextStageId": "outcome_warning"
+          }
+        ]
+      },
+      {
+        "localStageId": "outcome_loss",
+        "type": "OUTCOME",
+        "titleEn": "Financial Pressure",
+        "titleTa": "நிதி அழுத்தம்",
+        "textEn": "You borrowed money and paid the deposit without checking rental rules. Later you realized similar houses required much lower advance amounts.\n\nLearning Note: Always verify rental terms before paying large deposits.",
+        "textTa": "வாடகை விதிகளை சரிபார்க்காமல் பணம் கடன் வாங்கி செலுத்தினீர்கள். பின்னர் மற்ற வீடுகளில் குறைந்த முன்பணம் போதுமானது என்பதை உணர்ந்தீர்கள்.",
+        "outcomeType": "LOSS",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Summary",
+            "textTa": "சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "outcome_success",
+        "type": "OUTCOME",
+        "titleEn": "Smart Negotiation",
+        "titleTa": "புத்திசாலித்தனமான பேச்சுவார்த்தை",
+        "textEn": "You calmly discussed the issue and checked local rental practices. The landlord agreed to reduce the advance amount.\n\nLearning Note: Knowing basic rental rights helps avoid unfair financial pressure.",
+        "textTa": "நீங்கள் நிதானமாக பேசி வாடகை விதிகளை சரிபார்த்தீர்கள். உரிமையாளர் முன்பணத்தை குறைக்க சம்மதித்தார்.",
+        "outcomeType": "SUCCESS",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Summary",
+            "textTa": "சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "outcome_warning",
+        "type": "OUTCOME",
+        "titleEn": "Safe but Difficult Decision",
+        "titleTa": "பாதுகாப்பான முடிவு",
+        "textEn": "You avoided financial risk but lost a good rental opportunity.\n\nLearning Note: It is okay to walk away from agreements that feel unfair.",
+        "textTa": "பண ஆபத்தை தவிர்த்தீர்கள், ஆனால் ஒரு நல்ல வீட்டை இழந்தீர்கள்.",
+        "outcomeType": "WARNING",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Summary",
+            "textTa": "சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "final_summary",
+        "type": "SUMMARY",
+        "titleEn": "Summary",
+        "titleTa": "சுருக்கம்",
+        "textEn": "Review what you learned.",
+        "textTa": "நீங்கள் கற்றுக்கொண்டதை மதிப்பாய்வு செய்யவும்.",
+        "outcomeType": null,
+        "choices": []
+      }
+    ],
+    "summary": {
+      "scenarioId": "rent_1",
+      "situationEn": "Excessive Security Deposit Demand",
+      "situationTa": "அதிகப்படியான முன்பணம்",
+      "meaningEn": null,
+      "meaningTa": null,
+      "actionsEn": [
+        "Verify advance deposits before paying",
+        "Ask for written rental details",
+        "Compare rental practices nearby",
+        "Keep proof of payment"
+      ],
+      "actionsTa": [
+        "பணம் செலுத்தும் முன் முன்பணத்தை சரிபார்க்கவும்",
+        "எழுத்து மூலமான வாடகை விவரங்களை கேளுங்கள்",
+        "அருகில் உள்ள வாடகை நடைமுறைகளை ஒப்பிடுங்கள்",
+        "கட்டண ரசீதை பாதுகாக்கவும்"
+      ],
+      "documentsEn": [
+        "Rental Agreement",
+        "Payment Receipts"
+      ],
+      "documentsTa": [
+        "வாடகை ஒப்பந்தம்",
+        "கட்டண ரசீதுகள்"
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "rent_2",
+      "categoryId": "rent-law",
+      "titleEn": "Deposit Not Returned",
+      "titleTa": "முன்பணம் திருப்பி வழங்கப்படவில்லை"
+    },
+    "stages": [
+      {
+        "localStageId": "start",
+        "type": "CONTEXT",
+        "titleEn": "Situation",
+        "titleTa": "நிலைமை",
+        "textEn": "You stayed in a rented house for two years. After moving out, the landlord refuses to return your ₹50,000 deposit and says: \"Painting and repairs cost too much.\" No proper explanation is given.",
+        "textTa": "வீட்டை காலி செய்த பிறகு உரிமையாளர் முன்பணத்தை திருப்பி வழங்க மறுக்கிறார்.",
+        "outcomeType": null,
+        "choices": [
+          {
+            "localChoiceId": "c1",
+            "textEn": "Accept the loss quietly",
+            "textTa": "அமைதியாக விடுங்கள்",
+            "nextStageId": "outcome_loss"
+          },
+          {
+            "localChoiceId": "c2",
+            "textEn": "Ask for repair bills and written explanation",
+            "textTa": "எழுத்து மூலம் காரணம் கேளுங்கள்",
+            "nextStageId": "outcome_success"
+          },
+          {
+            "localChoiceId": "c3",
+            "textEn": "Fight aggressively with the landlord",
+            "textTa": "கோபமாக சண்டையிடுங்கள்",
+            "nextStageId": "outcome_warning"
+          }
+        ]
+      },
+      {
+        "localStageId": "outcome_loss",
+        "type": "OUTCOME",
+        "titleEn": "Money Lost",
+        "titleTa": "பணம் இழந்தது",
+        "textEn": "You lost a large amount because you did not ask for proper clarification.\n\nLearning Note: Deposits should be discussed clearly before leaving the property.",
+        "textTa": "சரியான விளக்கம் கேட்காததால் பெரிய தொகையை இழந்தீர்கள்.",
+        "outcomeType": "LOSS",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Summary",
+            "textTa": "சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "outcome_success",
+        "type": "OUTCOME",
+        "titleEn": "Responsible Action",
+        "titleTa": "சரியான நடவடிக்கை",
+        "textEn": "You requested proper records and discussed the deductions calmly. Part of the deposit was returned after discussion.\n\nLearning Note: Written communication helps in rental disputes.",
+        "textTa": "சரியான ஆவணங்களை கேட்டு அமைதியாக பேசினீர்கள். பேச்சுவார்த்தைக்கு பின் முன்பணம் ஓரளவு கிடைத்தது.",
+        "outcomeType": "SUCCESS",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Summary",
+            "textTa": "சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "outcome_warning",
+        "type": "OUTCOME",
+        "titleEn": "Situation Escalated",
+        "titleTa": "நிலைமை மோசமானது",
+        "textEn": "The discussion became stressful and difficult to resolve.\n\nLearning Note: Calm communication usually works better than anger.",
+        "textTa": "பேச்சுவார்த்தை மனஅழுத்தமாக மாறி தீர்வுகாண கடினமாகியது.",
+        "outcomeType": "WARNING",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Summary",
+            "textTa": "சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "final_summary",
+        "type": "SUMMARY",
+        "titleEn": "Summary",
+        "titleTa": "சுருக்கம்",
+        "textEn": "Review what you learned.",
+        "textTa": "நீங்கள் கற்றுக்கொண்டதை மதிப்பாய்வு செய்யவும்.",
+        "outcomeType": null,
+        "choices": []
+      }
+    ],
+    "summary": {
+      "scenarioId": "rent_2",
+      "situationEn": "Deposit Not Returned",
+      "situationTa": "முன்பணம் திருப்பி வழங்கப்படவில்லை",
+      "meaningEn": null,
+      "meaningTa": null,
+      "actionsEn": [
+        "Keep rental payment records",
+        "Discuss deposit conditions early",
+        "Ask for written explanations",
+        "Take house photos before vacating"
+      ],
+      "actionsTa": [
+        "வாடகை கட்டண ரசீதுகளை பாதுகாக்கவும்",
+        "முன்பண நிபந்தனைகளை முன்னரே விவாதிக்கவும்",
+        "எழுத்து மூலமான விளக்கங்களை கேளுங்கள்",
+        "காலி செய்யும் முன் வீட்டை புகைப்படம் எடுக்கவும்"
+      ],
+      "documentsEn": [
+        "Rental Receipts",
+        "House Photos",
+        "Agreement Copy"
+      ],
+      "documentsTa": [
+        "வாடகை ரசீதுகள்",
+        "வீட்டுப் புகைப்படங்கள்",
+        "ஒப்பந்த நகல்"
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "rent_3",
+      "categoryId": "rent-law",
+      "titleEn": "Unregistered Agreement",
+      "titleTa": "பதிவு செய்யாத ஒப்பந்தம்"
+    },
+    "stages": [
+      {
+        "localStageId": "start",
+        "type": "CONTEXT",
+        "titleEn": "Situation",
+        "titleTa": "நிலைமை",
+        "textEn": "The landlord says: \"No need for rental agreement. Just trust me.\" You are asked to move in immediately without paperwork.",
+        "textTa": "ஒப்பந்தம் இல்லாமல் வீட்டில் குடியேற சொல்லப்படுகிறது.",
+        "outcomeType": null,
+        "choices": [
+          {
+            "localChoiceId": "c1",
+            "textEn": "Move in without agreement",
+            "textTa": "ஒப்பந்தம் இல்லாமல் குடியேறுங்கள்",
+            "nextStageId": "outcome_loss"
+          },
+          {
+            "localChoiceId": "c2",
+            "textEn": "Request written rental agreement",
+            "textTa": "எழுத்து ஒப்பந்தம் கேளுங்கள்",
+            "nextStageId": "outcome_success"
+          },
+          {
+            "localChoiceId": "c3",
+            "textEn": "Pay only small advance first",
+            "textTa": "சிறிய தொகை மட்டும் கொடுங்கள்",
+            "nextStageId": "outcome_warning"
+          }
+        ]
+      },
+      {
+        "localStageId": "outcome_loss",
+        "type": "OUTCOME",
+        "titleEn": "No Proof",
+        "titleTa": "ஆதாரம் இல்லை",
+        "textEn": "Later disputes became difficult because there was no written agreement.\n\nLearning Note: Verbal agreements can create confusion.",
+        "textTa": "எழுத்து ஒப்பந்தம் இல்லாததால் பின்னர் பிரச்சனைகளை தீர்ப்பது கடினமாகியது.",
+        "outcomeType": "LOSS",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Summary",
+            "textTa": "சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "outcome_success",
+        "type": "OUTCOME",
+        "titleEn": "Protected Decision",
+        "titleTa": "பாதுகாப்பான முடிவு",
+        "textEn": "A written agreement clarified rent, deposit, and responsibilities.\n\nLearning Note: Rental agreements help protect both tenants and landlords.",
+        "textTa": "எழுத்து ஒப்பந்தம் வாடகை, முன்பணம் மற்றும் பொறுப்புகளை தெளிவாக்கியது.",
+        "outcomeType": "SUCCESS",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Summary",
+            "textTa": "சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "outcome_warning",
+        "type": "OUTCOME",
+        "titleEn": "Temporary Safety",
+        "titleTa": "தற்காலிக பாதுகாப்பு",
+        "textEn": "You reduced risk slightly but important terms were still unclear.\n\nLearning Note: Clear written agreements are always safer.",
+        "textTa": "ஆபத்தை சிறிது குறைத்தீர்கள், ஆனால் முக்கிய நிபந்தனைகள் இன்னும் தெளிவாக இல்லை.",
+        "outcomeType": "WARNING",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Summary",
+            "textTa": "சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "final_summary",
+        "type": "SUMMARY",
+        "titleEn": "Summary",
+        "titleTa": "சுருக்கம்",
+        "textEn": "Review what you learned.",
+        "textTa": "நீங்கள் கற்றுக்கொண்டதை மதிப்பாய்வு செய்யவும்.",
+        "outcomeType": null,
+        "choices": []
+      }
+    ],
+    "summary": {
+      "scenarioId": "rent_3",
+      "situationEn": "Unregistered Rental Agreement",
+      "situationTa": "பதிவு செய்யாத ஒப்பந்தம்",
+      "meaningEn": null,
+      "meaningTa": null,
+      "actionsEn": [
+        "Written agreements reduce disputes",
+        "Verify rent and deposit terms",
+        "Save copies of signed documents",
+        "Discuss responsibilities clearly"
+      ],
+      "actionsTa": [
+        "எழுத்து ஒப்பந்தங்கள் பிரச்சனைகளை குறைக்கும்",
+        "வாடகை மற்றும் முன்பண விவரங்களை சரிபார்க்கவும்",
+        "கையெழுத்திட்ட ஆவணங்களின் நகல்களை பாதுகாக்கவும்",
+        "பொறுப்புகளை தெளிவாக விவாதிக்கவும்"
+      ],
+      "documentsEn": [
+        "Rental Agreement",
+        "ID Proof",
+        "Payment Proof"
+      ],
+      "documentsTa": [
+        "வாடகை ஒப்பந்தம்",
+        "அடையாள அட்டை",
+        "கட்டண ஆதாரம்"
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "rent_4",
+      "categoryId": "rent-law",
+      "titleEn": "Sudden Rent Increase",
+      "titleTa": "திடீர் வாடகை உயர்வு"
+    },
+    "stages": [
+      {
+        "localStageId": "start",
+        "type": "CONTEXT",
+        "titleEn": "Situation",
+        "titleTa": "நிலைமை",
+        "textEn": "Your landlord suddenly increases monthly rent by ₹5,000 without prior discussion.",
+        "textTa": "முன் அறிவிப்பு இல்லாமல் வாடகை உயர்த்தப்படுகிறது.",
+        "outcomeType": null,
+        "choices": [
+          {
+            "localChoiceId": "c1",
+            "textEn": "Pay immediately without asking",
+            "textTa": "உடனே செலுத்துங்கள்",
+            "nextStageId": "outcome_loss"
+          },
+          {
+            "localChoiceId": "c2",
+            "textEn": "Ask for advance notice and explanation",
+            "textTa": "காரணம் மற்றும் முன் அறிவிப்பு கேளுங்கள்",
+            "nextStageId": "outcome_success"
+          },
+          {
+            "localChoiceId": "c3",
+            "textEn": "Stop paying rent completely",
+            "textTa": "வாடகை செலுத்தாமல் விடுங்கள்",
+            "nextStageId": "outcome_warning"
+          }
+        ]
+      },
+      {
+        "localStageId": "outcome_loss",
+        "type": "OUTCOME",
+        "titleEn": "Financial Stress",
+        "titleTa": "நிதி சிரமம்",
+        "textEn": "You struggled financially because the increase was unexpected.\n\nLearning Note: Avoid agreeing to unnotified rent hikes without discussion.",
+        "textTa": "எதிர்பாராத உயர்வால் நீங்கள் நிதி ரீதியாக சிரமப்பட்டீர்கள்.",
+        "outcomeType": "LOSS",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Summary",
+            "textTa": "சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "outcome_success",
+        "type": "OUTCOME",
+        "titleEn": "Balanced Discussion",
+        "titleTa": "சமநிலை பேச்சு",
+        "textEn": "You discussed the increase respectfully and negotiated additional time.\n\nLearning Note: Notice periods are legally expected for rent increases.",
+        "textTa": "வாடகை உயர்வு பற்றி மரியாதையுடன் விவாதித்து கூடுதல் நேரம் கோரினீர்கள்.",
+        "outcomeType": "SUCCESS",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Summary",
+            "textTa": "சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "outcome_warning",
+        "type": "OUTCOME",
+        "titleEn": "New Conflict",
+        "titleTa": "புதிய பிரச்சனை",
+        "textEn": "Stopping rent payments created additional tension.\n\nLearning Note: Withholding rent completely often causes more legal problems.",
+        "textTa": "வாடகை செலுத்துவதை நிறுத்தியதால் கூடுதல் பதற்றம் ஏற்பட்டது.",
+        "outcomeType": "WARNING",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Summary",
+            "textTa": "சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "final_summary",
+        "type": "SUMMARY",
+        "titleEn": "Summary",
+        "titleTa": "சுருக்கம்",
+        "textEn": "Review what you learned.",
+        "textTa": "நீங்கள் கற்றுக்கொண்டதை மதிப்பாய்வு செய்யவும்.",
+        "outcomeType": null,
+        "choices": []
+      }
+    ],
+    "summary": {
+      "scenarioId": "rent_4",
+      "situationEn": "Sudden Rent Increase",
+      "situationTa": "திடீர் வாடகை உயர்வு",
+      "meaningEn": null,
+      "meaningTa": null,
+      "actionsEn": [
+        "Discuss rent changes clearly",
+        "Request advance notice",
+        "Maintain respectful communication",
+        "Keep payment records"
+      ],
+      "actionsTa": [
+        "வாடகை மாற்றங்களை தெளிவாக விவாதிக்கவும்",
+        "முன் அறிவிப்பை கோருங்கள்",
+        "மரியாதையான உரையாடலை பராமரிக்கவும்",
+        "கட்டண ரசீதுகளை பாதுகாக்கவும்"
+      ],
+      "documentsEn": [
+        "Rent Receipts",
+        "Agreement Copy"
+      ],
+      "documentsTa": [
+        "வாடகை ரசீதுகள்",
+        "ஒப்பந்த நகல்"
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "rent_5",
+      "categoryId": "rent-law",
+      "titleEn": "Eviction Without Notice",
+      "titleTa": "முன்னறிவிப்பில்லா வெளியேற்றம்"
+    },
+    "stages": [
+      {
+        "localStageId": "start",
+        "type": "CONTEXT",
+        "titleEn": "Situation",
+        "titleTa": "நிலைமை",
+        "textEn": "The landlord suddenly asks you to leave within 2 days. No written notice is provided.",
+        "textTa": "எழுத்து அறிவிப்பு இல்லாமல் வீட்டை காலி செய்ய சொல்லப்படுகிறது.",
+        "outcomeType": null,
+        "choices": [
+          {
+            "localChoiceId": "c1",
+            "textEn": "Leave immediately out of fear",
+            "textTa": "பயந்து உடனே வெளியேறுங்கள்",
+            "nextStageId": "outcome_loss"
+          },
+          {
+            "localChoiceId": "c2",
+            "textEn": "Request proper notice and discuss timeline",
+            "textTa": "சரியான அறிவிப்பு கேளுங்கள்",
+            "nextStageId": "outcome_success"
+          },
+          {
+            "localChoiceId": "c3",
+            "textEn": "Argue aggressively",
+            "textTa": "கோபமாக வாதிடுங்கள்",
+            "nextStageId": "outcome_warning"
+          }
+        ]
+      },
+      {
+        "localStageId": "outcome_loss",
+        "type": "OUTCOME",
+        "titleEn": "Stressful Exit",
+        "titleTa": "மனஅழுத்தமான நிலை",
+        "textEn": "You struggled to find housing quickly and faced unnecessary stress.\n\nLearning Note: Eviction requires proper legal notice periods.",
+        "textTa": "உடனடியாக வீடு தேட போராடி தேவையற்ற மன அழுத்தத்தை சந்தித்தீர்கள்.",
+        "outcomeType": "LOSS",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Summary",
+            "textTa": "சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "outcome_success",
+        "type": "OUTCOME",
+        "titleEn": "Organized Resolution",
+        "titleTa": "சரியான தீர்வு",
+        "textEn": "You discussed the situation calmly and received more time to move.\n\nLearning Note: Discussing timelines can help secure the needed transition time.",
+        "textTa": "நீங்கள் அமைதியாக விவாதித்து காலி செய்ய கூடுதல் நேரத்தை பெற்றீர்கள்.",
+        "outcomeType": "SUCCESS",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Summary",
+            "textTa": "சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "outcome_warning",
+        "type": "OUTCOME",
+        "titleEn": "Conflict Increased",
+        "titleTa": "மோதல் அதிகரித்தது",
+        "textEn": "The argument worsened communication and trust.\n\nLearning Note: Arguing can escalate a simple timeline negotiation into a major dispute.",
+        "textTa": "விவாதம் தகவல் பரிமாற்றத்தையும் நம்பிக்கையையும் மோசமாக்கியது.",
+        "outcomeType": "WARNING",
+        "choices": [
+          {
+            "localChoiceId": "c_summary",
+            "textEn": "View Summary",
+            "textTa": "சுருக்கத்தைப் பார்க்கவும்",
+            "nextStageId": "final_summary"
+          }
+        ]
+      },
+      {
+        "localStageId": "final_summary",
+        "type": "SUMMARY",
+        "titleEn": "Summary",
+        "titleTa": "சுருக்கம்",
+        "textEn": "Review what you learned.",
+        "textTa": "நீங்கள் கற்றுக்கொண்டதை மதிப்பாய்வு செய்யவும்.",
+        "outcomeType": null,
+        "choices": []
+      }
+    ],
+    "summary": {
+      "scenarioId": "rent_5",
+      "situationEn": "Eviction Without Notice",
+      "situationTa": "முன்னறிவிப்பில்லா வெளியேற்றம்",
+      "meaningEn": null,
+      "meaningTa": null,
+      "actionsEn": [
+        "Request proper notice",
+        "Keep rental documents safe",
+        "Stay calm during disputes",
+        "Plan moves carefully"
+      ],
+      "actionsTa": [
+        "சரியான முன்னறிவிப்பை கோருங்கள்",
+        "வாடகை ஆவணங்களை பாதுகாக்கவும்",
+        "பிரச்சனைகளின் போது அமைதியாக இருக்கவும்",
+        "காலி செய்வதை திட்டமிடவும்"
+      ],
+      "documentsEn": [
+        "Rental Agreement",
+        "Notice Messages",
+        "Payment Proof"
+      ],
+      "documentsTa": [
+        "வாடகை ஒப்பந்தம்",
+        "அறிவிப்பு கடிதங்கள்",
+        "கட்டண ஆதாரம்"
+      ]
+    }
+  }
+]

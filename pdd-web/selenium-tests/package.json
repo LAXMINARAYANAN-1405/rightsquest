@@ -1,0 +1,13 @@
+{
+  "name": "rightsquest-selenium-tests",
+  "version": "1.0.0",
+  "description": "Selenium Webdriver E2E test suite for RightsQuest web application",
+  "main": "tests/login-tests.js",
+  "scripts": {
+    "test:login": "node tests/login-tests.js"
+  },
+  "dependencies": {
+    "selenium-webdriver": "^4.18.0",
+    "chromedriver": "^122.0.0"
+  }
+}

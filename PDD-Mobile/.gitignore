@@ -1,0 +1,30 @@
+*.iml
+
+# Gradle
+.gradle/
+build/
+**/build/
+
+# Local configuration
+local.properties
+
+# Android Studio / IntelliJ
+.idea/
+.kotlin/
+
+# Native build
+.externalNativeBuild/
+.cxx/
+
+# Captures
+captures/
+
+# OS / Temporary
+.DS_Store
+Thumbs.db
+
+# Node.js & Python dependencies / caches
+node_modules/
+__pycache__/
+*.pyc
+*.log

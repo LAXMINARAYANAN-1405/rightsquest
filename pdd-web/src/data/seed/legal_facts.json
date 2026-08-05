@@ -1,0 +1,834 @@
+[
+  {
+    "id": "rent-1",
+    "categoryId": "rent-law",
+    "textEn": "Under Rent Control Acts, a tenant cannot be arbitrarily evicted by the landlord during the tenancy agreement unless there is a breach of contract, non-payment of rent, or illegal subletting.",
+    "textTa": "வாடகை ஒப்பந்த காலத்தின் போது, ஒப்பந்த மீறல், வாடகை செலுத்தாமை அல்லது சட்டவிரோத உள்வாடகை தவிர மற்ற காரணங்களுக்காக வீட்டு உரிமையாளர் குத்தகைதாரரை தன்னிச்சையாக வெளியேற்ற முடியாது.",
+    "sourceEn": "Rent Control Act",
+    "sourceTa": "வாடகை கட்டுப்பாட்டு சட்டம்"
+  },
+  {
+    "id": "rent-2",
+    "categoryId": "rent-law",
+    "textEn": "Landlords are legally obligated to provide a signed written receipt for the rent received from the tenant.",
+    "textTa": "வீட்டு உரிமையாளர்கள் குத்தகைதாரரிடம் இருந்து பெற்ற வாடகைக்கு கையொப்பமிட்ட எழுத்துப்பூர்வ ரசீதை வழங்க சட்டப்பூர்வமாக கடமைப்பட்டுள்ளனர்.",
+    "sourceEn": "Model Tenancy Act, Section 5",
+    "sourceTa": "மாதிரி வாடகைச் சட்டம், பிரிவு 5"
+  },
+  {
+    "id": "rent-3",
+    "categoryId": "rent-law",
+    "textEn": "The landlord must refund the security deposit within a reasonable time (typically 1 month) after deducting valid dues for actual damages, not normal wear and tear.",
+    "textTa": "சாதாரண தேய்மானங்கள் தவிர்த்து, உண்மையான சேதங்களுக்கான தொகையைக் கழித்த பிறகு, வீட்டு உரிமையாளர் நியாயமான காலத்திற்குள் (பொதுவாக 1 மாதத்திற்குள்) முன்பணத்தை திருப்பித் தர வேண்டும்.",
+    "sourceEn": "Rent Control Regulations",
+    "sourceTa": "வாடகை கட்டுப்பாட்டு ஒழுங்குமுறைகள்"
+  },
+  {
+    "id": "rent-4",
+    "categoryId": "rent-law",
+    "textEn": "A landlord must serve a formal eviction notice specifying a reasonable notice period (usually 15 to 30 days) before initiating eviction proceedings in court.",
+    "textTa": "வெளியேற்ற நடவடிக்கைகளை நீதிமன்றத்தில் தொடங்குவதற்கு முன், வீட்டு உரிமையாளர் முறையான வெளியேற்ற அறிவிப்பை (பொதுவாக 15 முதல் 30 நாட்கள்) வழங்க வேண்டும்.",
+    "sourceEn": "Transfer of Property Act, Section 106",
+    "sourceTa": "சொத்துரிமை மாற்றுச் சட்டம், பிரிவு 106"
+  },
+  {
+    "id": "rent-5",
+    "categoryId": "rent-law",
+    "textEn": "Landlords cannot cut off essential services like electricity, water supply, or sanitation even if rent is unpaid, without a specific order from the rent authority.",
+    "textTa": "வாடகை செலுத்தப்படாவிட்டாலும், வாடகை ஆணையத்தின் உத்தரவு இல்லாமல் மின்சாரம், குடிநீர் அல்லது சுகாதாரம் போன்ற அத்தியாவசிய சேவைகளை வீட்டு உரிமையாளர்கள் துண்டிக்க முடியாது.",
+    "sourceEn": "Model Tenancy Act, Section 20",
+    "sourceTa": "மாதிரி வாடகைச் சட்டம், பிரிவு 20"
+  },
+  {
+    "id": "rent-6",
+    "categoryId": "rent-law",
+    "textEn": "Except in emergencies, landlords must provide prior notice (usually 24 hours) before entering the rented property for inspection or repairs.",
+    "textTa": "அவசரக்காலங்கள் தவிர, ஆய்வு அல்லது பழுதுபார்ப்பதற்காக வாடகை வீட்டிற்குள் நுழைவதற்கு முன் வீட்டு உரிமையாளர்கள் முன்கூட்டியே அறிவிப்பை (பொதுவாக 24 மணிநேரம்) வழங்க வேண்டும்.",
+    "sourceEn": "Model Tenancy Act, Section 15",
+    "sourceTa": "மாதிரி வாடகைச் சட்டம், பிரிவு 15"
+  },
+  {
+    "id": "rent-7",
+    "categoryId": "rent-law",
+    "textEn": "Under the Tamil Nadu Regulation of Rights and Responsibilities of Landlords and Tenants Act, the security deposit is capped at a maximum of three months' rent.",
+    "textTa": "தமிழ்நாடு நில உரிமையாளர்கள் மற்றும் குத்தகைதாரர்களின் உரிமைகள் மற்றும் பொறுப்புகள் ஒழுங்குமுறைச் சட்டம், 2017-ன் கீழ், முன்பணம் அதிகபட்சமாக மூன்று மாத வாடகையாக வரையறுக்கப்பட்டுள்ளது.",
+    "sourceEn": "TNRRRLT Act, 2017",
+    "sourceTa": "தமிழ்நாடு நில உரிமையாளர்கள் மற்றும் குத்தகைதாரர்களின் உரிமைகள் மற்றும் பொறுப்புகள் ஒழுங்குமுறைச் சட்டம், 2017"
+  },
+  {
+    "id": "rent-8",
+    "categoryId": "rent-law",
+    "textEn": "A tenant cannot sublet the whole or any part of the premises to another person without the explicit written consent of the landlord.",
+    "textTa": "வீட்டு உரிமையாளரின் எழுத்துப்பூர்வ அனுமதி இல்லாமல் குத்தகைதாரர் வீட்டின் முழுப்பகுதியையோ அல்லது ஒரு பகுதியையோ வேறு ஒருவருக்கு உள்வாடகைக்கு விட முடியாது.",
+    "sourceEn": "Transfer of Property Act, Section 108",
+    "sourceTa": "சொத்துரிமை மாற்றுச் சட்டம், பிரிவு 108"
+  },
+  {
+    "id": "rent-9",
+    "categoryId": "rent-law",
+    "textEn": "The right of tenancy is inheritable under Rent Control Acts, meaning after a tenant's death, their legal heirs can continue to reside under the same terms.",
+    "textTa": "வாடகை உரிமை என்பது வாரிசுகளுக்குரியது, அதாவது ஒரு குத்தகைதாரரின் மரணத்திற்குப் பிறகு, அவர்களின் சட்டப்பூர்வ வாரிசுகள் அதே குத்தகை விதிமுறைகளின் கீழ் தொடர்ந்து வசிக்கலாம்.",
+    "sourceEn": "TNRRRLT Act, 2017 Section 6",
+    "sourceTa": "TNRRRLT சட்டம், 2017 பிரிவு 6"
+  },
+  {
+    "id": "rent-10",
+    "categoryId": "rent-law",
+    "textEn": "Landlords cannot arbitrarily increase the rent mid-agreement unless specified in the lease terms or mutually agreed upon in a new written agreement.",
+    "textTa": "குத்தகை விதிமுறைகளில் குறிப்பிடப்படாவிட்டால் அல்லது புதிய எழுத்துப்பூர்வ ஒப்பந்தத்தில் பரஸ்பரம் ஒப்புக் கொள்ளப்படாவிட்டால், வீட்டு உரிமையாளர்கள் ஒப்பந்தத்தின் நடுவில் வாடகையை தன்னிச்சையாக அதிகரிக்க முடியாது.",
+    "sourceEn": "Model Tenancy Act, Section 9",
+    "sourceTa": "மாதிரி வாடகைச் சட்டம், பிரிவு 9"
+  },
+  {
+    "id": "rent-11",
+    "categoryId": "rent-law",
+    "textEn": "Landlords are legally responsible for structural repairs (like roof leaks or wall cracks), while tenants handle minor day-to-day maintenance.",
+    "textTa": "கூரை கசிவு அல்லது சுவர் விரிசல் போன்ற பெரிய கட்டமைப்பு பழுதுகளுக்கு பொதுவாக வீட்டு உரிமையாளர்களே பொறுப்பு, அதே நேரத்தில் குத்தகைதாரர்கள் சிறிய தினசரி பராமரிப்பைக் கையாளுவார்கள்.",
+    "sourceEn": "Model Tenancy Act, Schedule II",
+    "sourceTa": "மாதிரி வாடகைச் சட்டம், அட்டவணை II"
+  },
+  {
+    "id": "rent-12",
+    "categoryId": "rent-law",
+    "textEn": "If the landlord fails to make necessary structural repairs, the tenant can carry them out and deduct the cost from the rent after giving prior notice, subject to legal limits.",
+    "textTa": "வீட்டு உரிமையாளர் தேவையான பழுதுகளைச் செய்யத் தவறினால், குத்தகைதாரர் அவற்றைச் செய்து, முன்கூட்டியே அறிவித்து, சட்டப்பூர்வ வரம்புகளுக்கு உட்பட்டு வாடகையிலிருந்து செலவைக் கழிக்கலாம்.",
+    "sourceEn": "TNRRRLT Act, 2017 Section 13",
+    "sourceTa": "TNRRRLT சட்டம், 2017 பிரிவு 13"
+  },
+  {
+    "id": "rent-13",
+    "categoryId": "rent-law",
+    "textEn": "In Tamil Nadu, all tenancy agreements must be in writing and registered with the Rent Authority within 90 days of execution.",
+    "textTa": "தமிழ்நாட்டில், அனைத்து வாடகை ஒப்பந்தங்களும் எழுத்துப்பூர்வமாக இருக்க வேண்டும் மற்றும் ஒப்பந்தம் செய்யப்பட்ட 90 நாட்களுக்குள் வாடகை ஆணையத்திடம் பதிவு செய்யப்பட வேண்டும்.",
+    "sourceEn": "TNRRRLT Act, 2017 Section 4",
+    "sourceTa": "TNRRRLT சட்டம், 2017 பிரிவு 4"
+  },
+  {
+    "id": "rent-14",
+    "categoryId": "rent-law",
+    "textEn": "Neither party can terminate a lease during a lock-in period without paying the penalty agreed upon in the rent agreement, unless there is a material breach of terms.",
+    "textTa": "ஒப்பந்த விதிமுறைகளில் பெரிய மீறல் இல்லாத வரை, வாடகை ஒப்பந்தத்தில் ஒப்புக்கொள்ளப்பட்ட அபராதத்தை செலுத்தாமல் லாக்-இன் காலத்தில் இரு தரப்பினரும் குத்தகையை நிறுத்த முடியாது.",
+    "sourceEn": "Indian Contract Act, 1872",
+    "sourceTa": "இந்திய ஒப்பந்தச் சட்டம், 1872"
+  },
+  {
+    "id": "rent-15",
+    "categoryId": "rent-law",
+    "textEn": "A landlord cannot lock out a tenant or throw out their belongings without obtaining a formal decree of eviction from a competent rent court or authority.",
+    "textTa": "தகுதிவாய்ந்த நீதிமன்றம் அல்லது அதிகார அமைப்பிடம் இருந்து முறையான வெளியேற்ற உத்தரவைப் பெறாமல், வீட்டு உரிமையாளர் ஒரு குத்தகைதாரரை வெளியே பூட்டவோ அல்லது அவர்களின் உடைமைகளை வெளியே வீசவோ முடியாது.",
+    "sourceEn": "Specific Relief Act, 1963 Section 6",
+    "sourceTa": "குறிப்பிட்ட நிவாரணச் சட்டம், 1963 பிரிவு 6"
+  },
+  {
+    "id": "rent-16",
+    "categoryId": "rent-law",
+    "textEn": "Landlords are legally required to give a written acknowledgement or receipt for any security deposit paid by the tenant at the time of receiving it.",
+    "textTa": "குத்தகைதாரர் செலுத்தும் முன்பணத்திற்கு வீட்டு உரிமையாளர்கள் அதைப் பெற்றுக் கொள்ளும் போதே எழுத்துப்பூர்வ ரசீது வழங்க வேண்டும் என்று சட்டம் கூறுகிறது.",
+    "sourceEn": "Model Tenancy Act, Section 5(2)",
+    "sourceTa": "மாதிரி வாடகைச் சட்டம், பிரிவு 5(2)"
+  },
+  {
+    "id": "rent-17",
+    "categoryId": "rent-law",
+    "textEn": "If a property becomes uninhabitable due to lack of major repairs, the tenant has the right to vacate after giving 15 days' notice if the landlord refuses to repair it.",
+    "textTa": "பெரிய பழுதுகள் இல்லாததால் ஒரு வீடு வாசம் செய்ய முடியாததாக மாறினால், வீட்டு உரிமையாளர் பழுதுபார்க்க மறுக்கும் பட்சத்தில் குத்தகைதாரர் 15 நாட்கள் அறிவிப்பு கொடுத்துவிட்டு வீட்டை காலி செய்ய உரிமை உண்டு.",
+    "sourceEn": "TNRRRLT Act, 2017 Section 13(2)",
+    "sourceTa": "TNRRRLT சட்டம், 2017 பிரிவு 13(2)"
+  },
+  {
+    "id": "rent-18",
+    "categoryId": "rent-law",
+    "textEn": "Rent Authorities and Rent Tribunals are established to resolve landlord-tenant disputes quickly, bypassing the lengthy and expensive processes of civil courts.",
+    "textTa": "சிவில் நீதிமன்றங்களின் நீண்ட செயல்முறைகளைத் தவிர்த்து, வீட்டு உரிமையாளர்-குத்தகைதாரர் தகராறுகளை விரைவாகத் தீர்க்க வாடகை அதிகாரிகள் மற்றும் வாடகை தீர்ப்பாயங்கள் அமைக்கப்பட்டுள்ளன.",
+    "sourceEn": "TNRRRLT Act, 2017 Section 32",
+    "sourceTa": "TNRRRLT சட்டம், 2017 பிரிவு 32"
+  },
+  {
+    "id": "rent-19",
+    "categoryId": "rent-law",
+    "textEn": "Tenants have the right to peaceful possession and \"quiet enjoyment\" of the property without unnecessary or harassing interference from the landlord.",
+    "textTa": "வீட்டு உரிமையாளரின் தேவையற்ற அல்லது துன்புறுத்தும் குறுக்கீடு இல்லாமல் வாடகை சொத்தை நிம்மதியாக அனுபவிக்க குத்தகைதாரர்களுக்கு உரிமை உண்டு.",
+    "sourceEn": "Transfer of Property Act, Section 108(c)",
+    "sourceTa": "சொத்துரிமை மாற்றுச் சட்டம், பிரிவு 108(c)"
+  },
+  {
+    "id": "rent-20",
+    "categoryId": "rent-law",
+    "textEn": "If a landlord refuses to accept rent, a tenant can deposit the rent with the Rent Authority to prevent being sued for non-payment or default.",
+    "textTa": "வீட்டு உரிமையாளர் வாடகையை ஏற்க மறுத்தால், குத்தகைதாரர் வாடகை செலுத்தாதவர் என்று வழக்குத் தொடரப்படுவதைத் தடுக்க வாடகை ஆணையத்தில் வாடகையை டெபாசிட் செய்யலாம்.",
+    "sourceEn": "TNRRRLT Act, 2017 Section 10",
+    "sourceTa": "TNRRRLT சட்டம், 2017 பிரிவு 10"
+  },
+  {
+    "id": "rent-21",
+    "categoryId": "rent-law",
+    "textEn": "Commercial or non-residential tenants enjoy similar core protections under Rent Control Acts regarding fair rent and eviction protection as residential tenants.",
+    "textTa": "வணிக அல்லது குடியிருப்பு அல்லாத குத்தகைதாரர்களும் குடியிருப்பு குத்தகைதாரர்களைப் போலவே நியாயமான வாடகை மற்றும் வெளியேற்றம் தொடர்பான பாதுகாப்பு உரிமைகளைப் பெறுகிறார்கள்.",
+    "sourceEn": "Rent Control Act, Section 2",
+    "sourceTa": "வாடகை கட்டுப்பாட்டு சட்டம், பிரிவு 2"
+  },
+  {
+    "id": "rent-22",
+    "categoryId": "rent-law",
+    "textEn": "A landlord has a legal right to inspect the premises during reasonable hours of the day (usually between sunrise and sunset) after giving prior notice.",
+    "textTa": "முன்கூட்டியே அறிவித்த பிறகு, பகலின் நியாயமான நேரங்களில் (பொதுவாக சூரிய உதயம் மற்றும் சூரிய அஸ்தமனத்திற்கு இடையில்) சொத்தை ஆய்வு செய்ய வீட்டு உரிமையாளருக்கு சட்டப்பூர்வ உரிமை உள்ளது.",
+    "sourceEn": "Model Tenancy Act, Section 15(2)",
+    "sourceTa": "மாதிரி வாடகைச் சட்டம், பிரிவு 15(2)"
+  },
+  {
+    "id": "rent-23",
+    "categoryId": "rent-law",
+    "textEn": "Landlords must provide an itemized list of expenses or invoices to justify any deductions made from the tenant's security deposit.",
+    "textTa": "குத்தகைதாரரின் முன்பணத்திலிருந்து கழிக்கப்பட்ட தொகையை நியாயப்படுத்த வீட்டு உரிமையாளர்கள் செலவுகளின் விரிவான பட்டியல் அல்லது விலைப்பட்டியலை வழங்க வேண்டும்.",
+    "sourceEn": "TNRRRLT Act, 2017 Section 21",
+    "sourceTa": "TNRRRLT சட்டம், 2017 பிரிவு 21"
+  },
+  {
+    "id": "rent-24",
+    "categoryId": "rent-law",
+    "textEn": "If a lease expires and no new agreement is signed, but the landlord continues to accept rent, it is treated as a month-to-month tenancy under the law.",
+    "textTa": "குத்தகை காலம் முடிந்து புதிய ஒப்பந்தம் செய்யப்படாமல், ஆனால் வீட்டு உரிமையாளர் தொடர்ந்து வாடகையை ஏற்றுக்கொண்டால், அது சட்டத்தின் கீழ் மாதத்திற்கு மாதம் தொடரும் வாடகையாகக் கருதப்படலாம்.",
+    "sourceEn": "Transfer of Property Act, Section 116",
+    "sourceTa": "சொத்துரிமை மாற்றுச் சட்டம், பிரிவு 116"
+  },
+  {
+    "id": "rent-25",
+    "categoryId": "rent-law",
+    "textEn": "Tenants can approach the Rent Authority to fix \"fair rent\" if they believe the landlord is charging an excessive, extortionate, or illegal amount.",
+    "textTa": "வீட்டு உரிமையாளர் அதிகப்படியான வாடகையை வசூலிப்பதாக குத்தகைதாரர்கள் கருதினால், \"நியாயமான வாடகையை\" நிர்ணயிக்க அவர்கள் வாடகை ஆணையத்தை அணுகலாம்.",
+    "sourceEn": "Rent Control Act, Section 4",
+    "sourceTa": "வாடகை கட்டுப்பாட்டு சட்டம், பிரிவு 4"
+  },
+  {
+    "id": "rent-26",
+    "categoryId": "rent-law",
+    "textEn": "Landlords must give at least three months' written notice before increasing the rent in residential tenancies, subject to local state-specific rent laws.",
+    "textTa": "உள்ளூர் மாநில சட்டங்களுக்கு உட்பட்டு, குடியிருப்பு வாடகையில் வாடகையை அதிகரிப்பதற்கு முன் வீட்டு உரிமையாளர்கள் குறைந்தது மூன்று மாதங்களுக்கு முன் எழுத்துப்பூர்வ அறிவிப்பை வழங்க வேண்டும்.",
+    "sourceEn": "Model Tenancy Act, Section 9(2)",
+    "sourceTa": "மாதிரி வாடகைச் சட்டம், பிரிவு 9(2)"
+  },
+  {
+    "id": "wage-1",
+    "categoryId": "wage-law",
+    "textEn": "Every employee in scheduled employment is legally entitled to receive the minimum wage set by the appropriate government (state or central), regardless of company size.",
+    "textTa": "திட்டமிடப்பட்ட வேலைவாய்ப்பில் உள்ள ஒவ்வொரு பணியாளரும் நிறுவனத்தின் அளவைப் பொறுத்து இல்லாமல் தகுந்த அரசாங்கத்தால் நிர்ணயிக்கப்பட்ட குறைந்தபட்ச ஊதியத்தைப் பெற சட்டப்பூர்வமாக உரிமை பெற்றுள்ளனர்.",
+    "sourceEn": "Minimum Wages Act, 1948 Section 12",
+    "sourceTa": "குறைந்தபட்ச ஊதியச் சட்டம், 1948 பிரிவு 12"
+  },
+  {
+    "id": "wage-2",
+    "categoryId": "wage-law",
+    "textEn": "Under the Payment of Wages Act, wages must be paid within 7 days of the end of the wage period for organizations with fewer than 1000 employees.",
+    "textTa": "ஊதிய வழங்கல் சட்டத்தின் கீழ், 1000 க்கும் குறைவான பணியாளர்களைக் கொண்ட நிறுவனங்களுக்கு ஊதியக் காலம் முடிந்த 7 நாட்களுக்குள் ஊதியம் வழங்கப்பட வேண்டும்.",
+    "sourceEn": "Payment of Wages Act, 1936 Section 5",
+    "sourceTa": "ஊதிய வழங்கல் சட்டம், 1936 பிரிவு 5"
+  },
+  {
+    "id": "wage-3",
+    "categoryId": "wage-law",
+    "textEn": "If an employee works more than 9 hours a day or 48 hours a week, they are legally entitled to overtime wages at double the ordinary rate of wages.",
+    "textTa": "ஒரு பணியாளர் ஒரு நாளைக்கு 9 மணி நேரத்திற்கு மேல் அல்லது வாரத்திற்கு 48 மணி நேரத்திற்கு மேல் வேலை செய்தால், சாதாரண ஊதிய விகிதத்தை விட இருமடங்கு கூடுதல் நேர ஊதியத்திற்கு அவர்கள் தகுதியுடையவர்கள்.",
+    "sourceEn": "Factories Act, 1948 Section 59",
+    "sourceTa": "தொழிற்சாலைகள் சட்டம், 1948 பிரிவு 59"
+  },
+  {
+    "id": "wage-4",
+    "categoryId": "wage-law",
+    "textEn": "Employers cannot deduct wages arbitrarily; deductions are strictly restricted by law to authorized items like income tax, provident fund, or actual absences.",
+    "textTa": "முதலாளிகள் தன்னிச்சையாக ஊதியத்தைக் கழிக்க முடியாது; வருமான வரி, பிஎஃப் (PF) அல்லது இல்லாத நாட்கள் போன்ற அங்கீகரிக்கப்பட்டவைகளுக்கு மட்டுமே ஊதியக் கழிவுகள் அனுமதிக்கப்படும்.",
+    "sourceEn": "Payment of Wages Act, 1936 Section 7",
+    "sourceTa": "ஊதிய வழங்கல் சட்டம், 1936 பிரிவு 7"
+  },
+  {
+    "id": "wage-5",
+    "categoryId": "wage-law",
+    "textEn": "The Equal Remuneration Act mandates that male and female workers must receive equal pay for performing the same or similar work, prohibiting gender discrimination.",
+    "textTa": "சம ஊதியச் சட்டம், ஒரே மாதிரியான அல்லது ஒத்த வேலைக்கு ஆண் மற்றும் பெண் தொழிலாளர்களுக்கு சமமான ஊதியம் வழங்கப்பட வேண்டும் என்று கூறி பாலின பாகுபாட்டைத் தடைசெய்கிறது.",
+    "sourceEn": "Equal Remuneration Act, 1976 Section 4",
+    "sourceTa": "சம ஊதியச் சட்டம், 1976 பிரிவு 4"
+  },
+  {
+    "id": "wage-6",
+    "categoryId": "wage-law",
+    "textEn": "Adult workers cannot be forced to work more than 9 hours a day or 48 hours a week under the Factories Act and Shops and Establishments Act.",
+    "textTa": "தொழிற்சாலைகள் சட்டம் மற்றும் கடைகள் மற்றும் நிறுவனங்கள் சட்டத்தின் கீழ் முதிர்ந்த தொழிலாளர்களை ஒரு நாளைக்கு 9 மணி நேரம் அல்லது வாரத்திற்கு 48 மணி நேரத்திற்கு மேல் வேலை செய்ய கட்டாயப்படுத்த முடியாது.",
+    "sourceEn": "Factories Act, 1948 Section 51 & 54",
+    "sourceTa": "தொழிற்சாலைகள் சட்டம், 1948 பிரிவு 51 மற்றும் 54"
+  },
+  {
+    "id": "wage-7",
+    "categoryId": "wage-law",
+    "textEn": "Employers are legally required to issue a pay slip showing basic pay, allowances, and all deductions whenever wages are paid.",
+    "textTa": "ஊதியம் வழங்கப்படும் போதெல்லாம் அடிப்படை ஊதியம், படிகள் மற்றும் அனைத்து பிடித்தங்களையும் காட்டும் ஊதியச் சீட்டை வழங்க வேண்டியது முதலாளிகளின் சட்டப்பூர்வ கடமையாகும்.",
+    "sourceEn": "Code on Wages, 2019",
+    "sourceTa": "ஊதியச் சட்டம், 2019"
+  },
+  {
+    "id": "wage-8",
+    "categoryId": "wage-law",
+    "textEn": "Female employees are entitled to 26 weeks of fully paid maternity leave under the Maternity Benefit Act, provided they worked for 80 days in the past 12 months.",
+    "textTa": "கடந்த 12 மாதங்களில் 80 நாட்கள் பணிபுரிந்திருந்தால், பெண் ஊழியர்கள் 26 வாரங்கள் முழு ஊதியத்துடன் கூடிய மகப்பேறு விடுப்புக்கு தகுதியுடையவர்கள்.",
+    "sourceEn": "Maternity Benefit Act, 1961 Section 5",
+    "sourceTa": "மகப்பேறு நலச் சட்டம், 1961 பிரிவு 5"
+  },
+  {
+    "id": "wage-9",
+    "categoryId": "wage-law",
+    "textEn": "Employees who complete 5 years of continuous service with an organization are legally entitled to Gratuity upon resignation, retirement, or termination.",
+    "textTa": "ஒரு நிறுவனத்தில் 5 ஆண்டுகள் தொடர்ச்சியான சேவையை முடிக்கும் ஊழியர்கள், ராஜினாமா, ஓய்வு அல்லது பணிநீக்கத்தின் போது பணிக்கொடை (Gratuity) பெற தகுதியுடையவர்கள்.",
+    "sourceEn": "Payment of Gratuity Act, 1972 Section 4",
+    "sourceTa": "பணிக்கொடை வழங்கல் சட்டம், 1972 பிரிவு 4"
+  },
+  {
+    "id": "wage-10",
+    "categoryId": "wage-law",
+    "textEn": "For establishments with 20 or more employees, contributing to the Employees' Provident Fund (EPF) is mandatory for eligible employees, shared by both employer and employee.",
+    "textTa": "20 அல்லது அதற்கு மேற்பட்ட ஊழியர்களைக் கொண்ட நிறுவனங்களுக்கு, தகுதியுள்ள ஊழியர்களின் வருங்கால வைப்பு நிதிக்கு (EPF) பங்களிப்பது கட்டாயமாகும்.",
+    "sourceEn": "Employees' Provident Funds Act, 1952",
+    "sourceTa": "வருங்கால வைப்பு நிதி சட்டம், 1952"
+  },
+  {
+    "id": "wage-11",
+    "categoryId": "wage-law",
+    "textEn": "While probation terms vary, courts have ruled that a probation period cannot be extended indefinitely and generally should not exceed a cumulative period of two years.",
+    "textTa": "தகுதிகாண் காலம் மாறுபடும் என்றாலும், அதை காலவரையின்றி நீட்டிக்க முடியாது என்றும் பொதுவாக இரண்டு ஆண்டுகளுக்கு மிகாமல் இருக்க வேண்டும் என்றும் நீதிமன்றங்கள் தீர்ப்பளித்துள்ளன.",
+    "sourceEn": "Industrial Disputes Precedents",
+    "sourceTa": "தொழில்துறை தகராறுகள் முன்னுதாரணங்கள்"
+  },
+  {
+    "id": "wage-12",
+    "categoryId": "wage-law",
+    "textEn": "Under the Industrial Disputes Act, laid-off workers in large factories are entitled to 50% of their basic wages and dearness allowance during the lay-off period.",
+    "textTa": "தொழில்துறை தகராறுகள் சட்டத்தின் கீழ், பெரிய தொழிற்சாலைகளில் தற்காலிகமாக வேலைநீக்கம் செய்யப்பட்ட தொழிலாளர்கள் தங்களின் அடிப்படை ஊதியம் மற்றும் அகவிலைப்படியில் 50% பெற தகுதியுடையவர்கள்.",
+    "sourceEn": "Industrial Disputes Act, 1947 Section 25C",
+    "sourceTa": "தொழில்துறை தகராறுகள் சட்டம், 1947 பிரிவு 25C"
+  },
+  {
+    "id": "wage-13",
+    "categoryId": "wage-law",
+    "textEn": "Employees have the right to encash their accumulated earned leaves at the time of resignation or retirement, as per company policy and local state regulations.",
+    "textTa": "நிறுவனக் கொள்கை மற்றும் உள்ளூர் மாநில விதிகளின்படி, ராஜினாமா அல்லது ஓய்வு பெறும் நேரத்தில் ஈட்டிய விடுப்புகளைப் பணமாக்க ஊழியர்களுக்கு உரிமை உண்டு.",
+    "sourceEn": "Shops and Establishments Act",
+    "sourceTa": "கடைகள் மற்றும் நிறுவனங்கள் சட்டம்"
+  },
+  {
+    "id": "wage-14",
+    "categoryId": "wage-law",
+    "textEn": "The total amount of fine that can be imposed on an employee in any one wage-period for misconduct cannot exceed 3% of their payable wages.",
+    "textTa": "எந்தவொரு ஒரு ஊதியக் காலத்திலும் ஒரு ஊழியர் மீது விதிக்கப்படும் மொத்த அபராதத் தொகை அவர்களுக்கு வழங்கப்பட வேண்டிய ஊதியத்தில் 3%-க்கு மிகாமல் இருக்க வேண்டும்.",
+    "sourceEn": "Payment of Wages Act, 1936 Section 8",
+    "sourceTa": "ஊதிய வழங்கல் சட்டம், 1936 பிரிவு 8"
+  },
+  {
+    "id": "wage-15",
+    "categoryId": "wage-law",
+    "textEn": "Every worker must be allowed a weekly holiday of 24 consecutive hours, usually on Sunday, or a compensatory holiday within 3 days if they work on Sunday.",
+    "textTa": "ஒவ்வொரு தொழிலாளிக்கும் வாரந்தோறும் 24 மணிநேர தொடர்ச்சியான விடுமுறை வழங்கப்பட வேண்டும் அல்லது ஞாயிற்றுக்கிழமை பணிபுரிந்தால் 3 நாட்களுக்குள் ஈடுசெய்யும் விடுப்பு வழங்கப்பட வேண்டும்.",
+    "sourceEn": "Factories Act, 1948 Section 52",
+    "sourceTa": "தொழிற்சாலைகள் சட்டம், 1948 பிரிவு 52"
+  },
+  {
+    "id": "wage-16",
+    "categoryId": "wage-law",
+    "textEn": "An employer must pay retrenchment compensation equal to 15 days' average pay for every completed year of continuous service when retrenching a worker.",
+    "textTa": "ஒரு தொழிலாளியை வேலைநீக்கம் செய்யும் போது, முதலாளி ஒவ்வொரு வருட தொடர்ச்சியான சேவைக்கும் 15 நாட்களின் சராசரி ஊதியத்திற்கு இணையான இழப்பீட்டை வழங்க வேண்டும்.",
+    "sourceEn": "Industrial Disputes Act, 1947 Section 25F",
+    "sourceTa": "தொழில்துறை தகராறுகள் சட்டம், 1947 பிரிவு 25F"
+  },
+  {
+    "id": "wage-17",
+    "categoryId": "wage-law",
+    "textEn": "Under the Payment of Bonus Act, eligible employees are entitled to a minimum annual bonus of 8.33% of their wages, irrespective of company profit.",
+    "textTa": "போனஸ் வழங்கல் சட்டத்தின் கீழ், நிறுவனத்தின் லாபத்தைப் பொருட்படுத்தாமல், தகுதியுள்ள ஊழியர்கள் தங்களின் ஊதியத்தில் குறைந்தபட்சம் 8.33% ஆண்டு போனஸாகப் பெற தகுதியுடையவர்கள்.",
+    "sourceEn": "Payment of Bonus Act, 1965 Section 10",
+    "sourceTa": "போனஸ் வழங்கல் சட்டம், 1965 பிரிவு 10"
+  },
+  {
+    "id": "wage-18",
+    "categoryId": "wage-law",
+    "textEn": "Employees are entitled to a minimum number of casual, sick, and earned leaves annually under state-specific Shops and Establishments Acts.",
+    "textTa": "மாநில வாரியான கடைகள் மற்றும் நிறுவனங்கள் சட்டங்களின் கீழ் ஊழியர்களுக்கு ஆண்டுதோறும் குறைந்தபட்ச தற்செயல், மருத்துவ மற்றும் ஈட்டிய விடுப்புகளுக்கு உரிமை உண்டு.",
+    "sourceEn": "Tamil Nadu Shops & Establishments Act",
+    "sourceTa": "தமிழ்நாடு கடைகள் மற்றும் நிறுவனங்கள் சட்டம்"
+  },
+  {
+    "id": "wage-19",
+    "categoryId": "wage-law",
+    "textEn": "Under Indian employment law, a verbal employment contract is legally binding, though a written appointment letter is highly recommended as evidence.",
+    "textTa": "இந்திய வேலைவாய்ப்பு சட்டத்தின் கீழ், வாய்மொழி வேலை ஒப்பந்தமும் சட்டப்பூர்வமாக செல்லுபடியாகும், ஆனால் எழுத்துப்பூர்வ நியமனக் கடிதம் ஆதராமாக இருப்பது நல்லது.",
+    "sourceEn": "Indian Contract Act, 1872",
+    "sourceTa": "இந்திய ஒப்பந்தச் சட்டம், 1872"
+  },
+  {
+    "id": "wage-20",
+    "categoryId": "wage-law",
+    "textEn": "An employee placed under suspension pending inquiry is legally entitled to a subsistence allowance, typically 50% of wages for the first 90 days.",
+    "textTa": "விசாரணை முடியும் வரை இடைநீக்கம் செய்யப்பட்ட ஒரு ஊழியர் பிழைப்புப் படி பெற தகுதியுடையவர், இது பொதுவாக முதல் 90 நாட்களுக்கு ஊதியத்தில் 50% ஆகும்.",
+    "sourceEn": "Industrial Employment (Standing Orders) Act",
+    "sourceTa": "தொழில் வேலைவாய்ப்பு (நிலையான உத்தரவுகள்) சட்டம்"
+  },
+  {
+    "id": "wage-21",
+    "categoryId": "wage-law",
+    "textEn": "The total working hours of a worker, including overtime, cannot exceed 10 hours a day and 60 hours in a week under the Factories Act.",
+    "textTa": "தொழிற்சாலைகள் சட்டத்தின் கீழ், கூடுதல் நேரம் உட்பட ஒரு தொழிலாளியின் மொத்த வேலை நேரம் ஒரு நாளைக்கு 10 மணி நேரமாகவும் வாரத்திற்கு 60 மணி நேரமாகவும் மிகாமல் இருக்க வேண்டும்.",
+    "sourceEn": "Factories Act, 1948 Section 64 & 65",
+    "sourceTa": "தொழிற்சாலைகள் சட்டம், 1948 பிரிவு 64 மற்றும் 65"
+  },
+  {
+    "id": "wage-22",
+    "categoryId": "wage-law",
+    "textEn": "No worker can be made to work for more than 5 hours continuously without a rest interval of at least half an hour.",
+    "textTa": "எந்தவொரு தொழிலாளியையும் குறைந்தது அரை மணி நேர ஓய்வு இடைவெளி இல்லாமல் தொடர்ந்து 5 மணி நேரத்திற்கு மேல் வேலை செய்ய வைக்க முடியாது.",
+    "sourceEn": "Factories Act, 1948 Section 55",
+    "sourceTa": "தொழிற்சாலைகள் சட்டம், 1948 பிரிவு 55"
+  },
+  {
+    "id": "wage-23",
+    "categoryId": "wage-law",
+    "textEn": "If an employer terminates an employee immediately, they must pay salary in lieu of the notice period agreed in the employment contract.",
+    "textTa": "ஒரு முதலாளி ஒரு ஊழியரை உடனடியாக பணிநீக்கம் செய்தால், வேலை ஒப்பந்தத்தில் ஒப்புக் கொள்ளப்பட்ட அறிவிப்பு காலத்திற்குப் பதிலாக அவர்கள் சம்பளத்தை வழங்க வேண்டும்.",
+    "sourceEn": "Code on Wages, 2019",
+    "sourceTa": "ஊதியச் சட்டம், 2019"
+  },
+  {
+    "id": "wage-24",
+    "categoryId": "wage-law",
+    "textEn": "Wages must be paid in current coin or currency notes, or by cheque or by directly crediting the wages in the employee's bank account.",
+    "textTa": "ஊதியம் தற்போதைய நாணயங்கள் அல்லது ரூபாய் நோட்டுகளாகவோ, காசோலையாகவோ அல்லது ஊழியரின் வங்கிக் கணக்கில் வரவு வைப்பதன் மூலமாகவோ வழங்கப்பட வேண்டும்.",
+    "sourceEn": "Payment of Wages Act, 1936 Section 6",
+    "sourceTa": "ஊதிய வழங்கல் சட்டம், 1936 பிரிவு 6"
+  },
+  {
+    "id": "wage-25",
+    "categoryId": "wage-law",
+    "textEn": "Receipts given by employees for wages or salaries received are completely exempt from stamp duty charges.",
+    "textTa": "பெற்ற ஊதியம் அல்லது சம்பளத்திற்கு ஊழியர்கள் வழங்கும் ரசீதுகளுக்கு முத்திரை வரி கட்டணத்தில் இருந்து முற்றிலும் விலக்கு அளிக்கப்பட்டுள்ளது.",
+    "sourceEn": "Indian Stamp Act, 1899 Schedule I",
+    "sourceTa": "இந்திய முத்திரைச் சட்டம், 1899 அட்டவணை I"
+  },
+  {
+    "id": "wage-26",
+    "categoryId": "wage-law",
+    "textEn": "Employing children under the age of 14 in any occupation or process is strictly prohibited and is a cognizable criminal offense under the Child Labor Prohibition Act.",
+    "textTa": "14 வயதுக்குட்பட்ட குழந்தைகளை எந்தவொரு தொழிலிலும் ஈடுபடுத்துவது முற்றிலும் தடைசெய்யப்பட்டுள்ளது மற்றும் இது குழந்தை தொழிலாளர் தடுப்புச் சட்டத்தின் கீழ் குற்றவியல் குற்றமாகும்.",
+    "sourceEn": "Child Labour Act, 1986 Section 3",
+    "sourceTa": "குழந்தை தொழிலாளர் சட்டம், 1986 பிரிவு 3"
+  },
+  {
+    "id": "posh-1",
+    "categoryId": "posh-act",
+    "textEn": "The POSH Act covers a very broad definition of workplace, including virtual workspaces (WFH), office transport, client sites, and business trips.",
+    "textTa": "POSH சட்டம் மெய்நிகர் பணியிடங்கள் (வீட்டிலிருந்து வேலை), அலுவலக போக்குவரத்து, வாடிக்கையாளர் தளங்கள் மற்றும் வணிகப் பயணங்கள் உட்பட பணியிடத்தின் பரந்த வரையறையை உள்ளடக்கியது.",
+    "sourceEn": "POSH Act, 2013 Section 2(o)",
+    "sourceTa": "POSH சட்டம், 2013 பிரிவு 2(o)"
+  },
+  {
+    "id": "posh-2",
+    "categoryId": "posh-act",
+    "textEn": "Every organization with 10 or more employees is legally mandated to constitute an Internal Complaints Committee (ICC) to address harassment complaints.",
+    "textTa": "10 அல்லது அதற்கு மேற்பட்ட ஊழியர்களைக் கொண்ட ஒவ்வொரு நிறுவனமும் புகார்களைத் தீர்க்க உள் புகார்கள் குழுவை (ICC) அமைப்பது சட்டப்பூர்வமாகக் கட்டாயமாகும்.",
+    "sourceEn": "POSH Act, 2013 Section 4",
+    "sourceTa": "POSH சட்டம், 2013 பிரிவு 4"
+  },
+  {
+    "id": "posh-3",
+    "categoryId": "posh-act",
+    "textEn": "If an organization has fewer than 10 employees or the complaint is against the employer, the victim can file the complaint with the Local Complaints Committee (LCC) at the district level.",
+    "textTa": "ஒரு நிறுவனத்தில் 10-க்கும் குறைவான ஊழியர்கள் இருந்தாலோ அல்லது முதலாளிக்கு எதிராக புகார் இருந்தாலோ, பாதிக்கப்பட்டவர் மாவட்ட அளவிலான உள்ளூர் புகார்கள் குழுவில் (LCC) புகார் அளிக்கலாம்.",
+    "sourceEn": "POSH Act, 2013 Section 6",
+    "sourceTa": "POSH சட்டம், 2013 பிரிவு 6"
+  },
+  {
+    "id": "posh-4",
+    "categoryId": "posh-act",
+    "textEn": "A written complaint of sexual harassment must be filed with the ICC or LCC within 3 months (90 days) from the date of the incident.",
+    "textTa": "பாலியல் துன்புறுத்தல் நடந்த தேதியிலிருந்து 3 மாதங்களுக்குள் (90 நாட்கள்) ஐசிசி (ICC) அல்லது எல்சிசி (LCC) குழுவிடம் எழுத்துப்பூர்வமாக புகார் அளிக்கப்பட வேண்டும்.",
+    "sourceEn": "POSH Act, 2013 Section 9",
+    "sourceTa": "POSH சட்டம், 2013 பிரிவு 9"
+  },
+  {
+    "id": "posh-5",
+    "categoryId": "posh-act",
+    "textEn": "Before initiating an inquiry, the ICC can, at the request of the complainant, take steps to settle the matter through conciliation, but no monetary settlement is allowed.",
+    "textTa": "விசாரணையைத் தொடங்குவதற்கு முன், புகார்தாரரின் கோரிக்கையின் பேரில் சமரசம் மூலம் விஷயத்தைத் தீர்க்க ஐசிசி நடவடிக்கை செய்யலாம், ஆனால் பணரீதியான சமரசம் அனுமதிக்கப்படாது.",
+    "sourceEn": "POSH Act, 2013 Section 10",
+    "sourceTa": "POSH சட்டம், 2013 பிரிவு 10"
+  },
+  {
+    "id": "posh-6",
+    "categoryId": "posh-act",
+    "textEn": "The ICC/LCC must complete its formal inquiry into a sexual harassment complaint within a strict timeframe of 90 days from receiving the complaint.",
+    "textTa": "பாலியல் துன்புறுத்தல் புகார் மீதான முறையான விசாரணையை ஐசிசி (ICC) / எல்சிசி (LCC) குழு புகாரைப் பெற்ற 90 நாட்களுக்குள் முடிக்க வேண்டும்.",
+    "sourceEn": "POSH Act, 2013 Section 11",
+    "sourceTa": "POSH சட்டம், 2013 பிரிவு 11"
+  },
+  {
+    "id": "posh-7",
+    "categoryId": "posh-act",
+    "textEn": "After completing the inquiry, the ICC/LCC must submit its final inquiry report to the employer or district officer within 10 days.",
+    "textTa": "விசாரணையை முடித்த பிறகு, ஐசிசி (ICC) / எல்சிசி (LCC) குழு தனது இறுதி விசாரணை அறிக்கையை 10 நாட்களுக்குள் முதலாளி/மாவட்ட அதிகாரியிடம் சமர்ப்பிக்க வேண்டும்.",
+    "sourceEn": "POSH Act, 2013 Section 13",
+    "sourceTa": "POSH சட்டம், 2013 பிரிவு 13"
+  },
+  {
+    "id": "posh-8",
+    "categoryId": "posh-act",
+    "textEn": "The employer is legally required to implement the recommendations of the ICC report within 60 days of receiving the final inquiry report.",
+    "textTa": "இறுதி விசாரணை அறிக்கையைப் பெற்ற 60 நாட்களுக்குள் முதலாளி ஐசிசி (ICC) அறிக்கையின் பரிந்துரைகளைச் செயல்படுத்த வேண்டும்.",
+    "sourceEn": "POSH Act, 2013 Section 13(4)",
+    "sourceTa": "POSH சட்டம், 2013 பிரிவு 13(4)"
+  },
+  {
+    "id": "posh-9",
+    "categoryId": "posh-act",
+    "textEn": "The POSH Act strictly prohibits disclosing the identity, address, or details of the victim, respondent, or witnesses to the public or media.",
+    "textTa": "பாதிக்கப்பட்டவர், எதிர்மனுதாரர் அல்லது சாட்சிகளின் அடையாளம், முகவரி அல்லது விவரங்களை பொதுமக்களுக்கோ அல்லது ஊடகங்களுக்கோ வெளிப்படுத்துவதை POSH சட்டம் கடுமையான தடை செய்கிறது.",
+    "sourceEn": "POSH Act, 2013 Section 16",
+    "sourceTa": "POSH சட்டம், 2013 பிரிவு 16"
+  },
+  {
+    "id": "posh-10",
+    "categoryId": "posh-act",
+    "textEn": "During an active inquiry, the victim can request interim reliefs like transfer to another department, a 3-month paid leave, or restraining the respondent from reporting.",
+    "textTa": "விசாரணை நடந்து கொண்டிருக்கும் போது, வேறு துறைக்கு இடமாற்றம், 3 மாத ஊதியத்துடன் கூடிய விடுப்பு அல்லது எதிர்மனுதாரரின் மேற்பார்வையைத் தடுத்தல் போன்ற இடைக்கால நிவாரணங்களை பாதிக்கப்பட்டவர் கோரலாம்.",
+    "sourceEn": "POSH Act, 2013 Section 12",
+    "sourceTa": "POSH சட்டம், 2013 பிரிவு 12"
+  },
+  {
+    "id": "posh-11",
+    "categoryId": "posh-act",
+    "textEn": "The ICC must include an external member from a non-governmental organization (NGO) or association committed to the cause of women, to ensure unbiased inquiry.",
+    "textTa": "பக்கச்சார்பற்ற விசாரணையை உறுதி செய்வதற்காக, ஐசிசி (ICC) குழுவில் தன்னார்வ தொண்டு நிறுவனம் (NGO) அல்லது பெண்களுக்கான அமைப்பைச் சேர்ந்த ஒரு வெளி உறுப்பினர் இருக்க வேண்டும்.",
+    "sourceEn": "POSH Act, 2013 Section 4(2)(c)",
+    "sourceTa": "POSH சட்டம், 2013 பிரிவு 4(2)(c)"
+  },
+  {
+    "id": "posh-12",
+    "categoryId": "posh-act",
+    "textEn": "The Presiding Officer of the ICC must be a senior-level woman employee of the workplace, as mandated by Section 4 of the POSH Act.",
+    "textTa": "POSH சட்டத்தின் பிரிவு 4-ன் படி, ஐசிசி (ICC) குழுவின் தலைவராக அந்த பணியிடத்தைச் சேர்ந்த ஒரு மூத்த பெண் ஊழியர் இருக்க வேண்டும்.",
+    "sourceEn": "POSH Act, 2013 Section 4(2)(a)",
+    "sourceTa": "POSH சட்டம், 2013 பிரிவு 4(2)(a)"
+  },
+  {
+    "id": "posh-13",
+    "categoryId": "posh-act",
+    "textEn": "At least half (50%) of the total members nominated to the Internal Complaints Committee (ICC) must be women.",
+    "textTa": "உள் புகார்கள் குழுவிற்கு (ICC) பரிந்துரைக்கப்படும் மொத்த உறுப்பினர்களில் குறைந்தபட்சம் பாதி (50%) பேர் பெண்களாக இருக்க வேண்டும்.",
+    "sourceEn": "POSH Act, 2013 Section 4(2)(c)",
+    "sourceTa": "POSH சட்டம், 2013 பிரிவு 4(2)(c)"
+  },
+  {
+    "id": "posh-14",
+    "categoryId": "posh-act",
+    "textEn": "Employers who fail to constitute an ICC or comply with POSH rules face a fine of up to ₹50,000, and repeated failure can lead to cancellation of business license.",
+    "textTa": "ஐசிசி (ICC) அமைக்கத் தவறும் அல்லது POSH விதிகளைப் பின்பற்றாத முதலாளிகளுக்கு ₹50,000 வரை அபராதம் விதிக்கப்படலாம், மேலும் மீண்டும் தவறினால் வணிக உரிமம் ரத்து செய்யப்படலாம்.",
+    "sourceEn": "POSH Act, 2013 Section 26",
+    "sourceTa": "POSH சட்டம், 2013 பிரிவு 26"
+  },
+  {
+    "id": "posh-15",
+    "categoryId": "posh-act",
+    "textEn": "Either the victim or the respondent can appeal the ICC's decision in court or before the appellate authority within 90 days of the recommendation.",
+    "textTa": "பாதிக்கப்பட்டவர் அல்லது எதிர்மனுதாரர் ஐசிசி (ICC) குழுவின் முடிவை எதிர்த்து 90 நாட்களுக்குள் நீதிமன்றத்தில் அல்லது மேல்முறையீட்டு அதிகாரியிடம் மேல்முறையீடு செய்யலாம்.",
+    "sourceEn": "POSH Act, 2013 Section 18",
+    "sourceTa": "POSH சட்டம், 2013 பிரிவு 18"
+  },
+  {
+    "id": "posh-16",
+    "categoryId": "posh-act",
+    "textEn": "If the ICC concludes that a complaint was malicious or filed with false evidence, the complainant may face disciplinary action, but inability to prove is not a false complaint.",
+    "textTa": "ஒரு புகார் உள்நோக்கம் கொண்டது அல்லது தவறான ஆதாரங்களுடன் தாக்கல் செய்யப்பட்டது என்று ஐசிசி முடிவு செய்தால், புகார்தாரர் ஒழுங்கு நடவடிக்கை எதிர்கொள்ளலாம், ஆனால் நிரூபிக்க இயலாமை என்பது தவறான புகார் ஆகாது.",
+    "sourceEn": "POSH Act, 2013 Section 14",
+    "sourceTa": "POSH சட்டம், 2013 பிரிவு 14"
+  },
+  {
+    "id": "posh-17",
+    "categoryId": "posh-act",
+    "textEn": "Sexual harassment includes physical contact, demand for sexual favors, sexually colored remarks, showing pornography, or unwelcome physical, verbal, or non-verbal conduct.",
+    "textTa": "பாலியல் துன்புறுத்தலில் உடல் ரீதியான தொடர்பு, பாலியல் சலுகைகளைக் கோருதல், பாலியல் ரீதியான கருத்துக்கள், ஆபாசப் படங்களைக் காட்டுதல் அல்லது தேவையற்ற உடல், வாய்மொழி அல்லது சைகை நடத்தைகள் அடங்கும்.",
+    "sourceEn": "POSH Act, 2013 Section 2(n)",
+    "sourceTa": "POSH சட்டம், 2013 பிரிவு 2(n)"
+  },
+  {
+    "id": "posh-18",
+    "categoryId": "posh-act",
+    "textEn": "Promising preferential treatment or threatening detrimental treatment in employment in exchange for sexual favors constitutes quid pro quo harassment, which is illegal.",
+    "textTa": "பாலியல் சலுகைகளுக்குப் பதிலாக வேலைவாய்ப்பில் முன்னுரிமை அளிப்பதாக வாக்குறுதி அளிப்பது அல்லது தீங்கு விளைவிக்கும் நடத்தைகளை மேற்கொள்வதாக அச்சுறுத்துவது தண்டனைக்குரிய துன்புறுத்தலாகும்.",
+    "sourceEn": "POSH Act, 2013 Section 3(2)",
+    "sourceTa": "POSH சட்டம், 2013 பிரிவு 3(2)"
+  },
+  {
+    "id": "posh-19",
+    "categoryId": "posh-act",
+    "textEn": "Creating an intimidating, offensive, or hostile work environment through unwelcome conduct of a sexual nature is a punishable offense under POSH regulations.",
+    "textTa": "பாலியல் ரீதியான தேவையற்ற நடத்தைகள் மூலம் அச்சுறுத்தும், அவமதிக்கும் அல்லது பகைமையான பணிச்சூழலை உருவாக்குவது POSH-ன் கீழ் தண்டனைக்குரிய குற்றமாகும்.",
+    "sourceEn": "POSH Act, 2013 Section 3",
+    "sourceTa": "POSH சட்டம், 2013 பிரிவு 3"
+  },
+  {
+    "id": "posh-20",
+    "categoryId": "posh-act",
+    "textEn": "The POSH Act protects all women in a workplace, regardless of their age, employment status (permanent, temporary, intern, contractor, or visitor).",
+    "textTa": "POSH சட்டம் ஒரு பணியிடத்தில் உள்ள அனைத்து பெண்களையும், அவர்களின் வயது, வேலை நிலை (நிரந்தரம், தற்காலிகம், பயிற்சி, ஒப்பந்தக்காரர் அல்லது பார்வையாளர்) ஆகியவற்றைப் பொருட்படுத்தாமல் பாதுகாக்கிறது.",
+    "sourceEn": "POSH Act, 2013 Section 2(a)",
+    "sourceTa": "POSH சட்டம், 2013 பிரிவு 2(a)"
+  },
+  {
+    "id": "posh-21",
+    "categoryId": "posh-act",
+    "textEn": "Employers are legally required to organize regular awareness workshops and training programs to sensitize employees about the POSH Act and gender equality.",
+    "textTa": "ஊழியர்களுக்கு POSH சட்டம் குறித்த விழிப்புணர்வை ஏற்படுத்த வழக்கமான பயிற்சி வகுப்புகள் மற்றும் விழிப்புணர்வு முகாம்களை ஏற்பாடு செய்வது முதலாளிகளின் சட்டப்பூர்வ கடமையாகும்.",
+    "sourceEn": "POSH Act, 2013 Section 19(c)",
+    "sourceTa": "POSH சட்டம், 2013 பிரிவு 19(c)"
+  },
+  {
+    "id": "posh-22",
+    "categoryId": "posh-act",
+    "textEn": "The POSH Act protects complainants and witnesses from victimization or retaliation by the employer or colleagues after filing a harassment complaint.",
+    "textTa": "துன்புறுத்தல் புகார் அளித்த பிறகு, முதலாளி அல்லது சக ஊழியர்களால் பழிவாங்கப்படுவதில் அல்லது துன்புறுத்தப்படுவதிலிருந்து புகார்தாரர்களை POSH சட்டம் பாதுகாக்கிறது.",
+    "sourceEn": "POSH Act Rules, 2013",
+    "sourceTa": "POSH சட்டம் விதிகள், 2013"
+  },
+  {
+    "id": "posh-23",
+    "categoryId": "posh-act",
+    "textEn": "If the victim is unable to file a complaint due to physical or mental incapacity or death, their legal heir or a designated relative can file on their behalf.",
+    "textTa": "உடல் அல்லது மனநலக்குறைவு அல்லது மரணம் காரணமாக பாதிக்கப்பட்டவரால் புகார் அளிக்க முடியாவிட்டால், அவர்களின் சட்டப்பூர்வ வாரிசு அல்லது நியமிக்கப்பட்ட உறவினர் அவர்கள் சார்பாக புகார் அளிக்கலாம்.",
+    "sourceEn": "POSH Act, 2013 Section 9(2)",
+    "sourceTa": "POSH சட்டம், 2013 பிரிவு 9(2)"
+  },
+  {
+    "id": "posh-24",
+    "categoryId": "posh-act",
+    "textEn": "If a complainant cannot submit in writing, the Presiding Officer or any member of the ICC is legally required to render all reasonable assistance to put it in writing.",
+    "textTa": "புகார்தாரரால் எழுத்துப்பூர்வமாக சமர்ப்பிக்க முடியாவிட்டால், அதை எழுத்து வடிவில் கொண்டு வர தேவையான அனைத்து உதவிகளையும் வழங்க ஐசிசி (ICC) தலைவர் அல்லது உறுப்பினர்கள் கடமைப்பட்டுள்ளனர்.",
+    "sourceEn": "POSH Act, 2013 Section 9(1)",
+    "sourceTa": "POSH சட்டம், 2013 பிரிவு 9(1)"
+  },
+  {
+    "id": "posh-25",
+    "categoryId": "posh-act",
+    "textEn": "The ICC has the same powers as a civil court under the Code of Civil Procedure, 1908, when summoning persons, discovering documents, and enforcing attendance.",
+    "textTa": "நபர்களை அழைப்பது, ஆவணங்களைக் கண்டறிவது மற்றும் வருகையைக் கட்டாயப்படுத்துவது ஆகியவற்றில், சிவில் நடைமுறைச் சட்டம் 1908-ன் கீழ் ஒரு சிவில் நீதிமன்றத்திற்கு உள்ள அதே அதிகாரங்கள் ஐசிசி (ICC) குழுவிற்கு உண்டு.",
+    "sourceEn": "POSH Act, 2013 Section 11(3)",
+    "sourceTa": "POSH சட்டம், 2013 பிரிவு 11(3)"
+  },
+  {
+    "id": "posh-26",
+    "categoryId": "posh-act",
+    "textEn": "Every corporate annual general report must contain a section indicating the number of POSH cases filed and disposed of during that financial year.",
+    "textTa": "ஒவ்வொரு நிறுவனத்தின் ஆண்டு பொது அறிக்கையிலும், அந்த நிதியாண்டில் தாக்கல் செய்யப்பட்டு தீர்க்கப்பட்ட POSH வழக்குகளின் எண்ணிக்கையைக் குறிக்கும் பகுதி இருக்க வேண்டும்.",
+    "sourceEn": "POSH Act, 2013 Section 22",
+    "sourceTa": "POSH சட்டம், 2013 பிரிவு 22"
+  },
+  {
+    "id": "consumer-1",
+    "categoryId": "consumer-protection-act",
+    "textEn": "A consumer is anyone who buys goods or hires services for personal consideration, but does not include those who obtain them for commercial resale purposes.",
+    "textTa": "நுகர்வோர் என்பது தனிநபர் பணத்திற்காகப் பொருட்களை வாங்கும் அல்லது சேவைகளைப் பெறும் எவரையும் குறிக்கும், ஆனால் வணிக மறுவிற்பனை நோக்கங்களுக்காக அவற்றை வாங்குபவர்கள் இதில் அடங்க மாட்டார்கள்.",
+    "sourceEn": "Consumer Protection Act, 2019 Section 2(7)",
+    "sourceTa": "நுகர்வோர் பாதுகாப்புச் சட்டம், 2019 பிரிவு 2(7)"
+  },
+  {
+    "id": "consumer-2",
+    "categoryId": "consumer-protection-act",
+    "textEn": "The Consumer Protection Act, 2019, provides a three-tier system for dispute resolution: District Commission, State Commission, and National Commission.",
+    "textTa": "நுகர்வோர் பாதுகாப்புச் சட்டம், 2019, மூன்று அடுக்கு அமைப்பை வழங்குகிறது: மாவட்ட ஆணையம், மாநில ஆணையம் மற்றும் தேசிய ஆணையம்.",
+    "sourceEn": "Consumer Protection Act, 2019",
+    "sourceTa": "நுகர்வோர் பாதுகாப்புச் சட்டம், 2019"
+  },
+  {
+    "id": "consumer-3",
+    "categoryId": "consumer-protection-act",
+    "textEn": "Under CPA 2019, consumers can file complaints in the District Commission for claims of value up to ₹50 Lakhs.",
+    "textTa": "நுகர்வோர் பாதுகாப்பு சட்டம் 2019-ன் கீழ், ₹50 லட்சம் வரையிலான உரிமைகோரல்களுக்கு நுகர்வோர் மாவட்ட ஆணையத்தில் புகார் அளிக்கலாம்.",
+    "sourceEn": "Consumer Protection Act, 2019 Section 34",
+    "sourceTa": "நுகர்வோர் பாதுகாப்புச் சட்டம், 2019 பிரிவு 34"
+  },
+  {
+    "id": "consumer-4",
+    "categoryId": "consumer-protection-act",
+    "textEn": "Consumers can file complaints online from the comfort of their homes using the official e-Daakhil portal (edaakhil.nic.in) without visiting the consumer court.",
+    "textTa": "நுகர்வோர் நீதிமன்றத்திற்குச் செல்லாமல், அதிகாரப்பூர்வ இ-தாகில் போர்டல் (edaakhil.nic.in) மூலம் தங்களின் வீடுகளில் இருந்தபடியே ஆன்லைனில் புகார்களைப் பதிவு செய்யலாம்.",
+    "sourceEn": "e-Daakhil Portal / NIC",
+    "sourceTa": "இ-தாகில் போர்டல் / NIC"
+  },
+  {
+    "id": "consumer-5",
+    "categoryId": "consumer-protection-act",
+    "textEn": "Consumers have the right to be protected against marketing of goods and services which are hazardous to life and property.",
+    "textTa": "உயிர் மற்றும் உடமைக்கு ஆபத்தான பொருட்கள் மற்றும் சேவைகளின் சந்தைப்படுத்துதலுக்கு எதிராகப் பாதுகாக்கப்பட நுகர்வோருக்கு உரிமை உண்டு.",
+    "sourceEn": "CPA 2019, Section 2(9)(i)",
+    "sourceTa": "நுகர்வோர் பாதுகாப்புச் சட்டம் 2019, பிரிவு 2(9)(i)"
+  },
+  {
+    "id": "consumer-6",
+    "categoryId": "consumer-protection-act",
+    "textEn": "The Toll-free National Consumer Helpline number 1915 provides quick advice, pre-litigation mediation, and logs informal grievances against registered brands.",
+    "textTa": "கட்டணமில்லா தேசிய நுகர்வோர் உதவி எண் 1915 விரைவான ஆலோசனை, வழக்குக்கு முந்தைய மத்தியஸ்தம் மற்றும் பதிவுசெய்யப்பட்ட பிராண்டுகளுக்கு எதிரான புகார்களைப் பதிவு செய்கிறது.",
+    "sourceEn": "National Consumer Helpline (NCH)",
+    "sourceTa": "தேசிய நுகர்வோர் உதவி எண்"
+  },
+  {
+    "id": "consumer-7",
+    "categoryId": "consumer-protection-act",
+    "textEn": "A consumer complaint must be filed within two years from the date on which the cause of action (defect in goods or deficiency in service) arose.",
+    "textTa": "நடவடிக்கைக்கான காரணம் (பொருட்களில் குறைபாடு அல்லது சேவையில் குறைபாடு) எழுந்த தேதியிலிருந்து இரண்டு ஆண்டுகளுக்குள் நுகர்வோர் புகார் அளிக்கப்பட வேண்டும்.",
+    "sourceEn": "Consumer Protection Act, 2019 Section 69",
+    "sourceTa": "நுகர்வோர் பாதுகாப்புச் சட்டம், 2019 பிரிவு 69"
+  },
+  {
+    "id": "consumer-8",
+    "categoryId": "consumer-protection-act",
+    "textEn": "Consumers have the right to be informed about the quality, quantity, potency, purity, standard, and price of goods to make rational and safe choices.",
+    "textTa": "பகுத்தறிவுடன் தேர்ந்தெடுக்க ஏதுவாக, பொருட்களின் தரம், அளவு, வீரியம், தூய்மை, தரம் மற்றும் விலை ஆகியவற்றை நுகர்வோர் அறிந்துகொள்ள உரிமை உண்டு.",
+    "sourceEn": "CPA 2019, Section 2(9)(ii)",
+    "sourceTa": "நுகர்வோர் பாதுகாப்புச் சட்டம் 2019, பிரிவு 2(9)(ii)"
+  },
+  {
+    "id": "consumer-9",
+    "categoryId": "consumer-protection-act",
+    "textEn": "Under CPA 2019, product manufacturers and sellers are liable to compensate consumers for death, injury, or damage caused by a defective product.",
+    "textTa": "நுகர்வோர் பாதுகாப்பு சட்டம் 2019-ன் கீழ், குறைபாடுள்ள தயாரிப்பினால் ஏற்படும் மரணம், காயம் அல்லது சேதத்திற்கு நுகர்வோருக்கு இழப்பீடு வழங்க உற்பத்தியாளர்கள் மற்றும் விற்பனையாளர்கள் கடமைப்பட்டுள்ளனர்.",
+    "sourceEn": "Consumer Protection Act, 2019 Chapter VI",
+    "sourceTa": "நுகர்வோர் பாதுகாப்புச் சட்டம், 2019 அத்தியாயம் VI"
+  },
+  {
+    "id": "consumer-10",
+    "categoryId": "consumer-protection-act",
+    "textEn": "Unfair trade practices, including misleading advertisements, hoarding, refusal to issue cash memos, or selling expired products, are illegal under the Act.",
+    "textTa": "தவறான விளம்பரங்கள், பதுக்கல், ரசீது வழங்க மறுப்பது அல்லது காலாவதியான பொருட்களை விற்பது போன்ற நியாயமற்ற வர்த்தக நடைமுறைகள் இச்சட்டத்தின் கீழ் சட்டவிரோதமாகும்.",
+    "sourceEn": "Consumer Protection Act, 2019 Section 2(47)",
+    "sourceTa": "நுகர்வோர் பாதுகாப்புச் சட்டம், 2019 பிரிவு 2(47)"
+  },
+  {
+    "id": "consumer-11",
+    "categoryId": "consumer-protection-act",
+    "textEn": "No court fee is required to be paid for filing a consumer complaint in the District Commission for cases with a claim value up to ₹5 Lakhs.",
+    "textTa": "₹5 லட்சம் வரையிலான உரிமைகோரல் மதிப்புள்ள வழக்குகளுக்கு மாவட்ட ஆணையத்தில் நுகர்வோர் புகார் அளிக்க எந்தவொரு நீதிமன்றக் கட்டணமும் செலுத்தத் தேவையில்லை.",
+    "sourceEn": "CPA Rules (Filing Fees Exemptions)",
+    "sourceTa": "நுகர்வோர் பாதுகாப்பு சட்டம் விதிகள்"
+  },
+  {
+    "id": "consumer-12",
+    "categoryId": "consumer-protection-act",
+    "textEn": "Under the 2019 Act, consumers can file a complaint where they reside or work, unlike the old law which required filing where the seller's office is located.",
+    "textTa": "2019 ஆம் ஆண்டு சட்டத்தின் கீழ், நுகர்வோர் தாங்கள் வசிக்கும் அல்லது பணிபுரியும் இடத்திலிருந்தே புகார் அளிக்கலாம், பழைய சட்டத்தில் விற்பனையாளரின் அலுவலகம் உள்ள இடத்தில் மட்டுமே தாக்கல் செய்ய வேண்டும் என்ற நிலை இருந்தது.",
+    "sourceEn": "Consumer Protection Act, 2019 Section 34(2)(d)",
+    "sourceTa": "நுகர்வோர் பாதுகாப்புச் சட்டம், 2019 பிரிவு 34(2)(d)"
+  },
+  {
+    "id": "consumer-13",
+    "categoryId": "consumer-protection-act",
+    "textEn": "Consumers are entitled to compensation not just for physical goods, but also for \"deficiencies\" in services like banking, insurance, healthcare, or education.",
+    "textTa": "நுகர்வோர் உடல் சார்ந்த பொருட்களுக்கு மட்டுமல்லாமல், வங்கி, காப்பீடு, சுகாதாரம் அல்லது கல்வி போன்ற சேவைகளில் உள்ள \"குறைபாடுகளுக்கும்\" இழப்பீடு பெற தகுதியுடையவர்கள்.",
+    "sourceEn": "CPA 2019, Section 2(11)",
+    "sourceTa": "நுகர்வோர் பாதுகாப்புச் சட்டம் 2019, பிரிவு 2(11)"
+  },
+  {
+    "id": "consumer-14",
+    "categoryId": "consumer-protection-act",
+    "textEn": "The Consumer Protection Act, 2019, explicitly covers e-commerce transactions, holding online marketplaces liable for unfair trade or defective products.",
+    "textTa": "நுகர்வோர் பாதுகாப்பு சட்டம், 2019, மின்-வணிக (e-commerce) பரிவர்த்தனைகளை வெளிப்படையாக உள்ளடக்கியது, ஆன்லைன் சந்தைகளை நியாயமற்ற வர்த்தகம் அல்லது குறைபாடுள்ள தயாரிப்புகளுக்குப் பொறுப்பாக்குகிறது.",
+    "sourceEn": "Consumer Protection E-Commerce Rules, 2020",
+    "sourceTa": "நுகர்வோர் பாதுகாப்பு மின்-வணிக விதிகள், 2020"
+  },
+  {
+    "id": "consumer-15",
+    "categoryId": "consumer-protection-act",
+    "textEn": "Endorsers (celebrities) and manufacturers can be penalized up to ₹10 Lakhs by the Central Consumer Protection Authority (CCPA) for misleading advertisements.",
+    "textTa": "தவறான விளம்பரங்களுக்காக மத்திய நுகர்வோர் பாதுகாப்பு ஆணையம் (CCPA) மூலம் பிரபலங்கள் மற்றும் உற்பத்தியாளர்களுக்கு ₹10 லட்சம் வரை அபராதம் விதிக்கப்படலாம்.",
+    "sourceEn": "Consumer Protection Act, 2019 Section 21",
+    "sourceTa": "நுகர்வோர் பாதுகாப்புச் சட்டம், 2019 பிரிவு 21"
+  },
+  {
+    "id": "consumer-16",
+    "categoryId": "consumer-protection-act",
+    "textEn": "Consumers have the right to be assured access to a variety of goods and services at competitive prices, free from monopolistic coercion.",
+    "textTa": "ஏகபோக வற்புறுத்தல் இன்றி, போட்டி விலையில் பல்வேறு பொருட்கள் மற்றும் சேவைகளை அணுக நுகர்வோருக்கு உரிமை உண்டு.",
+    "sourceEn": "CPA 2019, Section 2(9)(iv)",
+    "sourceTa": "நுகர்வோர் பாதுகாப்புச் சட்டம் 2019, பிரிவு 2(9)(iv)"
+  },
+  {
+    "id": "consumer-17",
+    "categoryId": "consumer-protection-act",
+    "textEn": "Consumers have the right to acquire knowledge and skills to be an informed consumer throughout life, supported by campaigns like \"Jago Grahak Jago\".",
+    "textTa": "நுகர்வோர் தங்கள் வாழ்நாள் முழுவதும் விழிப்புணர்வுடன் இருக்க தேவையான அறிவு மற்றும் திறன்களைப் பெற உரிமை உண்டு, இதற்கு அரசாங்கத்தின் \"ஜாகோ கிரஹக் ஜாகோ\" போன்ற பிரச்சாரங்கள் உதவுகின்றன.",
+    "sourceEn": "CPA 2019, Section 2(9)(vi)",
+    "sourceTa": "நுகர்வோர் பாதுகாப்புச் சட்டம் 2019, பிரிவு 2(9)(vi)"
+  },
+  {
+    "id": "consumer-18",
+    "categoryId": "consumer-protection-act",
+    "textEn": "Medical services provided by doctors or hospitals for payment (not free government services) are legally covered under the Consumer Protection Act.",
+    "textTa": "கட்டணம் செலுத்தி மருத்துவர்கள் அல்லது மருத்துவமனைகளால் வழங்கப்படும் மருத்துவ சேவைகள் (இலவச அரசு சேவைகள் அல்ல) நுகர்வோர் பாதுகாப்புச் சட்டத்தின் கீழ் வருகின்றன.",
+    "sourceEn": "Indian Medical Association Precedents",
+    "sourceTa": "இந்திய மருத்துவ சங்கம் முன்னுதாரணங்கள்"
+  },
+  {
+    "id": "consumer-19",
+    "categoryId": "consumer-protection-act",
+    "textEn": "The Central Consumer Protection Authority (CCPA) is a powerful regulatory body established under the 2019 Act to protect, promote, and enforce consumer rights.",
+    "textTa": "CCPA என்பது நுகர்வோரின் கூட்டு உரிமைகளைப் பாதுகாக்கவும், மேம்படுத்தவும் மற்றும் நடைமுறைப்படுத்தவும் 2019 சட்டத்தின் கீழ் நிறுவப்பட்ட ஒரு சக்திவாய்ந்த ஒழுங்குமுறை அமைப்பாகும்.",
+    "sourceEn": "Consumer Protection Act, 2019 Section 10",
+    "sourceTa": "நுகர்வோர் பாதுகாப்புச் சட்டம், 2019 பிரிவு 10"
+  },
+  {
+    "id": "consumer-20",
+    "categoryId": "consumer-protection-act",
+    "textEn": "Consumers have the right to seek redressal against unfair trade practices or unscrupulous exploitation, which includes replacement, refund, or compensation.",
+    "textTa": "நியாயமற்ற வர்த்தக நடைமுறைகள் அல்லது சுரண்டல்களுக்கு எதிராக நுகர்வோர் தீர்வு பெற உரிமை உண்டு, இதில் மாற்றுப் பொருள், பணத்தைத் திரும்பப் பெறுதல் அல்லது இழப்பீடு ஆகியவை அடங்கும்.",
+    "sourceEn": "CPA 2019, Section 2(9)(v)",
+    "sourceTa": "நுகர்வோர் பாதுகாப்புச் சட்டம் 2019, பிரிவு 2(9)(v)"
+  },
+  {
+    "id": "consumer-21",
+    "categoryId": "consumer-protection-act",
+    "textEn": "Under the Consumer Protection E-Commerce Rules, every e-commerce entity must specify its return, refund, exchange, warranty, delivery, and grievance redressal policies clearly.",
+    "textTa": "நுகர்வோர் பாதுகாப்பு மின்-வணிக விதிகளின் கீழ், ஒவ்வொரு ஆன்லைன் நிறுவனமும் அதன் திரும்பப் பெறுதல், பணத்தைத் திரும்பப் பெறுதல், மாற்றுதல், உத்தரவாதம், விநியோகம் மற்றும் குறை தீர்க்கும் கொள்கைகளைத் தெளிவாகக் குறிப்பிட வேண்டும்.",
+    "sourceEn": "Consumer Protection E-Commerce Rules, 2020",
+    "sourceTa": "நுகர்வோர் பாதுகாப்பு மின்-வணிக விதிகள், 2020"
+  },
+  {
+    "id": "consumer-22",
+    "categoryId": "consumer-protection-act",
+    "textEn": "A seller cannot refuse to issue a bill or cash memo for the goods purchased, and refusing to do so is a recognized illegal unfair trade practice.",
+    "textTa": "வாங்கிய பொருட்களுக்கு மசோதா (Bill) அல்லது ரசீது வழங்க விற்பனையாளர் மறுக்க முடியாது, அவ்வாறு மறுப்பது சட்டத்தின் கீழ் ஒரு நியாயமற்ற வர்த்தக நடைமுறையாகும்.",
+    "sourceEn": "Consumer Protection Act, 2019 Section 2(47)(vii)",
+    "sourceTa": "நுகர்வோர் பாதுகாப்புச் சட்டம், 2019 பிரிவு 2(47)(vii)"
+  },
+  {
+    "id": "consumer-23",
+    "categoryId": "consumer-protection-act",
+    "textEn": "Charging more than the Maximum Retail Price (MRP) printed on the product packaging is a punishable offense under consumer protection laws.",
+    "textTa": "தயாரிப்பு பேக்கேஜிங்கில் அச்சிடப்பட்ட அதிகபட்ச சில்லறை விலையை விட (MRP) அதிகமாக வசூலிப்பது நுகர்வோர் சட்டங்களின் கீழ் தண்டனைக்குரிய குற்றமாகும்.",
+    "sourceEn": "Legal Metrology Act, 2009",
+    "sourceTa": "சட்ட அளவியல் சட்டம், 2009"
+  },
+  {
+    "id": "consumer-24",
+    "categoryId": "consumer-protection-act",
+    "textEn": "Under the 2019 Act, if a group of consumers has the same interest/grievance, they can file a joint class-action complaint in a consumer court.",
+    "textTa": "2019 ஆம் ஆண்டு சட்டத்தின் கீழ், நுகர்வோர் குழு ஒன்றுக்கு ஒரே மாதிரியான குறைபாடு/புகார் இருந்தால், அவர்கள் நுகர்வோர் நீதிமன்றத்தில் கூட்டுப் புகாரை பதிவு செய்யலாம்.",
+    "sourceEn": "Consumer Protection Act, 2019 Section 38(11)",
+    "sourceTa": "நுகர்வோர் பாதுகாப்புச் சட்டம், 2019 பிரிவு 38(11)"
+  },
+  {
+    "id": "consumer-25",
+    "categoryId": "consumer-protection-act",
+    "textEn": "Consumers can seek interim orders or injunctions from consumer commissions to stop the sale of hazardous products during a pending trial.",
+    "textTa": "விசாரணை நிலுவையில் இருக்கும் போது, ஆபத்தான பொருட்களின் விற்பனையை நிறுத்த நுகர்வோர் நுகர்வோர் ஆணையத்திடம் இருந்து இடைக்கால உத்தரவுகள் அல்லது தடைகளைப் பெறலாம்.",
+    "sourceEn": "Consumer Protection Act, 2019",
+    "sourceTa": "நுகர்வோர் பாதுகாப்புச் சட்டம், 2019"
+  },
+  {
+    "id": "consumer-26",
+    "categoryId": "consumer-protection-act",
+    "textEn": "If a consumer dispute is settled through mediation, the settlement is final and binding on both parties, and no appeal can be made against such settled cases.",
+    "textTa": "நுகர்வோர் தகராறு மத்தியஸ்தம் மூலம் தீர்க்கப்பட்டால், அந்த தீர்வு இறுதியானது மற்றும் இரு தரப்பினரையும் கட்டுப்படுத்தும், மேலும் அதற்கு எதிராக மேல்முறையீடு செய்ய முடியாது.",
+    "sourceEn": "Consumer Protection Act, 2019 Section 81",
+    "sourceTa": "நுகர்வோர் பாதுகாப்புச் சட்டம், 2019 பிரிவு 81"
+  }
+]

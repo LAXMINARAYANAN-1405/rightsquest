@@ -1,0 +1,22 @@
+{
+  "name": "rightsquest-load-testing",
+  "version": "1.0.0",
+  "description": "Baseline & Load Testing Framework for RightsQuest API",
+  "main": "load-test-baseline.js",
+  "scripts": {
+    "start": "node load-test-baseline.js",
+    "load-test": "node load-test-baseline.js",
+    "report": "python generate-load-report.py",
+    "test:full": "node load-test-baseline.js && python generate-load-report.py"
+  },
+  "keywords": [
+    "load-testing",
+    "performance",
+    "baseline",
+    "rps",
+    "api-testing",
+    "rightsquest"
+  ],
+  "author": "RightsQuest Quality Assurance Team",
+  "license": "ISC"
+}

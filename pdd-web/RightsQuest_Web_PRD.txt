@@ -1,0 +1,593 @@
+================================================================================
+                    RIGHTSQUEST WEB APP — PRODUCT REQUIREMENTS DOCUMENT
+                         Web Version Specification (Firebase Sync)
+================================================================================
+Version       : 1.0
+Platform      : Web (Next.js + TypeScript)
+Syncs with    : RightsQuest Android App (Kotlin + Jetpack Compose)
+Shared Backend: Firebase (Auth + Firestore)
+Prepared by   : Product Team
+Status        : Draft
+================================================================================
+
+
+────────────────────────────────────────────────────────────────────────────────
+SECTION 1 — OVERVIEW
+────────────────────────────────────────────────────────────────────────────────
+
+The RightsQuest web app is a browser-based version of the Android app.
+It shares the same Firebase backend, meaning user accounts, learning progress,
+saved summaries, and literacy scores are fully synced across both platforms.
+
+A user can:
+  - Start a scenario on Android → continue on web browser (progress synced)
+  - Register on web → log in on Android with same account
+  - Save a summary on web → see it in Library on Android
+
+The web app is also a PWA (Progressive Web App), meaning it can be installed
+on iPhone home screen without an App Store — giving RightsQuest reach on iOS.
+
+
+────────────────────────────────────────────────────────────────────────────────
+SECTION 2 — TECH STACK
+────────────────────────────────────────────────────────────────────────────────
+
+  Framework     : Next.js 14 (App Router)
+  Language      : TypeScript
+  Styling       : Tailwind CSS
+  Auth          : Firebase Authentication (shared with Android)
+  Database      : Firebase Firestore (shared with Android)
+  Local cache   : localStorage / sessionStorage
+  Hosting       : Vercel (free tier)
+  PWA           : next-pwa plugin
+  Icons         : Lucide React
+  Animations    : Framer Motion
+  State         : React Context (Auth + Language + Progress)
+
+
+────────────────────────────────────────────────────────────────────────────────
+SECTION 3 — DESIGN SYSTEM (matches Android app exactly)
+────────────────────────────────────────────────────────────────────────────────
+
+3.1 COLORS
+──────────
+  Primary Green       #22C55E   → buttons, active states, highlights
+  Secondary Green     #16A34A   → hover states, pressed states
+  Success Green       #2ECC71   → correct outcomes
+  Error Red           #E74C3C   → wrong outcomes, errors
+  Warning Amber       #F39C12   → warning outcomes
+
+  LIGHT MODE
+    Background        #FFFFFF
+    Surface           #F5F7F5
+    Surface Variant   #EBF2ED
+    Text Primary      #111111
+    Text Secondary    #6B7280
+    Border            #E0E0E0
+
+  DARK MODE
+    Background        #0B0F0C
+    Surface           #121714
+    Surface Variant   #121714
+    Text Primary      #FFFFFF
+    Text Secondary    #9CA3AF
+    Border            #222824
+    Gradient end      #0F1F14
+
+3.2 TYPOGRAPHY
+──────────────
+  Font family   : Inter (Google Fonts)
+  Display       : Bold 700, 28–36px
+  Title         : SemiBold 600, 18–24px
+  Body          : Regular 400, 14–16px
+  Label/Caption : Medium 500, 11–13px
+  Bilingual gap : 4px between English and Tamil lines
+
+3.3 BUTTONS
+───────────
+  PRIMARY
+    bg: #22C55E, text: white, hover: #16A34A
+    height: 48px, border-radius: 12px, font: SemiBold 16px
+    loading: spinner replaces text
+
+  OUTLINED
+    bg: transparent, border: 1.5px solid current color
+    text: matches border color
+    hover: 8% opacity fill
+
+  TEXT BUTTON
+    bg: none, text: #22C55E, hover: underline
+
+  DESTRUCTIVE
+    text/border: #E74C3C
+
+3.4 CARDS
+─────────
+  Light: bg #F5F7F5, border 1px #E0E0E0, radius 16px
+  Dark : bg #121714, border 1px #222824, radius 16px
+  Padding: 20px
+
+3.5 DARK / LIGHT MODE
+──────────────────────
+  Detected from system preference (prefers-color-scheme)
+  Can be toggled manually from Settings
+  Preference saved to localStorage key: rq_theme
+
+
+────────────────────────────────────────────────────────────────────────────────
+SECTION 4 — FIREBASE SYNC ARCHITECTURE
+────────────────────────────────────────────────────────────────────────────────
+
+SHARED FIRESTORE COLLECTIONS:
+
+  users/{userId}
+    name: string
+    email: string
+    preferredLanguage: "en" | "ta" | "both"
+    joinedDate: number (epoch ms)
+    lastActiveDate: number (epoch ms)
+
+  completed_scenarios/{autoId}
+    userId: string
+    scenarioId: string         e.g. "rent_1"
+    categoryId: string         e.g. "rent-law"
+    completedAt: number (epoch ms)
+
+  saved_summaries/{autoId}
+    userId: string
+    scenarioId: string
+    date: string               ISO-8601
+    status: "success" | "warning" | "loss"
+
+NOTE: Android app currently stores completed_scenarios and
+saved_summaries in Room DB locally. To enable cross-platform
+sync, the web app writes directly to Firestore and the Android
+app must also sync these to Firestore (add Firestore write on
+scenario completion + summary save in Android).
+
+LANGUAGE PREFERENCE SYNC:
+  Stored in Firestore users/{userId}.preferredLanguage
+  Web reads/writes this field
+  Android reads/writes same field
+  Key values: "en" | "ta" | "both"
+
+LITERACY SCORE (calculated client-side on both platforms):
+  Score = floor((distinct completed scenarios / 20) * 100)
+  Capped at 100%
+
+LEVEL THRESHOLDS (same on both platforms):
+  0–20%   → Level 1: Legal Beginner / சட்ட தொடக்கநிலை
+  21–50%  → Level 2: Rights Explorer / உரிமை ஆய்வாளர்
+  51–80%  → Level 3: Legal Advocate / சட்ட ஆதரவாளர்
+  81–100% → Level 4: Justice Navigator / நீதி வழிகாட்டி
+
+
+────────────────────────────────────────────────────────────────────────────────
+SECTION 5 — CONTENT (same as Android)
+────────────────────────────────────────────────────────────────────────────────
+
+  4 laws, 20 scenarios total (5 per law)
+
+  Law 1: Rent & Tenancy Law
+         வாடகை மற்றும் குத்தகை சட்டம்
+         5 scenarios: rent_1 → rent_5
+
+  Law 2: Wage & Salary Law
+         ஊதியம் மற்றும் சம்பள சட்டம்
+         5 scenarios: wage_unpaid_salary → wage_delayed_payment
+
+  Law 3: Consumer Protection Law
+         நுகர்வோர் பாதுகாப்பு சட்டம்
+         5 scenarios: consumer_warranty_denied → consumer_online_delivery_issue
+
+  Law 4: POSH Act
+         பெண்களை துன்புறுத்துதலில் இருந்து பாதுகாப்பு சட்டம்
+         5 scenarios: posh_complaint_ignored → posh_wfh_harassment
+
+  Content source: C:\Users\laxmi\Documents\DOCS\PDD\src
+  All scenario text, choices, outcomes, and summaries
+  extracted from this source. No content invented.
+
+  SCENARIO FLOW (same as Android):
+    Context stage → User picks choice → Submit
+    → Outcome (success/warning/loss)
+    → Success: View Recap → Complete
+    → Warning/Loss: Try Another Route or Restart
+
+
+────────────────────────────────────────────────────────────────────────────────
+SECTION 6 — PAGES & SCREENS
+────────────────────────────────────────────────────────────────────────────────
+
+PAGE STRUCTURE (Next.js App Router):
+
+  /                     → Splash / Landing
+  /onboarding           → Language + Goals selection
+  /auth/welcome         → Welcome (login/register/guest choice)
+  /auth/login           → Login
+  /auth/register        → Register
+  /auth/forgot-password → Forgot Password
+  /auth/profile-setup   → Profile Setup
+  /home                 → Dashboard
+  /learn                → Law list
+  /learn/[lawId]        → Law detail (5 scenarios)
+  /scenario/[id]        → Scenario player
+  /library              → Saved summaries list
+  /library/[id]         → Saved summary detail
+  /progress             → Literacy score + level
+  /settings             → Profile + preferences
+
+════════════════════════════════════════════════════════════════════════════════
+PAGE 01 — LANDING / SPLASH  /
+════════════════════════════════════════════════════════════════════════════════
+  - Animated logo (scale in, fade in)
+  - "RightsQuest" bold heading
+  - "Know Your Rights" tagline (English)
+  - "உங்கள் உரிமைகளை அறிந்துகொள்ளுங்கள்" (Tamil)
+  - Loading indicator (3 animated dots)
+  - Auto-redirect after 2s:
+      Has session → /home
+      No session  → /onboarding (first time) or /auth/welcome
+
+════════════════════════════════════════════════════════════════════════════════
+PAGE 02 — ONBOARDING  /onboarding
+════════════════════════════════════════════════════════════════════════════════
+  Step 1 — Language Selection
+    3 cards (same as Android):
+      🇬🇧 English
+      🇮🇳 தமிழ் (Tamil)
+      🌐 English + தமிழ் (Both)
+    Default: Both pre-selected
+    Continue button → Step 2
+
+  Step 2 — Goals Selection
+    6 goal cards (2-column grid):
+      🏛️ Fundamental rights
+      🛒 Consumer protection
+      👮 Rights during arrest
+      📋 Right to Information
+      💼 Labour rights
+      ⚖️ General legal literacy
+    Multi-select, at least 1 required
+    Get Started → /auth/welcome
+
+════════════════════════════════════════════════════════════════════════════════
+PAGE 03 — WELCOME  /auth/welcome
+════════════════════════════════════════════════════════════════════════════════
+  - Logo + "Welcome to RightsQuest" heading
+  - Feature pills: 📚 4 Laws · 🌐 Bilingual · 📶 Works Offline
+  - "Create Account" primary button → /auth/register
+  - "Log In" outlined button → /auth/login
+  - "Continue as Guest" text button → /home (guest mode)
+  - Terms note at bottom
+
+════════════════════════════════════════════════════════════════════════════════
+PAGE 04 — LOGIN  /auth/login
+════════════════════════════════════════════════════════════════════════════════
+  - Email + password fields
+  - Eye icon toggle for password
+  - "Forgot Password?" → /auth/forgot-password
+  - "Log In" primary button (loading state)
+  - "Continue with Google" button
+  - "Don't have an account? Sign up" → /auth/register
+  - Inline error messages (no popups)
+
+════════════════════════════════════════════════════════════════════════════════
+PAGE 05 — FORGOT PASSWORD  /auth/forgot-password
+════════════════════════════════════════════════════════════════════════════════
+  - Email field
+  - "Send Reset Link" button
+  - Success state: checkmark + "Check your email" message
+  - "Back to Login" link
+
+════════════════════════════════════════════════════════════════════════════════
+PAGE 06 — REGISTER  /auth/register
+════════════════════════════════════════════════════════════════════════════════
+  - Name, email, password, confirm password fields
+  - Password strength helper (min 8 chars)
+  - Confirm password match validation
+  - "Create Account" primary button
+  - "Continue with Google" button
+  - "Already have an account? Log in" → /auth/login
+
+════════════════════════════════════════════════════════════════════════════════
+PAGE 07 — PROFILE SETUP  /auth/profile-setup
+════════════════════════════════════════════════════════════════════════════════
+  - No back button
+  - Avatar circle (initials from name)
+  - Display name field (pre-filled)
+  - "Let's Go!" → saves to Firestore → /home
+
+════════════════════════════════════════════════════════════════════════════════
+PAGE 08 — DASHBOARD  /home
+════════════════════════════════════════════════════════════════════════════════
+  Layout: Sidebar nav (desktop) / Bottom nav (mobile browser)
+
+  Top bar:
+    Left : "Hi, [Name] 👋" + "Ready to learn today?"
+    Right: Theme toggle + Avatar
+
+  Literacy Score card (hero card):
+    Large % number (animated count-up on load)
+    Level name (bilingual)
+    Progress bar to next level
+    "X / 20 scenarios completed"
+
+  Continue Learning card:
+    Last accessed scenario
+    Law name it belongs to
+    "Continue →" button
+
+  Law Overview row (4 cards, horizontal scroll on mobile):
+    Each: law icon, law name (bilingual), X/5 progress
+
+  Did You Know card:
+    Random legal fact (bilingual)
+    Refreshes each session
+
+  Quick Access grid (2x2):
+    📚 Learn → /learn
+    📖 Library → /library
+    📊 Progress → /progress
+    ⚙️ Settings → /settings
+
+════════════════════════════════════════════════════════════════════════════════
+PAGE 09 — LEARN (Law List)  /learn
+════════════════════════════════════════════════════════════════════════════════
+  - Page title "Learn" (bilingual)
+  - 4 law cards (stacked, full width):
+      Law icon + title (bilingual)
+      Description (bilingual)
+      "X / 5 scenarios completed"
+      Completion progress bar
+  - "Did You Know?" legal fact card
+
+════════════════════════════════════════════════════════════════════════════════
+PAGE 10 — LAW DETAIL  /learn/[lawId]
+════════════════════════════════════════════════════════════════════════════════
+  - Back button → /learn
+  - Law title + description (bilingual)
+  - Overall completion % at top
+  - 5 scenario cards (stacked):
+      Scenario title (bilingual)
+      Status: Not Started / Completed ✓
+      Tap → /scenario/[scenarioId]
+
+════════════════════════════════════════════════════════════════════════════════
+PAGE 11 — SCENARIO PLAYER  /scenario/[id]
+════════════════════════════════════════════════════════════════════════════════
+  This is the most important page.
+
+  Progress bar at top (stage position)
+
+  CONTEXT STAGE:
+    Situation title + body (bilingual)
+    3 choice cards (stacked):
+      Choice text (bilingual)
+      States: default / selected / explored (✓ Explored badge)
+    "Submit" button (disabled until selection)
+
+  OUTCOME STAGE — Success:
+    ✓ green banner "Correct Path"
+    Outcome explanation (bilingual)
+    Learning Note (bold, legal rule)
+    "View Learning Recap" primary button
+    "Finish Scenario" outlined button
+
+  OUTCOME STAGE — Warning/Loss:
+    ⚠ amber or ✗ red banner
+    Outcome explanation (bilingual)
+    "Try Another Route" primary button → back to context
+    "Restart Scenario" outlined button → full reset
+
+  SUMMARY STAGE (Learning Recap):
+    "Learning Recap" heading
+    Situation recap (bilingual)
+    Legal Meaning section (bilingual)
+    "What You Learned" checklist (bilingual)
+    "Documents to Keep" checklist (bilingual)
+    Legal disclaimer
+    "Save to Library" outlined button
+      → writes to Firestore saved_summaries
+      → button changes to "Saved ✓"
+    "Complete Scenario" primary button
+      → writes to Firestore completed_scenarios
+      → updates literacy score
+      → /scenario/[id]/complete
+
+════════════════════════════════════════════════════════════════════════════════
+PAGE 12 — SCENARIO COMPLETION  /scenario/[id]/complete
+════════════════════════════════════════════════════════════════════════════════
+  - Animated checkmark (green circle)
+  - "Scenario Complete!" heading
+  - Literacy score update (animated % count-up)
+  - Level name if level changed: "You reached: Rights Explorer! 🎉"
+  - Stats: scenarios done X/20, law progress X/5
+  - Recommended next scenario card + "Start Next →"
+  - "Back to Laws" text button → /learn
+
+════════════════════════════════════════════════════════════════════════════════
+PAGE 13 — LIBRARY  /library
+════════════════════════════════════════════════════════════════════════════════
+  - "X saved summaries" count
+  - Saved summary cards (from Firestore):
+      Law name + scenario title (bilingual)
+      Date saved
+      Status badge (success/warning/loss)
+      Tap → /library/[id]
+      Delete button (with confirmation)
+  - Empty state if nothing saved
+
+════════════════════════════════════════════════════════════════════════════════
+PAGE 14 — SAVED SUMMARY DETAIL  /library/[id]
+════════════════════════════════════════════════════════════════════════════════
+  - Back → /library
+  - Full learning recap content (bilingual)
+  - Situation, legal meaning, actions, documents
+  - Delete button at bottom
+
+════════════════════════════════════════════════════════════════════════════════
+PAGE 15 — PROGRESS  /progress
+════════════════════════════════════════════════════════════════════════════════
+  - Literacy score (large %, animated on load)
+  - Current level name (bilingual) + badge
+  - Progress bar to next level + threshold shown
+  - Per-law breakdown (4 rows):
+      Law name + X/5 + progress bar
+  - Total: X/20 scenarios completed
+
+════════════════════════════════════════════════════════════════════════════════
+PAGE 16 — SETTINGS  /settings
+════════════════════════════════════════════════════════════════════════════════
+  - Profile card: avatar, name, email, "Edit" button
+  - Language: 3-option toggle (English / தமிழ் / Both)
+    → saves to Firestore users/{uid}.preferredLanguage
+    → syncs to Android immediately
+  - Theme: Light / Dark / System toggle
+  - Account section:
+      Change Password
+      Log Out (destructive)
+      Delete Account (destructive)
+
+
+────────────────────────────────────────────────────────────────────────────────
+SECTION 7 — NAVIGATION
+────────────────────────────────────────────────────────────────────────────────
+
+  DESKTOP (≥ 768px):
+    Left sidebar navigation (fixed, 240px wide)
+    Items: Home, Learn, Library, Progress, Settings
+    Active item: #22C55E text + left border accent
+    Collapsed to icons only at ≥ 768px < 1024px
+
+  MOBILE BROWSER (< 768px):
+    Bottom navigation bar (5 tabs)
+    Same tabs as Android app
+    Active: #22C55E icon + label
+    Inactive: muted gray
+
+  Auth pages: no navigation shown
+  Onboarding: no navigation shown
+
+
+────────────────────────────────────────────────────────────────────────────────
+SECTION 8 — LANGUAGE SYSTEM
+────────────────────────────────────────────────────────────────────────────────
+
+  3 modes (same as Android):
+    "en"   → English text only
+    "ta"   → Tamil text only
+    "both" → English + Tamil stacked, same size, 4px gap
+
+  Storage:
+    Firestore: users/{uid}.preferredLanguage (syncs across devices)
+    localStorage key: rq_lang (fallback for guest users)
+
+  Default: "both"
+
+  Language preference change in Settings:
+    → updates Firestore immediately
+    → Android app picks up change on next launch
+
+
+────────────────────────────────────────────────────────────────────────────────
+SECTION 9 — PWA CONFIGURATION
+────────────────────────────────────────────────────────────────────────────────
+
+  Installable on:
+    iPhone (Safari → Add to Home Screen)
+    Android browser (Chrome → Install App)
+
+  PWA features:
+    App name: RightsQuest
+    Theme color: #22C55E
+    Background: #0B0F0C (dark) / #FFFFFF (light)
+    Icons: 192x192 and 512x512 (green logo)
+    Offline: landing page cached, auth pages cached
+    Start URL: /
+
+
+────────────────────────────────────────────────────────────────────────────────
+SECTION 10 — FOLDER STRUCTURE
+────────────────────────────────────────────────────────────────────────────────
+
+  rightsquest-web/
+    app/
+      (auth)/
+        welcome/page.tsx
+        login/page.tsx
+        register/page.tsx
+        forgot-password/page.tsx
+        profile-setup/page.tsx
+      (main)/
+        home/page.tsx
+        learn/page.tsx
+        learn/[lawId]/page.tsx
+        scenario/[id]/page.tsx
+        scenario/[id]/complete/page.tsx
+        library/page.tsx
+        library/[id]/page.tsx
+        progress/page.tsx
+        settings/page.tsx
+      onboarding/page.tsx
+      page.tsx                   ← splash/landing
+      layout.tsx                 ← root layout + providers
+    components/
+      ui/                        ← reusable: Button, Card, Input,
+                                    Badge, Avatar, ProgressBar
+      layout/                    ← Sidebar, BottomNav, TopBar
+      scenario/                  ← ScenarioPlayer, ChoiceCard,
+                                    OutcomeBanner, RecapCard
+      shared/                    ← LegalFactCard, LevelBadge,
+                                    LiteracyScoreCard, BilingualText
+    lib/
+      firebase.ts                ← Firebase init
+      auth.ts                    ← Auth helpers
+      firestore.ts               ← Firestore read/write helpers
+      progress.ts                ← Literacy score + level logic
+      language.ts                ← Bilingual text helpers
+    data/
+      laws.ts                    ← 4 law definitions
+      scenarios/                 ← all 20 scenarios (from src)
+        rent-law.ts
+        wage-law.ts
+        consumer-protection.ts
+        posh-act.ts
+      legalFacts.ts              ← Did You Know facts
+    context/
+      AuthContext.tsx
+      LanguageContext.tsx
+      ProgressContext.tsx
+    hooks/
+      useAuth.ts
+      useProgress.ts
+      useLanguage.ts
+    types/
+      index.ts                   ← all TypeScript interfaces
+    public/
+      manifest.json              ← PWA manifest
+      icons/                     ← PWA icons
+
+
+────────────────────────────────────────────────────────────────────────────────
+SECTION 11 — SYNC BEHAVIOR
+────────────────────────────────────────────────────────────────────────────────
+
+  ACTION                          ANDROID              WEB
+  ─────────────────────────────── ──────────────────── ──────────────────
+  Complete scenario               Room DB + Firestore  Firestore only
+  Save summary                    Room DB + Firestore  Firestore only
+  Change language                 DataStore + Firestore Firestore + localStorage
+  Login / Register                Firebase Auth        Firebase Auth (same)
+  View progress                   Room DB (local)      Firestore (realtime)
+  Literacy score                  Calculated locally   Calculated from Firestore
+
+  NOTE FOR ANDROID: To enable full sync, Android app needs to
+  additionally write completed_scenarios and saved_summaries to
+  Firestore when they are saved to Room DB. This can be added
+  as a background sync step in the existing repositories.
+
+
+================================================================================
+END OF DOCUMENT — RightsQuest Web PRD v1.0
+================================================================================

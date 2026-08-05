@@ -1,0 +1,55 @@
+<resources>
+    <string name="app_name">RightsQuest</string>
+    <string name="tagline">உங்கள் உரிமைகளை அறியுங்கள். நம்பிக்கையுடன் கற்றுக்கொள்ளுங்கள்.</string>
+
+    <string name="nav_home">முகப்பு</string>
+    <string name="nav_learn">கற்றல்</string>
+    <string name="nav_library">நூலகம்</string>
+    <string name="nav_progress">முன்னேற்றம்</string>
+    <string name="nav_settings">அமைப்புகள்</string>
+
+    <string name="onboarding_language_title">உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="onboarding_language_subtitle">அமைப்புகளில் எப்போதும் மாற்றலாம்.</string>
+    <string name="onboarding_goals_title">நீங்கள் என்ன கற்க விரும்புகிறீர்கள்?</string>
+    <string name="onboarding_goals_subtitle">உங்கள் பயணத்தை தனிப்பயனாக்க ஒன்று அல்லது அதற்கு மேற்பட்ட தலைப்புகளைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="auth_gate_title">கணக்கை உருவாக்குங்கள்</string>
+    <string name="auth_gate_subtitle">முன்னேற்றத்தை சேமித்து, XP பெற்று, தொடரை பராமரிக்கவும்.</string>
+
+    <string name="language_english">English</string>
+    <string name="language_tamil">தமிழ்</string>
+
+    <string name="goal_civics">குடியியல் &amp; அரசியலமைப்பு உரிமைகள்</string>
+    <string name="goal_consumer">நுகர்வோர் பாதுகாப்பு</string>
+    <string name="goal_labor">தொழில் &amp; பணியிட உரிமைகள்</string>
+    <string name="goal_police">காவல் &amp; கைது உரிமைகள்</string>
+
+    <string name="action_continue">தொடரவும்</string>
+    <string name="action_login">உள்நுழை</string>
+    <string name="action_register">கணக்கு உருவாக்கு</string>
+    <string name="action_skip_for_now">கணக்கின்றி தொடரவும்</string>
+    <string name="action_go_to_register">புதியவரா? பதிவு செய்யுங்கள்</string>
+    <string name="action_go_to_login">ஏற்கனவே கணக்கு உள்ளதா? உள்நுழையுங்கள்</string>
+    <string name="action_sign_out">வெளியேறு</string>
+
+    <string name="login_title">மீண்டும் வரவேற்கிறோம்</string>
+    <string name="register_title">RightsQuest இல் சேருங்கள்</string>
+    <string name="field_email">மின்னஞ்சல்</string>
+    <string name="field_password">கடவுச்சொல்</string>
+    <string name="field_name">முழு பெயர்</string>
+
+    <string name="home_greeting">வணக்கம், %1$s</string>
+    <string name="home_subtitle">இன்று உங்கள் சட்ட அறிவு பயணத்தைத் தொடருங்கள்.</string>
+    <string name="home_continue_learning">கற்றலைத் தொடரவும்</string>
+    <string name="stat_xp">மொத்த XP: %1$d</string>
+    <string name="stat_streak">தற்போதைய தொடர்: %1$d நாட்கள்</string>
+
+    <string name="learn_title">கற்றல் தொகுதிகள்</string>
+    <string name="module_locked">தொகுதி பூட்டப்பட்டுள்ளது</string>
+
+    <string name="library_placeholder">சட்ட வள நூலகம் — தேடல் மற்றும் புக்மார்க்குகள் விரைவில்.</string>
+    <string name="progress_placeholder">முன்னேற்ற டாஷ்போர்டு — XP, தொடர் விரைவில்.</string>
+
+    <string name="settings_title">அமைப்புகள்</string>
+    <string name="settings_language">மொழி</string>
+    <string name="settings_dark_mode">இருண்ட பயன்முறை</string>
+</resources>

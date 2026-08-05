@@ -1,0 +1,34 @@
+[
+  {
+    "id": "rent-law",
+    "titleEn": "Rent & Tenancy Law",
+    "titleTa": "வாடகை மற்றும் குத்தகை சட்டம்",
+    "descriptionEn": "Explore rights regarding advance deposits, maintenance, and eviction.",
+    "descriptionTa": "முன்பணம், பராமரிப்பு மற்றும் வெளியேற்றம் தொடர்பான உரிமைகளை ஆராயுங்கள்.",
+    "icon": "🏠"
+  },
+  {
+    "id": "wage-law",
+    "titleEn": "Wage & Salary Law",
+    "titleTa": "ஊதியம் மற்றும் சம்பள சட்டம்",
+    "descriptionEn": "Understand minimum wage, timely payment, and overtime rules.",
+    "descriptionTa": "குறைந்தபட்ச ஊதியம், சரியான நேரத்தில் பணம் செலுத்துதல் மற்றும் கூடுதல் நேர விதிகளைப் புரிந்து கொள்ளுங்கள்.",
+    "icon": "💼"
+  },
+  {
+    "id": "consumer-protection-act",
+    "titleEn": "Consumer Protection Law",
+    "titleTa": "நுகர்வோர் பாதுகாப்பு சட்டம்",
+    "descriptionEn": "Learn about product quality, unfair trades, and grievance redressal.",
+    "descriptionTa": "தயாரிப்பு தரம், நியாயமற்ற வர்த்தகம் மற்றும் குறை தீர்ப்பு பற்றி அறிக.",
+    "icon": "🛍️"
+  },
+  {
+    "id": "posh-act",
+    "titleEn": "POSH Act",
+    "titleTa": "பெண்களை துன்புறுத்துதலில் இருந்து பாதுகாப்பு சட்டம்",
+    "descriptionEn": "Prevention of sexual harassment at workplace and safety rights.",
+    "descriptionTa": "வேலை செய்யும் இடத்தில் பாலியல் துன்புறுத்தலைத் தடுத்தல் மற்றும் பாதுகாப்பு உரிமைகள்.",
+    "icon": "🛡️"
+  }
+]

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "130611099135",
+    "project_id": "rightsquest-d53cb",
+    "storage_bucket": "rightsquest-d53cb.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:130611099135:android:2c6bbe105bdb6b644363ca",
+        "android_client_info": {
+          "package_name": "com.rightsquest.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC9PnBG0MjzEIVbGVTMBRcfwsuHUR6Gb_Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

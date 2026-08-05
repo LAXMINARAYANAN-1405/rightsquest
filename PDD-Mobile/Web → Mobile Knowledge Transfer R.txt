@@ -1,0 +1,195 @@
+# Web → Mobile Knowledge Transfer Report
+
+**Project**: RightsQuest (PDD-Web → Mobile Analysis)  
+**Document Purpose**: Comprehensive synthesis of architecture, state management, repository patterns, data models, bug fixes, UI/UX refinements, and feature enhancements established during web implementation to inform Android application refinements.
+
+---
+
+## 1. Architecture Patterns Worth Mirroring
+
+- **Strict Separation of Core Logic & UI Components**:
+  - Web isolated decision engine evaluation (`scenarioStateMachine.ts`), progress calculation (`xpCalculator.ts`), badge rules (`achievementEvaluator.ts`), and bookmark management (`bookmarkService.ts`) into pure, headless TypeScript functions/classes.
+  - *Android Takeaway*: Keep Kotlin ViewModel / UI composables decoupled from evaluation state machines and XP/badge calculation logic.
+- **Provider-Based Global Contexts**:
+  - `AuthProvider` and `ThemeProvider` manage app-wide authentication and appearance state with instant reactivity across subscriber trees.
+  - *Android Takeaway*: Leverage Jetpack Compose CompositionLocal (`LocalAuthProvider`, `LocalTheme`) or Hilt-injected Singletons for app-level state propagation.
+- **Centralized Language Rendering Engine (`getLocalizedText` / `getLocalizedList`)**:
+  - Single point of truth in `src/utils/language.ts` handling English, Tamil, and bilingual "Both" mode cleanly without string concatenation sprawl across UI components.
+  - *Android Takeaway*: Implement a Kotlin helper (`LocalizedTextResolver`) that returns primary and secondary string wrappers for UI binding.
+
+---
+
+## 2. Bug Fixes Discovered During Web Development to Verify on Android
+
+- **Local Storage / SharedPreferences First-Launch Race Condition**:
+  - *Web Fix*: Initializing default settings immediately in `SettingsRepository` when local storage key is missing to prevent `undefined`/null state crashes on clean installs.
+  - *Android Verification*: Verify `SharedPreferences` / DataStore returns clean non-null default preferences when launching fresh installs.
+- **XP Double-Counting on Replaying Completed Scenarios**:
+  - *Web Fix*: XP rewards are awarded only once upon initial scenario completion. Replaying completed scenarios allows reviewing decisions without re-triggering XP additions.
+  - *Android Verification*: Ensure `ProgressService` checks `completedScenarioIds.contains(scenarioId)` before mutating total XP.
+- **Bookmark Synchronization Merging Conflict**:
+  - *Web Fix*: Remote Firestore bookmark sync performs set-union merging with local bookmarks using unique scenario identifiers (`scenarioId`), preventing overwrites when device switches offline/online.
+  - *Android Verification*: Verify local Room/SharedPreferences bookmarks merge seamlessly with Firestore remote documents.
+
+---
+
+## 3. Improvements Made During Web Implementation
+
+- **Instant Settings Reactivity**:
+  - Settings changes (language, theme, reduced motion, larger text, high contrast) update the active memory state immediately without requiring app restart or page refresh.
+- **Hydration Safety & Offline Resilience**:
+  - Repositories (`SettingsRepository`, `UserRepository`, `ScenarioRepository`, `BookmarkService`) read synchronously from local cache first, then asynchronously fetch and sync remote Firestore data.
+
+---
+
+## 4. UX Refinements
+
+- **Visual State Chips & Status Indicators**:
+  - Standardized scenario status badges (`Completed`, `Unlocked`, `Locked`), difficulty level chips (`Beginner`, `Intermediate`, `Advanced`), and XP gain indicators across cards and lists.
+- **Accessible Accordion Controls**:
+  - `LegalProvisionsAccordion` provides single-panel expansion with smooth height transitions and high contrast statutory source badges (`📜 Statutory Source`).
+- **Interactive Saved Summary Detail Reader**:
+  - Dedicated reader view featuring a sticky action bar, statutory citations, action step checklists with completion indicators, and direct replay CTAs.
+
+---
+
+## 5. State Management Improvements
+
+- **Immutability in State Machine Transitions**:
+  - `ScenarioEngine` returns fresh state objects on every decision step, enabling simple state comparison and time-travel/debugging without mutating existing decision trees.
+- **Single Source of Truth for Preference State**:
+  - `AuthContext` holds `userProfile` (including `preferredLanguage`), propagating changes instantly across all subscribed UI components.
+
+---
+
+## 6. Data Model Improvements
+
+- **Bilingual Field Pairing in Seed Data**:
+  - Standardized field names across models: `titleEn`/`titleTa`, `descriptionEn`/`descriptionTa`, `textEn`/`textTa`, `situationEn`/`situationTa`, `actionsEn`/`actionsTa`, `documentsEn`/`documentsTa`, `sourceEn`/`sourceTa`.
+- **Decoupled Scenario Metadata vs. Stage Tree Payload**:
+  - Split scenario data into lightweight metadata objects (`ScenarioMetadata` for lists/grids) and full branching decision graphs (`Scenario` for interactive execution), optimizing memory usage.
+
+---
+
+## 7. Repository / Service Patterns
+
+- **Layered Architecture (`Data -> Repository -> Service -> Context -> UI`)**:
+  - `SettingsRepository`: Manages theme, language, and accessibility preferences.
+  - `UserRepository`: Handles local user profile cache and Firestore document persistence.
+  - `ScenarioRepository`: Serves seed scenario content and provides query lookup helpers.
+  - `progressService`: Manages completion IDs and synchronizes progress to Firestore.
+  - `BookmarkService`: Manages saved summaries in local storage and Firestore.
+
+---
+
+## 8. Settings Implementation Details
+
+- **Setting Storage Keys**:
+  - `rq_user_settings` (Theme, Language, Reduced Motion, Larger Text, High Contrast, Notifications keys).
+- **DOM / System Level Propagation**:
+  - `applySettingsToDOM()` dynamically sets CSS root class names (`.dark` / `.light`) and HTML data attributes (`data-reduced-motion`, `data-larger-text`, `data-high-contrast`).
+
+---
+
+## 9. Both Language Mode Implementation
+
+- **Pattern**:
+  - Base language UI labels remain unchanged in the selected language (English or Tamil).
+  - Only legal/content elements containing `En` and `Ta` fields display English followed by Tamil (e.g. `Consumer Protection / நுகர்வோர் பாதுகாப்பு`).
+- **Utility**:
+  - `getLocalizedText(en, ta, lang)` returns `{ primary, secondary, isBilingual }`.
+  - `getLocalizedList(enList, taList, lang)` maps bilingual arrays into paired `{ primary, secondary }` list items.
+
+---
+
+## 10. Theme and Accessibility Implementation
+
+- **Theme Switching**:
+  - System preference detection via `window.matchMedia('(prefers-color-scheme: dark)')` with fallback to explicit `dark` or `light` settings.
+- **Accessibility Attributes**:
+  - Reduced Motion (`html[data-reduced-motion="true"]`): Disables CSS transitions, transforms, and animations globally.
+  - Larger Text (`html[data-larger-text="true"]`): Scales root font size by `112.5%`.
+  - High Contrast (`html[data-high-contrast="true"]`): Enhances borders and text contrast values.
+
+---
+
+## 11. Firestore Synchronization Improvements
+
+- **Non-Blocking Background Syncing**:
+  - Reads local cache instantly for zero-latency initial renders, then initiates asynchronous Firestore fetch routines to update local state upon response.
+- **Error Handling**:
+  - Gracefully falls back to local cached state if network connectivity is unavailable or Firestore permissions fail.
+
+---
+
+## 12. Progress Tracking Improvements
+
+- **Sequential Unlocking Logic**:
+  - Scenarios within a category unlock sequentially (Scenario #1 is unlocked by default; Scenario #N unlocks when Scenario #N-1 is completed).
+- **Category Progress Calculation**:
+  - Category completion percentage calculated dynamically from total completed scenarios within that category ID.
+
+---
+
+## 13. Saved Summary Improvements
+
+- **Content Breakdown**:
+  - Structure includes: Situation Header, Recommended Key Action Steps Checklist, Required Proof & Documents, and Statutory Legal Provisions & Citations.
+- **Persistence**:
+  - Saved summaries are stored with timestamp, scenario ID, category metadata reference, and full bilingual summary payload.
+
+---
+
+## 14. Achievement and XP Improvements
+
+- **XP Calculation Engine (`XpCalculator`)**:
+  - Scenario Completion: `+100 XP` per unique scenario.
+  - Saved Summary: `+25 XP` per summary saved.
+- **Literacy Tiers (`LegalRank`)**:
+  - Level 1: Novice (0 - 499 XP)
+  - Level 2: Defender (500 - 999 XP)
+  - Level 3: Advocate (1000 - 1999 XP)
+  - Level 4: Scholar (2000 - 3499 XP)
+  - Level 5: Champion (3500 - 4999 XP)
+  - Level 6: Master (5000+ XP)
+- **Achievement Badges (11 Evaluated Badges)**:
+  - First Step, Scenario Master, Category Explorer, Legal Scholar, Vault Collector, Knowledge Keeper, Dedicated Learner, Streak Master, Rights Defender, Legal Champion, Perfectionist.
+
+---
+
+## 15. Performance Optimizations
+
+- **Static Generation & Dynamic Route Splits**:
+  - Next.js Turbopack static page generation for fixed routes (`/home`, `/learn`, `/library`, `/progress`, `/settings`).
+- **Memoized Progress & Achievement Computations**:
+  - Uses `useMemo` for XP and achievement evaluation to prevent redundant re-computation on unrelated state changes.
+
+---
+
+## 16. Components That Became Cleaner During Web Development
+
+- **`ScenarioStageRenderer.tsx`**: Clean polymorphic stage dispatcher rendering `ContextStageView`, `ChoiceStageView`, `OutcomeStageView`, and `CompletedStageView`.
+- **`LawCategoryCard.tsx`**: Unified card rendering category icon, level badge, bilingual title/description, progress bar, and CTA button.
+- **`SavedSummaryCard.tsx`**: Compact library card displaying summary badges, action step previews, document lists, and deletion controls.
+
+---
+
+## 17. Features the Android App Already Has That the Web Reused
+
+- Branching decision graph structure (`stages`, `choices`, `outcomes`).
+- Seed datasets (`categories.ts`, `scenarios.ts`, `legalFacts.ts`).
+- Firestore user collection schema (`users/{userId}`).
+- Core XP points and rank thresholds logic.
+
+---
+
+## 18. Features the Android App Should Adopt From the Web
+
+1. **Explicit "Both" Language Mode for Legal Content**:
+   - Provide an explicit "Both" option in language settings that renders legal content in English followed by Tamil without cluttering UI chrome.
+2. **Global DOM / System Accessibility Attributes**:
+   - Adopt unified High Contrast, Larger Text, and Reduced Motion toggles in Android Settings screen.
+3. **Structured Statutory Legal Provisions Accordion**:
+   - Implement expandable statutory fact cards showing legal source citations alongside category learning modules.
+4. **Dedicated Saved Summary Reader**:
+   - Add a full summary detail reader screen with statutory citations, action step checklists, and replay CTA.
